@@ -316,10 +316,13 @@ class OperationsTests(navigation.ChatNavigationTests):
                 if body["action"] == "database_create":
                     # The AI freezes the next free VMID and the plan; the request names none (23 Nov 2026).
                     self.assertNotIn("vmid", body)
+                    # An unnamed guest is named by the AI: db-<engine>-<major version> (1 Dec 2026).
+                    hostname = fields.get("hostname") or (
+                        f"db-{fields['engine']}-{fields['version'].split('-')[0].split('.')[0]}")
                     action = {"action_id": "d" * 32, "action": "database_create", "node": body["node"], "vmid": 136,
-                              "type": None, "name": fields["hostname"], "risk": "medium",
+                              "type": None, "name": hostname, "risk": "medium",
                               "status": "waiting_approval", "destructive": False,
-                              "approval_text": f"Create database guest {fields['hostname']} (LXC 136) on Proxmox "
+                              "approval_text": f"Create database guest {hostname} (LXC 136) on Proxmox "
                                                f"node {body['node']} from the official image "
                                                f"docker.io/library/postgres:{fields['version']}. Janus then starts "
                                                "it and checks that the database answers. No password is sent.",
@@ -1051,6 +1054,26 @@ class OperationsTests(navigation.ChatNavigationTests):
         expect(actions).to_contain_text("Create database LXC 136 (db-orders) on pve-a")
         expect(actions).to_contain_text("Accepting connections at 10.77.0.21:5432")
         self.assertEqual(self.decision_bodies, [{}])
+        self.assertEqual(self.errors, [])
+
+    def test_a_database_without_a_hostname_is_sent_without_one(self):
+        # 1 Dec 2026 (context bridging): Janus names an unnamed database guest db-<engine>-<major>.
+        dialog = self.open_new_database()
+        prepare = dialog.get_by_role("button", name="Prepare", exact=True)
+        dialog.get_by_label("Version tag", exact=True).fill("17-alpine")
+        expect(dialog).to_contain_text("Janus names it db-<engine>-<major version>")
+        expect(prepare).to_be_enabled()
+        # A hostname that is typed must still be a valid one.
+        dialog.get_by_label("Hostname", exact=True).fill("DB Orders")
+        expect(prepare).to_be_disabled()
+        dialog.get_by_label("Hostname", exact=True).fill("")
+        prepare.click()
+        expect(self.page.get_by_role("dialog", name="Confirm Proxmox action")).to_contain_text(
+            "Create database guest db-postgresql-17 (LXC 136) on Proxmox node pve-a")
+        body, _ = self.action_posts[0]
+        self.assertEqual({key: value for key, value in body.items() if key != "submission_id"},
+                         {"node": "pve-a", "action": "database_create", "engine": "postgresql",
+                          "version": "17-alpine"})
         self.assertEqual(self.errors, [])
 
     def test_a_refused_database_says_why_in_its_dialog_and_keeps_the_values(self):

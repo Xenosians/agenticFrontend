@@ -56,9 +56,12 @@ proc changeSpec(action: string): ChangeSpec =
   of "create": ChangeSpec(required: @[("hostname", fkText), ("template", fkText), ("cores", fkInt),
                                       ("memory_mib", fkInt), ("disk_gib", fkInt), ("storage", fkText)],
                           optional: @[("newid", fkInt), ("pool", fkText), ("description", fkText)])
-  of "database_create": ChangeSpec(required: @[("engine", fkText), ("version", fkText), ("hostname", fkText)],
-                                   optional: @[("newid", fkInt), ("storage", fkText), ("cores", fkInt),
-                                               ("memory_mib", fkInt), ("disk_gib", fkInt), ("data_gib", fkInt)])
+  # A hostname left out is named by the AI's trusted policy (db-<engine>-<major version>) and shown in
+  # the confirmation (1 Dec 2026).
+  of "database_create": ChangeSpec(required: @[("engine", fkText), ("version", fkText)],
+                                   optional: @[("hostname", fkText), ("newid", fkInt), ("storage", fkText),
+                                               ("cores", fkInt), ("memory_mib", fkInt), ("disk_gib", fkInt),
+                                               ("data_gib", fkInt)])
   of "delete": ChangeSpec()
   else: raise newException(ValueError, "Choose one action for one exact guest.")
 

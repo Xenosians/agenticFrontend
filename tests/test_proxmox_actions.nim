@@ -136,8 +136,16 @@ suite "New guests from the dashboard (23 Nov 2026: database create was chat-only
     check newGuestChanges == ["create", "backup_restore", "database_create"]
     check changeActionLabel("database_create") == "Create database"
 
+  test "a database without a hostname is sent without one (1 Dec 2026: Janus names it)":
+    let unnamed = proxmoxNewGuestPayload("pve-b", "database_create", submission,
+                                         %*{"engine": "postgresql", "version": "17-alpine"})
+    check unnamed == %*{"node": "pve-b", "action": "database_create", "submission_id": submission,
+                        "engine": "postgresql", "version": "17-alpine"}
+    check not unnamed.hasKey("hostname")
+
   test "a plan, a password, a missing field or a guest action is refused before it is sent":
-    for (action, fields) in [("database_create", %*{"engine": "postgresql", "version": "17-alpine"}),
+    for (action, fields) in [("database_create", %*{"engine": "postgresql", "hostname": "db"}),
+                             ("database_create", %*{"version": "17-alpine", "hostname": "db"}),
                              ("database_create", %*{"engine": "postgresql", "version": "17-alpine",
                                                     "hostname": "db", "plan": {"vmid": 1}}),
                              ("database_create", %*{"engine": "postgresql", "version": "17-alpine",

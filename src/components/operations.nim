@@ -350,12 +350,17 @@ proc newDatabaseFields(): Option[JsonNode] =
   var known = false
   for (value, _) in databaseEngines:
     if value == engine: known = true
-  if not known or not versionTagOk(version) or not databaseHostnameOk(hostname): return none(JsonNode)
-  some(%*{"engine": engine, "version": version, "hostname": hostname})
+  # An empty hostname is left out: Janus names the guest db-<engine>-<major version> and the next step
+  # shows it.
+  if not known or not versionTagOk(version) or (hostname.len > 0 and not databaseHostnameOk(hostname)):
+    return none(JsonNode)
+  result = some(%*{"engine": engine, "version": version})
+  if hostname.len > 0: result.get["hostname"] = %hostname
 
 proc renderNewDatabase(state: AppState): VNode =
-  ## A database guest on one exact node: the owner names the engine, its pinned tag and a hostname;
-  ## the AI freezes the VMID, address, pool and resources and shows them in the confirmation.
+  ## A database guest on one exact node: the owner names the engine, its pinned tag and optionally a
+  ## hostname; the AI freezes the VMID, address, pool and resources (and names an unnamed guest) and
+  ## shows them in the confirmation.
   if changeDraftDone:
     changeDraft = @[]
     changeDraftDone = false
@@ -376,7 +381,9 @@ proc renderNewDatabase(state: AppState): VNode =
         renderDraftChoice("engine", "Engine", databaseEngines)
         renderDraftField("version", "Version tag",
                          "A pinned tag from the official image, for example 17-alpine or 11.4; never latest.")
-        renderDraftField("hostname", "Hostname", "Lowercase letters, digits and hyphens, for example db-orders.")
+        renderDraftField("hostname", "Hostname",
+                         "Optional. Lowercase letters, digits and hyphens, for example db-orders. Leave it " &
+                         "empty and Janus names it db-<engine>-<major version>.")
         p(class = "operation-note"):
           text "The database password is generated when the guest is created, kept encrypted for your " &
             "account and never shown here or sent to Proxmox."
