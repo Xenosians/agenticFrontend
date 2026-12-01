@@ -313,6 +313,24 @@ class OperationsTests(navigation.ChatNavigationTests):
                     return
                 fields = {key: value for key, value in body.items()
                           if key not in ("node", "vmid", "action", "submission_id")}
+                if body["action"] in ("vm_create", "image_download"):
+                    # 1 Dec 2026: the AI freezes the profile VM's VMID, name, address and plan, and an image
+                    # download changes the node only: the request names no VMID in either.
+                    self.assertNotIn("vmid", body)
+                    vm = body["action"] == "vm_create"
+                    name = f"janus-{fields['profile']}" if vm else fields["image"]
+                    text = (f"Create VM 101 ({name}) on Proxmox node {body['node']} from the {fields['profile']} "
+                            "profile, stopped, in pool janus at 10.77.0.100." if vm else
+                            f"Download the official image {name} to node {body['node']}; Proxmox keeps it only "
+                            "if its SHA-256 matches the pinned value.")
+                    action = {"action_id": ("e" if vm else "f") * 32, "action": body["action"],
+                              "node": body["node"], "vmid": 101 if vm else None, "type": None, "name": name,
+                              "risk": "medium" if vm else "low", "status": "waiting_approval",
+                              "destructive": False, "approval_text": text,
+                              "created_at": "2026-12-01T05:00:00Z", "decided_at": None, "error": None}
+                    self.actions.insert(0, action)
+                    route.fulfill(status=201, json=action)
+                    return
                 if body["action"] == "database_create":
                     # The AI freezes the next free VMID and the plan; the request names none (23 Nov 2026).
                     self.assertNotIn("vmid", body)
@@ -350,6 +368,10 @@ class OperationsTests(navigation.ChatNavigationTests):
                     action.update(status="succeeded", type="lxc", observed_status="running", verification_ok=True,
                                   health="accepting_connections", engine="postgresql", address="10.77.0.21",
                                   port=5432)
+                elif decision == "approve" and action["action"] == "image_download":
+                    action.update(status="succeeded", verification_ok=True)
+                elif decision == "approve" and action["action"] == "vm_create":
+                    action.update(status="succeeded", type="qemu", observed_status="stopped", verification_ok=True)
                 elif decision == "approve":
                     action.update(status="succeeded", observed_status="running", verification_ok=True,
                                   upid="UPID:pve-b:0001:0002:0003:vzstart:102:janus@pve!dashboard:")
@@ -1094,6 +1116,56 @@ class OperationsTests(navigation.ChatNavigationTests):
         expect(dialog).to_have_count(0)
         expect(self.page.locator('.proxmox-node-row[data-node="pve-a"]').get_by_role(
             "button", name="New database on pve-a", exact=True)).to_be_focused()
+
+    def open_new_vm(self, node="pve-a"):
+        self.open_operations()
+        self.page.locator(f'.proxmox-node-row[data-node="{node}"]').get_by_role(
+            "button", name=f"New VM on {node}", exact=True).click()
+        return self.page.get_by_role("dialog", name=f"New VM on {node}")
+
+    def test_a_profile_vm_is_created_from_the_dashboard_with_only_its_profile(self):
+        # 1 Dec 2026 (owner: VM profiles from official images): the owner picks a profile; the AI freezes
+        # the image, size, VMID, name and address and the confirmation shows them.
+        dialog = self.open_new_vm()
+        expect(self.page.locator('.proxmox-node-row[data-node="pve-b"]').get_by_role(
+            "button", name="New VM on pve-b", exact=True)).to_have_count(0)
+        profile = dialog.get_by_label("Profile", exact=True)
+        expect(profile).to_have_value("ai-server")
+        expect(dialog).to_contain_text("Fedora Cloud 45")
+        profile.select_option("network-dash")
+        expect(dialog).to_contain_text("OPNsense 26.7")
+        self.assertEqual(self.action_posts, [])
+        dialog.get_by_role("button", name="Prepare", exact=True).click()
+        confirm = self.page.get_by_role("dialog", name="Confirm Proxmox action")
+        expect(confirm).to_contain_text("Create VM 101 (janus-network-dash) on Proxmox node pve-a")
+        body, csrf = self.action_posts[0]
+        self.assertEqual({key: value for key, value in body.items() if key != "submission_id"},
+                         {"node": "pve-a", "action": "vm_create", "profile": "network-dash"})
+        self.assertEqual(csrf, "fixture-csrf")
+        confirm.get_by_role("button", name="Create VM", exact=True).click()
+        actions = self.page.locator(".proxmox-actions")
+        expect(actions).to_contain_text("Succeeded")
+        expect(actions).to_contain_text("Create VM VM 101 (janus-network-dash) on pve-a")
+        self.assertEqual(self.decision_bodies, [{}])
+        self.assertEqual(self.errors, [])
+
+    def test_an_official_image_is_downloaded_to_the_node_and_names_no_guest(self):
+        dialog = self.open_new_vm()
+        dialog.get_by_label("Image", exact=True).select_option("opnsense-26.7")
+        dialog.get_by_role("button", name="Download image", exact=True).click()
+        confirm = self.page.get_by_role("dialog", name="Confirm Proxmox action")
+        expect(confirm).to_contain_text("Download the official image opnsense-26.7 to node pve-a")
+        expect(confirm.locator(".proxmox-confirm-target")).to_contain_text("Node")
+        expect(confirm.locator(".proxmox-confirm-target")).not_to_contain_text("Guest")
+        body, _ = self.action_posts[0]
+        self.assertEqual({key: value for key, value in body.items() if key != "submission_id"},
+                         {"node": "pve-a", "action": "image_download", "image": "opnsense-26.7"})
+        confirm.get_by_role("button", name="Cancel", exact=True).click()
+        actions = self.page.locator(".proxmox-actions")
+        expect(actions).to_contain_text("Rejected")
+        expect(actions).to_contain_text("Download image opnsense-26.7 on pve-a")
+        self.assertEqual([decision for _, decision, _ in self.action_decisions], ["reject"])
+        self.assertEqual(self.errors, [])
 
     def test_each_guest_offers_the_changes_its_state_allows(self):
         self.open_operations()

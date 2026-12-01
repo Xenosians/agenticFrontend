@@ -107,6 +107,7 @@ proc clearOperations*(state: AppState) =
   state.proxmoxChangeNode = ""
   state.proxmoxChangeAction = ""
   state.proxmoxNewGuestNode = ""
+  state.proxmoxNewVmNode = ""
   state.proxmoxConfirmName = ""
   inc state.tailnetEpoch
   state.tailnet = TailnetSnapshot()

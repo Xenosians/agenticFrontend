@@ -302,6 +302,7 @@ proc openNewGuest*(state: AppState, node: string) =
   if state.proxmoxActionBusy or state.proxmoxConfirming.len > 0 or node.len == 0: return
   state.proxmoxActionError = ""
   state.proxmoxChangeGuest = 0
+  state.proxmoxNewVmNode = ""
   state.proxmoxNewGuestNode = node
   changeDraftDone = true  # a newly opened dialog starts empty
   pendingProxmoxFocus = "proxmoxNewGuestClose"
@@ -311,6 +312,24 @@ proc closeNewGuest*(state: AppState) =
   let node = state.proxmoxNewGuestNode
   state.proxmoxNewGuestNode = ""
   pendingProxmoxFocus = "proxmoxNewDatabase-" & node
+  redraw(kxi)
+
+proc openNewVm*(state: AppState, node: string) =
+  ## Open the VM profile and official image dialog for this exact node (owner decisions 1 Dec 2026);
+  ## nothing is sent until it is prepared.
+  if state.proxmoxActionBusy or state.proxmoxConfirming.len > 0 or node.len == 0: return
+  state.proxmoxActionError = ""
+  state.proxmoxChangeGuest = 0
+  state.proxmoxNewGuestNode = ""
+  state.proxmoxNewVmNode = node
+  changeDraftDone = true  # a newly opened dialog starts empty
+  pendingProxmoxFocus = "proxmoxNewVmClose"
+  redraw(kxi)
+
+proc closeNewVm*(state: AppState) =
+  let node = state.proxmoxNewVmNode
+  state.proxmoxNewVmNode = ""
+  pendingProxmoxFocus = "proxmoxNewVm-" & node
   redraw(kxi)
 
 proc proposeNewGuest*(state: AppState, node, action: string, fields: JsonNode) {.async.} =
@@ -325,6 +344,7 @@ proc proposeNewGuest*(state: AppState, node, action: string, fields: JsonNode) {
     if not matchesProxmoxActionRequest(state, request): return
     state.proxmoxActions = mergeProxmoxAction(state.proxmoxActions, proposed)
     state.proxmoxNewGuestNode = ""
+    state.proxmoxNewVmNode = ""
     changeDraftDone = true
     if proposed.status == "waiting_approval":
       state.proxmoxConfirming = proposed.actionId

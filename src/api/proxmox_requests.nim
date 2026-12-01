@@ -64,7 +64,9 @@ proc proposeProxmoxNewGuest*(csrfToken, node, action, submissionId: string,
   if not reply.ok:
     raise refusal(reply, "The new guest could not be prepared.")
   let proposed = parseProxmoxAction(decodeJson(reply.body))
-  if proposed.node != node or proposed.vmid < 1 or proposed.action != action:
+  # A new guest comes back with the VMID the AI froze; a node change (image download) with none.
+  let targetOk = (if action in nodeChanges: proposed.vmid == 0 else: proposed.vmid >= 1)
+  if proposed.node != node or not targetOk or proposed.action != action:
     raise newException(ValueError, "The prepared guest did not match the chosen node.")
   return proposed
 

@@ -30,8 +30,14 @@ const
   ## Changes offered on an existing guest, in the order the dashboard lists them.
   guestChanges* = ["set_resources", "resize_disk", "set_options", "snapshot_create", "backup_now", "clone",
                    "snapshot_rollback", "snapshot_delete", "delete"]
-  ## Changes the server accepts that make a new guest (no source guest is changed).
-  newGuestChanges* = ["create", "backup_restore", "database_create"]
+  ## Changes the server accepts that make a new guest (no source guest is changed), and the
+  ## image download, which changes the node's image storage and no guest (1 Dec 2026).
+  newGuestChanges* = ["create", "backup_restore", "database_create", "vm_create"]
+  nodeChanges* = ["image_download"]
+  ## The AI's reviewed VM profiles and its pinned official images (owner decisions 1 Dec 2026). The AI
+  ## freezes each one's image, size, VMID, name and address; the dashboard only names one.
+  vmProfiles* = ["ai-server", "ci-build", "network-dash", "pentest"]
+  officialImages* = ["fedora-cloud-45", "ubuntu-26.04-cloud", "opnsense-26.7", "kali-2026.3-installer"]
   ## Database engines the AI service creates from their official images.
   databaseEngines* = [("postgresql", "PostgreSQL"), ("mariadb", "MariaDB")]
   destructiveChanges = ["delete", "snapshot_delete", "snapshot_rollback", "backup_restore"]
@@ -62,11 +68,13 @@ proc changeSpec(action: string): ChangeSpec =
                                    optional: @[("hostname", fkText), ("newid", fkInt), ("storage", fkText),
                                                ("cores", fkInt), ("memory_mib", fkInt), ("disk_gib", fkInt),
                                                ("data_gib", fkInt)])
+  of "vm_create": ChangeSpec(required: @[("profile", fkText)], optional: @[("name", fkText), ("newid", fkInt)])
+  of "image_download": ChangeSpec(required: @[("image", fkText)])
   of "delete": ChangeSpec()
   else: raise newException(ValueError, "Choose one action for one exact guest.")
 
 proc knownAction(action: string): bool =
-  action in powerActions or action in guestChanges or action in newGuestChanges
+  action in powerActions or action in guestChanges or action in newGuestChanges or action in nodeChanges
 
 proc guestChangeActions*(status: string): seq[string] =
   ## The changes offered for a guest in this state; the server and Proxmox re-check them.
@@ -93,6 +101,8 @@ proc changeActionLabel*(action: string): string =
   of "clone": "Clone"
   of "create": "Create container"
   of "database_create": "Create database"
+  of "vm_create": "Create VM"
+  of "image_download": "Download image"
   of "delete": "Delete guest"
   else: action
 
@@ -161,8 +171,12 @@ proc parseProxmoxAction*(node: JsonNode): ProxmoxAction =
   if result.status notin actionStatuses: invalid()
   result.node = text(node, "node", limit = 64)
   let vmid = node{"vmid"}
-  if vmid == nil or vmid.kind != JInt or vmid.getBiggestInt < 1 or vmid.getBiggestInt > 999_999_999: invalid()
-  result.vmid = int(vmid.getBiggestInt)
+  if result.action in nodeChanges:
+    # A node change has no guest: its VMID is null (0 here), never a number.
+    if vmid != nil and vmid.kind != JNull: invalid()
+  else:
+    if vmid == nil or vmid.kind != JInt or vmid.getBiggestInt < 1 or vmid.getBiggestInt > 999_999_999: invalid()
+    result.vmid = int(vmid.getBiggestInt)
   result.kind = text(node, "type", nullable = true, limit = 16)
   result.name = text(node, "name", nullable = true, limit = 128)
   result.risk = text(node, "risk", nullable = true, limit = 16)
@@ -235,19 +249,26 @@ proc addChangeFields(payload: JsonNode, action: string, fields: JsonNode) =
 proc proxmoxChangePayload*(node: string, vmid: int, action, submissionId: string, fields: JsonNode): JsonNode =
   ## One change for one exact guest with exactly its own typed fields; anything else is refused
   ## here, before it is sent (the server refuses it too).
-  if action in powerActions or action in newGuestChanges or not knownAction(action) or node.len == 0 or
+  if action in powerActions or action in newGuestChanges or action in nodeChanges or not knownAction(action) or
+     node.len == 0 or
      vmid < 1 or submissionId.len == 0 or fields.kind != JObject:
     raise newException(ValueError, "Choose one action for one exact guest.")
   result = %*{"node": node, "vmid": vmid, "action": action, "submission_id": submissionId}
   addChangeFields(result, action, fields)
 
 proc proxmoxNewGuestPayload*(node, action, submissionId: string, fields: JsonNode): JsonNode =
-  ## A guest that does not exist yet: the node and the change's own fields, never a source VMID
-  ## (the AI asks Proxmox for a free one and freezes it in the approval).
-  if action notin newGuestChanges or node.len == 0 or submissionId.len == 0 or fields.kind != JObject:
+  ## A guest that does not exist yet, or a node change: the node and the change's own fields, never
+  ## a source VMID (the AI asks Proxmox for a free one and freezes it in the approval).
+  if action notin newGuestChanges and action notin nodeChanges or node.len == 0 or submissionId.len == 0 or
+     fields.kind != JObject:
     raise newException(ValueError, "Choose a new guest on one exact node.")
   result = %*{"node": node, "action": action, "submission_id": submissionId}
   addChangeFields(result, action, fields)
+  # Only a reviewed profile or a pinned image is named; the AI refuses any other one too.
+  if action == "vm_create" and result["profile"].getStr notin vmProfiles:
+    raise newException(ValueError, "Choose one of Janus's VM profiles.")
+  if action == "image_download" and result["image"].getStr notin officialImages:
+    raise newException(ValueError, "Choose one of Janus's pinned official images.")
 
 proc proxmoxDecisionPayload*(approve: bool, confirmName: string): JsonNode =
   ## A destructive approval carries the name the owner typed; a rejection never needs it.

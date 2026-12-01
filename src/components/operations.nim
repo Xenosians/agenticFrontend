@@ -142,6 +142,15 @@ proc renderNewDatabaseButton(state: AppState, nodeName: string): VNode =
     text "New database"
     proc onclick(event: Event, node: VNode) = openNewGuest(state, nodeName)
 
+proc renderNewVmButton(state: AppState, nodeName: string): VNode =
+  ## One proc per node row, so the button keeps its own exact node (owner decisions 1 Dec 2026).
+  result = buildHtml(button(id = cstring("proxmoxNewVm-" & nodeName), class = "secondary-action",
+      `aria-label` = cstring("New VM on " & nodeName), `aria-haspopup` = "dialog",
+      disabled = state.proxmoxActionBusy or state.proxmoxConfirming.len > 0,
+      title = "Create a VM from a profile, or download its official image, on this node")):
+    text "New VM"
+    proc onclick(event: Event, node: VNode) = openNewVm(state, nodeName)
+
 # The change dialog keeps each field's text as typed; the payload is built and checked only on Prepare.
 var changeDraft: seq[(string, string)]
 
@@ -406,6 +415,78 @@ proc renderNewDatabase(state: AppState): VNode =
           changeDraft = @[]
           closeNewGuest(state)
 
+const
+  ## What each profile is and is built from: the AI's reviewed profiles (services/vm_profiles.py),
+  ## which freeze the image, size, VMID, name and address. Shown only; the AI decides.
+  vmProfileChoices = [("ai-server", "AI server (RAG/LLM)"), ("ci-build", "CI/build host"),
+                      ("network-dash", "Network dashboard"), ("pentest", "Pentest, isolated")]
+  vmProfileFacts = [("ai-server", "Fedora Cloud 45 · 4 cores · 4 GiB · 40 GiB · SSH key login"),
+                    ("ci-build", "Ubuntu 26.04 LTS cloud image · 2 cores · 2 GiB · 32 GiB · SSH key login"),
+                    ("network-dash", "OPNsense 26.7 installer · 2 cores · 2 GiB · 16 GiB · install on the console"),
+                    ("pentest", "Kali 2026.3 full installer · 2 cores · 2 GiB · 32 GiB · network unplugged")]
+  officialImageChoices = [("fedora-cloud-45", "Fedora Cloud 45"), ("ubuntu-26.04-cloud", "Ubuntu 26.04 LTS cloud"),
+                          ("opnsense-26.7", "OPNsense 26.7"), ("kali-2026.3-installer", "Kali 2026.3 installer")]
+
+proc chosenDraft(name: string, choices: openArray[(string, string)]): string =
+  ## The chosen value, or the first choice while none is chosen (a select shows its first option).
+  result = choices[0][0]
+  for (value, _) in choices:
+    if value == draftValue(name): result = value
+
+proc renderNewVm(state: AppState): VNode =
+  ## A VM from one reviewed profile, or that profile's official image, on one exact node (owner
+  ## decisions 1 Dec 2026). The owner names only the profile or the image; the AI freezes the rest and
+  ## the confirmation shows it before anything runs.
+  if changeDraftDone:
+    changeDraft = @[]
+    changeDraftDone = false
+  let node = state.proxmoxNewVmNode
+  let profile = chosenDraft("profile", vmProfileChoices)
+  let image = chosenDraft("image", officialImageChoices)
+  var facts = ""
+  for (key, fact) in vmProfileFacts:
+    if key == profile: facts = fact
+  let title = "New VM on " & node
+  result = buildHtml(tdiv(class = "proxmox-confirm-backdrop")):
+    tdiv(class = "proxmox-confirm proxmox-change", role = "dialog", `aria-modal` = "true",
+         `aria-label` = cstring(title)):
+      h3: text title
+      p(class = "operation-note"):
+        text "Janus creates the VM stopped, in the janus pool, from its vendor's official image whose " &
+          "checksum it pins. The next step shows the exact VM, name and address before anything runs; " &
+          "starting it is a separate approval."
+      if state.proxmoxActionError.len > 0:
+        p(class = "operation-error", role = "alert"): text state.proxmoxActionError
+      tdiv(class = "proxmox-change-form"):
+        renderDraftChoice("profile", "Profile", vmProfileChoices)
+        p(class = "operation-note proxmox-vm-facts"): text facts
+        renderDraftChoice("image", "Image", officialImageChoices)
+        p(class = "operation-note"):
+          text "Download an image first if the node does not have it yet; Proxmox keeps it only if its " &
+            "SHA-256 matches the pinned value."
+      tdiv(class = "proxmox-confirm-actions"):
+        button(id = "proxmoxNewVmClose", class = "secondary-action", disabled = state.proxmoxActionBusy):
+          text "Close"
+          proc onclick(event: Event, node: VNode) =
+            changeDraft = @[]
+            closeNewVm(state)
+        button(class = "secondary-action", disabled = state.proxmoxActionBusy):
+          text "Download image"
+          proc onclick(event: Event, node: VNode) =
+            discard proposeNewGuest(state, state.proxmoxNewVmNode, "image_download",
+                                    %*{"image": chosenDraft("image", officialImageChoices)})
+        button(class = "primary-action", disabled = state.proxmoxActionBusy):
+          text (if state.proxmoxActionBusy: "Preparing…" else: "Prepare")
+          proc onclick(event: Event, node: VNode) =
+            # The draft stays until the server answers, so a refusal keeps the choice for another try.
+            discard proposeNewGuest(state, state.proxmoxNewVmNode, "vm_create",
+                                    %*{"profile": chosenDraft("profile", vmProfileChoices)})
+      proc onkeydown(event: Event, node: VNode) =
+        if eventKey(event) == "Escape" and not state.proxmoxActionBusy:
+          stopEvent(event)
+          changeDraft = @[]
+          closeNewVm(state)
+
 proc renderProxmoxConfirm(state: AppState): VNode =
   ## The server's own description of the exact target; nothing runs until Confirm.
   let action = confirmingAction(state)
@@ -435,10 +516,15 @@ proc renderProxmoxConfirm(state: AppState): VNode =
                 else: "The restored guest replaces nothing, but its data comes only from the backup.")
       p(id = "proxmoxConfirmText", class = "proxmox-confirm-text"): text action.approvalText
       dl(class = "proxmox-confirm-target"):
-        tdiv:
-          dt: text "Guest"
-          dd: text proxmoxGuestKind(action.kind) & " " & $action.vmid &
-            (if action.name.len > 0: " (" & action.name & ")" else: "")
+        if action.action in nodeChanges:
+          tdiv:
+            dt: text "Image"
+            dd: text action.name
+        else:
+          tdiv:
+            dt: text "Guest"
+            dd: text proxmoxGuestKind(action.kind) & " " & $action.vmid &
+              (if action.name.len > 0: " (" & action.name & ")" else: "")
         tdiv:
           dt: text "Node"
           dd: text action.node
@@ -478,8 +564,11 @@ proc renderProxmoxConfirm(state: AppState): VNode =
 proc renderProxmoxAction(state: AppState, action: ProxmoxAction): VNode =
   result = buildHtml(li(class = "proxmox-action", `data-status` = cstring(action.status))):
     tdiv(class = "proxmox-action-heading"):
-      strong: text proxmoxActionLabel(action.action) & " " & proxmoxGuestKind(action.kind) & " " & $action.vmid &
-        (if action.name.len > 0: " (" & action.name & ")" else: "") & " on " & action.node
+      strong: text (if action.action in nodeChanges: proxmoxActionLabel(action.action) & " " & action.name &
+                     " on " & action.node
+                   else: proxmoxActionLabel(action.action) & " " & proxmoxGuestKind(action.kind) & " " &
+                     $action.vmid & (if action.name.len > 0: " (" & action.name & ")" else: "") & " on " &
+                     action.node)
       span(class = "capability-badge"): text proxmoxActionStatusLabel(action.status)
     if action.observedStatus.len > 0:
       p(class = "operation-note"):
@@ -836,7 +925,9 @@ proc renderProxmoxDashboard(state: AppState): VNode =
                   td:
                     # A new guest is made only on a node that is online now; Proxmox re-checks it.
                     if node.status == "online":
-                      renderNewDatabaseButton(state, node.name)
+                      tdiv(class = "proxmox-node-actions"):
+                        renderNewDatabaseButton(state, node.name)
+                        renderNewVmButton(state, node.name)
         if snapshot.nodesTruncated:
           p(class = "operation-note", role = "status"): text "More nodes exist than this dashboard displays."
       tdiv(class = "proxmox-table-section"):
@@ -878,6 +969,8 @@ proc renderProxmoxDashboard(state: AppState): VNode =
       renderProxmoxChange(state)
     elif state.proxmoxNewGuestNode.len > 0:
       renderNewDatabase(state)
+    elif state.proxmoxNewVmNode.len > 0:
+      renderNewVm(state)
 
 proc tailnetFailureTitle(code: string): string =
   case code

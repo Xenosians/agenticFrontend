@@ -133,7 +133,7 @@ suite "New guests from the dashboard (23 Nov 2026: database create was chat-only
                                            %*{"hostname": "lab-3", "template": "local:vztmpl/alpine.tar.xz",
                                               "cores": 1, "memory_mib": 256, "disk_gib": 2, "storage": "local-lvm"})
     check container["template"] == %"local:vztmpl/alpine.tar.xz" and not container.hasKey("vmid")
-    check newGuestChanges == ["create", "backup_restore", "database_create"]
+    check "database_create" in newGuestChanges
     check changeActionLabel("database_create") == "Create database"
 
   test "a database without a hostname is sent without one (1 Dec 2026: Janus names it)":
@@ -176,3 +176,53 @@ suite "New guests from the dashboard (23 Nov 2026: database create was chat-only
       broken[bad[0]] = bad[1]
       expect ValueError:
         discard parseProxmoxAction(broken)
+
+
+suite "VM profiles and official images from the dashboard (1 Dec 2026: owner decisions)":
+  const submission = "6f1c2a4e-1b2c-4d3e-8f9a-0b1c2d3e4f5b"
+
+  test "a profile VM names the node and its profile only; Janus freezes the rest":
+    let vm = proxmoxNewGuestPayload("pve-b", "vm_create", submission, %*{"profile": "network-dash"})
+    check vm == %*{"node": "pve-b", "action": "vm_create", "submission_id": submission, "profile": "network-dash"}
+    check not vm.hasKey("vmid")
+    check newGuestChanges == ["create", "backup_restore", "database_create", "vm_create"]
+    check changeActionLabel("vm_create") == "Create VM"
+    check vmProfiles == ["ai-server", "ci-build", "network-dash", "pentest"]
+
+  test "an image download names the node and one catalogue image, never a guest":
+    let image = proxmoxNewGuestPayload("pve-b", "image_download", submission, %*{"image": "opnsense-26.7"})
+    check image == %*{"node": "pve-b", "action": "image_download", "submission_id": submission,
+                      "image": "opnsense-26.7"}
+    check changeActionLabel("image_download") == "Download image"
+    check officialImages == ["fedora-cloud-45", "ubuntu-26.04-cloud", "opnsense-26.7", "kali-2026.3-installer"]
+
+  test "a URL, a checksum, a plan or an unknown profile is refused before it is sent":
+    for (action, fields) in [("vm_create", %*{"profile": "windows"}),
+                             ("vm_create", newJObject()),
+                             ("vm_create", %*{"profile": "ai-server", "plan": {"vmid": 1}}),
+                             ("vm_create", %*{"profile": "ai-server", "address": "10.77.0.120"}),
+                             ("image_download", %*{"image": "debian-13"}),
+                             ("image_download", %*{"image": "opnsense-26.7", "url": "https://example.com/x.iso"}),
+                             ("image_download", %*{"image": "opnsense-26.7", "checksum": "00"}),
+                             ("image_download", newJObject())]:
+      expect ValueError:
+        discard proxmoxNewGuestPayload("pve-b", action, submission, fields)
+
+  test "an image download has no guest; every other action still needs one":
+    var node = action("waiting_approval")
+    node["action"] = %"image_download"
+    node["vmid"] = newJNull()
+    node["type"] = newJNull()
+    node["name"] = %"opnsense-26.7"
+    let parsed = parseProxmoxAction(node)
+    check parsed.vmid == 0 and parsed.name == "opnsense-26.7"
+    check proxmoxActionLabel(parsed.action) == "Download image"
+    var guestless = action("waiting_approval")
+    guestless["vmid"] = newJNull()
+    expect ValueError:
+      discard parseProxmoxAction(guestless)
+    var vm = action("succeeded")
+    vm["action"] = %"vm_create"
+    vm["vmid"] = %101
+    vm["type"] = %"qemu"
+    check parseProxmoxAction(vm).vmid == 101
