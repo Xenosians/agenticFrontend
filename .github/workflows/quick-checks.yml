@@ -43,7 +43,7 @@ jobs:
         run: |
           nim js --hints:off -o:.runtime/job_submission_client_driver.js tests/job_submission_client_driver.nim
           nim js --hints:off -o:.runtime/job_submission_flow_driver.js tests/job_submission_flow_driver.nim
-          node --test tests/test_job_submission.js tests/test_job_submission_client.js \
-            tests/test_job_submission_flow.js tests/test_job_socket.js tests/test_room3d_models.js
+          # Every JS unit file, as the local gate runs them, so a new one is never left out.
+          node --test tests/*.js
       - name: Release build of the bundle
         run: nimble -y build -d:release
