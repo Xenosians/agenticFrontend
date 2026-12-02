@@ -2,7 +2,7 @@
 
 The agents sit at the bottom of the chat list (owner decision, 18 November; the strip above the message
 box is gone) and open the agents' room large. The Run Inspector's Ludus tab
-seats every agent at his own desk in one room (F1b) that zooms in whole-pixel steps and opens large. The owner can hide them in
+works every agent at his own station in the Ludus (owner decision, 2 December) and opens large. The owner can hide them in
 Settings > Appearance; the choice is saved with the account. Isolated HTTP fixtures only.
 Run after rebuilding: python tests/test_gladiators.py
 """
@@ -219,7 +219,7 @@ class GladiatorTests(navigation.ChatNavigationTests):
         preview.click()
         dialog = self.page.get_by_role("dialog", name="Agents' world", exact=True)
         expect(dialog).to_be_visible()
-        self.assertEqual(dialog.locator(".world-desk").evaluate_all("nodes => nodes.map(n => n.dataset.agent)"),
+        self.assertEqual(dialog.locator(".world-station").evaluate_all("nodes => nodes.map(n => n.dataset.agent)"),
                          ["hub", "networking-specialist", "proxmox-specialist"])
         self.page.keyboard.press("Escape")
         expect(dialog).to_have_count(0)
@@ -330,14 +330,14 @@ class GladiatorTests(navigation.ChatNavigationTests):
         expect(dialog).to_be_visible()
         return dialog
 
-    def test_the_agents_room_seats_every_agent_at_his_own_desk(self):
+    def test_the_ludus_gives_every_agent_his_own_station(self):
         dialog = self.open_room()
-        desks = dialog.locator(".world-desk")
-        # One desk per agent the catalog names, the hub's first; nothing is invented.
-        self.assertEqual(desks.evaluate_all("nodes => nodes.map(n => n.dataset.agent)"),
+        stations = dialog.locator(".world-station")
+        # One station per agent the catalog names, the hub's first; nothing is invented.
+        self.assertEqual(stations.evaluate_all("nodes => nodes.map(n => n.dataset.agent)"),
                          ["hub", "networking-specialist", "proxmox-specialist"])
-        specialist = dialog.locator('.world-desk[data-agent="proxmox-specialist"]')
-        # Each desk says whose it is and what he is doing, for people who cannot see the art.
+        specialist = dialog.locator('.world-station[data-agent="proxmox-specialist"]')
+        # Each station says whose it is and what he is doing, for people who cannot see the art.
         expect(specialist).to_have_attribute("aria-label", "Proxmox specialist, asleep")
         # The top bar: no request yet, nothing counted but those asleep.
         bar = dialog.locator(".room-topbar")
@@ -345,7 +345,7 @@ class GladiatorTests(navigation.ChatNavigationTests):
         expect(bar.locator('.room-counter[data-counter="busy"]')).to_contain_text("0")
         # The world fills the window without scrolling the page.
         self.assertFalse(self.page.evaluate("() => document.documentElement.scrollWidth > window.innerWidth"))
-        # Choosing a desk says who works there and what he is doing.
+        # Choosing a station says who works there and what he is doing.
         specialist.click()
         expect(dialog.get_by_role("region", name="Proxmox specialist", exact=True)).to_contain_text(
             "Proxmox specialist is asleep.")
@@ -366,17 +366,17 @@ class GladiatorTests(navigation.ChatNavigationTests):
         expect(self.preview()).to_be_focused()
         self.assertEqual(self.errors, [])
 
-    def test_the_expanded_room_is_drawn_in_3d_from_the_same_seats_and_keeps_its_desks(self):
+    def test_the_expanded_ludus_is_drawn_in_3d_from_the_same_seats_and_keeps_its_stations(self):
         """2.5D isometric voxel room (owner decision, 17 November): three.js draws the expanded room."""
         dialog = self.open_room()
         canvas = dialog.locator("canvas.room3d-canvas")
         expect(canvas).to_have_count(1)
-        # The canvas names the room for screen readers; the desks stay as the accessible layer.
+        # The canvas names the ludus for screen readers; the stations stay as the accessible layer.
         expect(canvas).to_have_attribute("role", "img")
         expect(canvas).to_have_attribute("aria-label", "Agents' world: Janus (hub), walking about; "
                                                        "Networking specialist, asleep; Proxmox specialist, asleep; "
-                                                       "you are on tile 4, 3")
-        self.assertEqual(dialog.locator(".world-desk").evaluate_all("nodes => nodes.map(n => n.dataset.agent)"),
+                                                       "you are on tile 3, 6")
+        self.assertEqual(dialog.locator(".world-station").evaluate_all("nodes => nodes.map(n => n.dataset.agent)"),
                          ["hub", "networking-specialist", "proxmox-specialist"])
         # The seats the 3D room draws are exactly the app's own: same agents, order and states.
         seats = self.page.evaluate("() => globalThis.__room3dSeats")
@@ -398,12 +398,12 @@ class GladiatorTests(navigation.ChatNavigationTests):
     def test_without_webgl_the_expanded_room_stays_2d(self):
         self.page.add_init_script("""HTMLCanvasElement.prototype.getContext = function () { return null; };""")
         dialog = self.open_room()
-        expect(dialog.locator(".world-desk")).to_have_count(3)
+        expect(dialog.locator(".world-station")).to_have_count(3)
         expect(dialog.locator("canvas.room3d-canvas")).to_have_count(0)
         expect(dialog.locator(".world-stage")).not_to_have_class(re.compile("room3d-on"))
         self.assertEqual(self.errors, [])
 
-    def test_in_the_room_the_hub_walks_to_the_specialists_desk_and_the_bar_follows_the_job(self):
+    def test_in_the_ludus_the_hub_walks_to_the_specialists_station_and_the_bar_follows_the_job(self):
         self.job_status = "processing"
         self.serve_job_socket()
         self.page.set_viewport_size({"width": 1440, "height": 900})
@@ -419,19 +419,19 @@ class GladiatorTests(navigation.ChatNavigationTests):
         self.preview().click()
         dialog = self.page.get_by_role("dialog", name="Agents' world", exact=True)
         expect(dialog).to_be_visible()
-        hub = dialog.locator('.world-desk[data-agent="hub"]')
-        specialist = dialog.locator('.world-desk[data-agent="proxmox-specialist"]')
+        hub = dialog.locator('.world-station[data-agent="hub"]')
+        specialist = dialog.locator('.world-station[data-agent="proxmox-specialist"]')
         bar = dialog.locator(".room-topbar")
         seats = "() => (globalThis.__room3dSeats || []).map(s => [s.agent, s.state, s.screen, s.visiting].join('|'))"
         self.push_progress("routing", "hub")
         expect(hub).to_have_attribute("aria-label", "Janus (hub), thinking")
         expect(bar.locator(".room-step")).to_have_attribute("aria-valuenow", "1")
         self.push_progress("executing", "proxmox-specialist")
-        # The hub leaves his seat and stands at the proxmox specialist's desk, who types at a working screen.
-        expect(hub).to_have_attribute("aria-label", "Janus (hub), at the proxmox specialist's desk")
+        # The hub leaves his tribunal and stands at the proxmox specialist's forge, who works there.
+        expect(hub).to_have_attribute("aria-label", "Janus (hub), at the proxmox specialist's station")
         expect(specialist).to_have_attribute("aria-label", "Proxmox specialist, working")
         self.page.wait_for_function(seats + ".includes('proxmox-specialist|working|working|')")
-        # The hub, still thinking, stands at that desk (the 3D seats say whom he visits).
+        # The hub, still thinking, stands at that station (the 3D seats say whom he visits).
         self.assertIn("hub|thinking|on|proxmox-specialist", self.page.evaluate(seats))
         expect(bar.locator(".room-step")).to_have_attribute("aria-valuenow", "3")
         expect(bar.locator(".room-counter[data-counter=\"busy\"]")).to_contain_text("2")

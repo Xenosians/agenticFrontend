@@ -2,34 +2,34 @@
 var framePtr = null;
 var excHandler = 0;
 var lastJSError = null;
-var NTI603985826 = {size: 0, kind: 17, base: null, node: null, finalizer: null};
+var NTI603985832 = {size: 0, kind: 17, base: null, node: null, finalizer: null};
 var NTI2231369982 = {size: 0, kind: 18, base: null, node: null, finalizer: null};
-var NTI603985804 = {size: 0, kind: 17, base: null, node: null, finalizer: null};
+var NTI603985810 = {size: 0, kind: 17, base: null, node: null, finalizer: null};
 var NTI3187671130 = {size: 0, kind: 18, base: null, node: null, finalizer: null};
-var NTI603985774 = {size: 0, kind: 17, base: null, node: null, finalizer: null};
+var NTI603985780 = {size: 0, kind: 17, base: null, node: null, finalizer: null};
 var NTI3170894009 = {size: 0, kind: 18, base: null, node: null, finalizer: null};
 var NTI2600468487 = {size: 0, kind: 18, base: null, node: null, finalizer: null};
 var NTI3254779950 = {size: 0, kind: 18, base: null, node: null, finalizer: null};
-var NTI3204449715 = {size: 0, kind: 18, base: null, node: null, finalizer: null};
+var NTI3204449730 = {size: 0, kind: 18, base: null, node: null, finalizer: null};
 var NTI3204448260 = {size: 0, kind: 14, base: null, node: null, finalizer: null};
-var NTI3204449676 = {size: 0, kind: 18, base: null, node: null, finalizer: null};
+var NTI3204449691 = {size: 0, kind: 18, base: null, node: null, finalizer: null};
 var NTI3254779909 = {size: 0, kind: 18, base: null, node: null, finalizer: null};
 var NTI3254779911 = {size: 0, kind: 18, base: null, node: null, finalizer: null};
-var NTI3204448371 = {size: 0, kind: 24, base: null, node: null, finalizer: null};
-var NTI3204449493 = {size: 0, kind: 24, base: null, node: null, finalizer: null};
-var NTI3204448551 = {size: 0, kind: 24, base: null, node: null, finalizer: null};
-var NTI3204448403 = {size: 0, kind: 18, base: null, node: null, finalizer: null};
-var NTI3204448400 = {size: 0, kind: 24, base: null, node: null, finalizer: null};
-var NTI3204448397 = {size: 0, kind: 18, base: null, node: null, finalizer: null};
-var NTI603985692 = {size: 0, kind: 17, base: null, node: null, finalizer: null};
+var NTI3204448378 = {size: 0, kind: 24, base: null, node: null, finalizer: null};
+var NTI3204449508 = {size: 0, kind: 24, base: null, node: null, finalizer: null};
+var NTI3204448566 = {size: 0, kind: 24, base: null, node: null, finalizer: null};
+var NTI3204448418 = {size: 0, kind: 18, base: null, node: null, finalizer: null};
+var NTI3204448415 = {size: 0, kind: 24, base: null, node: null, finalizer: null};
+var NTI3204448412 = {size: 0, kind: 18, base: null, node: null, finalizer: null};
+var NTI603985698 = {size: 0, kind: 17, base: null, node: null, finalizer: null};
 var NTI2600468485 = {size: 0, kind: 14, base: null, node: null, finalizer: null};
 var NTI2600468484 = {size: 0, kind: 14, base: null, node: null, finalizer: null};
 var NTI2600468486 = {size: 0, kind: 18, base: null, node: null, finalizer: null};
-var NTI603985667 = {size: 0, kind: 17, base: null, node: null, finalizer: null};
-var NTI3170894340 = {size: 0, kind: 24, base: null, node: null, finalizer: null};
-var NTI3204448379 = {size: 0, kind: 24, base: null, node: null, finalizer: null};
-var NTI3204449669 = {size: 0, kind: 24, base: null, node: null, finalizer: null};
-var NTI3204449668 = {size: 0, kind: 18, base: null, node: null, finalizer: null};
+var NTI603985670 = {size: 0, kind: 17, base: null, node: null, finalizer: null};
+var NTI3170894355 = {size: 0, kind: 24, base: null, node: null, finalizer: null};
+var NTI3204448386 = {size: 0, kind: 24, base: null, node: null, finalizer: null};
+var NTI3204449684 = {size: 0, kind: 24, base: null, node: null, finalizer: null};
+var NTI3204449683 = {size: 0, kind: 18, base: null, node: null, finalizer: null};
 var NTI3204448259 = {size: 0, kind: 18, base: null, node: null, finalizer: null};
 var NTI3204448261 = {size: 0, kind: 18, base: null, node: null, finalizer: null};
 var NTI3204448264 = {size: 0, kind: 24, base: null, node: null, finalizer: null};
@@ -4202,19 +4202,19 @@ NTI3204448261.node = NNI3204448261;
 NTI3204448264.base = NTI3204448261;
 var NNI3204448262 = {kind: 2, len: 3, offset: 0, typ: null, name: null, sons: [{kind: 1, offset: "width", len: 0, typ: NTI33554435, name: "width", sons: null}, 
 {kind: 1, offset: "height", len: 0, typ: NTI33554435, name: "height", sons: null}, 
-{kind: 1, offset: "desks", len: 0, typ: NTI3204448264, name: "desks", sons: null}]};
+{kind: 1, offset: "stations", len: 0, typ: NTI3204448264, name: "stations", sons: null}]};
 NTI3204448262.node = NNI3204448262;
-NTI3204449669.base = NTI3204448259;
-var NNI3204449668 = {kind: 2, len: 4, offset: 0, typ: null, name: null, sons: [{kind: 1, offset: "floor", len: 0, typ: NTI3204448262, name: "floor", sons: null}, 
+NTI3204449684.base = NTI3204448259;
+var NNI3204449683 = {kind: 2, len: 4, offset: 0, typ: null, name: null, sons: [{kind: 1, offset: "floor", len: 0, typ: NTI3204448262, name: "floor", sons: null}, 
 {kind: 1, offset: "tile", len: 0, typ: NTI3204448259, name: "tile", sons: null}, 
-{kind: 1, offset: "path", len: 0, typ: NTI3204449669, name: "path", sons: null}, 
+{kind: 1, offset: "path", len: 0, typ: NTI3204449684, name: "path", sons: null}, 
 {kind: 1, offset: "card", len: 0, typ: NTI33554449, name: "card", sons: null}]};
-NTI3204449668.node = NNI3204449668;
-NTI3204448379.base = NTI3204448259;
-NTI3170894340.base = NTI33554449;
-var NNI603985667 = {kind: 1, offset: "drawn3d0", len: 0, typ: NTI33554466, name: "drawn3d0", sons: null};
-NTI603985667.node = NNI603985667;
-NTI603985667.base = NTI33555179;
+NTI3204449683.node = NNI3204449683;
+NTI3204448386.base = NTI3204448259;
+NTI3170894355.base = NTI33554449;
+var NNI603985670 = {kind: 1, offset: "drawn3d0", len: 0, typ: NTI33554466, name: "drawn3d0", sons: null};
+NTI603985670.node = NNI603985670;
+NTI603985670.base = NTI33555179;
 var NNI2600468484 = {kind: 2, offset: 0, typ: null, name: null, len: 8, sons: {"0": {kind: 1, offset: 0, typ: NTI2600468484, name: "rpIdle", len: 0, sons: null}, 
 "1": {kind: 1, offset: 1, typ: NTI2600468484, name: "rpTyping", len: 0, sons: null}, 
 "2": {kind: 1, offset: 2, typ: NTI2600468484, name: "rpPondering", len: 0, sons: null}, 
@@ -4237,22 +4237,22 @@ var NNI2600468486 = {kind: 2, len: 5, offset: 0, typ: null, name: null, sons: [{
 {kind: 1, offset: "screen", len: 0, typ: NTI2600468485, name: "screen", sons: null}, 
 {kind: 1, offset: "visiting", len: 0, typ: NTI33554449, name: "visiting", sons: null}]};
 NTI2600468486.node = NNI2600468486;
-var NNI603985692 = {kind: 2, len: 3, offset: 0, typ: null, name: null, sons: [{kind: 1, offset: "deskAgent0", len: 0, typ: NTI33554449, name: "deskAgent0", sons: null}, 
+var NNI603985698 = {kind: 2, len: 3, offset: 0, typ: null, name: null, sons: [{kind: 1, offset: "stationAgent0", len: 0, typ: NTI33554449, name: "stationAgent0", sons: null}, 
 {kind: 1, offset: "floor1", len: 0, typ: NTI3204448262, name: "floor1", sons: null}, 
 {kind: 1, offset: "goal2", len: 0, typ: NTI3204448259, name: "goal2", sons: null}]};
-NTI603985692.node = NNI603985692;
-NTI603985692.base = NTI33555179;
-var NNI3204448403 = {kind: 2, len: 3, offset: 0, typ: null, name: null, sons: [{kind: 1, offset: "Field0", len: 0, typ: NTI1325400067, name: "Field0", sons: null}, 
+NTI603985698.node = NNI603985698;
+NTI603985698.base = NTI33555179;
+var NNI3204448418 = {kind: 2, len: 3, offset: 0, typ: null, name: null, sons: [{kind: 1, offset: "Field0", len: 0, typ: NTI1325400067, name: "Field0", sons: null}, 
 {kind: 1, offset: "Field1", len: 0, typ: NTI3204448259, name: "Field1", sons: null}, 
 {kind: 1, offset: "Field2", len: 0, typ: NTI3204448259, name: "Field2", sons: null}]};
-NTI3204448403.node = NNI3204448403;
-NTI3204448400.base = NTI3204448403;
-var NNI3204448397 = {kind: 2, len: 2, offset: 0, typ: null, name: null, sons: [{kind: 1, offset: "data", len: 0, typ: NTI3204448400, name: "data", sons: null}, 
+NTI3204448418.node = NNI3204448418;
+NTI3204448415.base = NTI3204448418;
+var NNI3204448412 = {kind: 2, len: 2, offset: 0, typ: null, name: null, sons: [{kind: 1, offset: "data", len: 0, typ: NTI3204448415, name: "data", sons: null}, 
 {kind: 1, offset: "counter", len: 0, typ: NTI33554435, name: "counter", sons: null}]};
-NTI3204448397.node = NNI3204448397;
-NTI3204448551.base = NTI3204448259;
-NTI3204449493.base = NTI3204448259;
-NTI3204448371.base = NTI3204448259;
+NTI3204448412.node = NNI3204448412;
+NTI3204448566.base = NTI3204448259;
+NTI3204449508.base = NTI3204448259;
+NTI3204448378.base = NTI3204448259;
 var NNI3254779911 = {kind: 2, len: 2, offset: 0, typ: null, name: null, sons: [{kind: 1, offset: "Field0", len: 0, typ: NTI33554449, name: "Field0", sons: null}, 
 {kind: 1, offset: "Field1", len: 0, typ: NTI1493172228, name: "Field1", sons: null}]};
 NTI3254779911.node = NNI3254779911;
@@ -4264,12 +4264,12 @@ var NNI3204448260 = {kind: 2, offset: 0, typ: null, name: null, len: 4, sons: {"
 "2": {kind: 1, offset: 2, typ: NTI3204448260, name: "wdLeft", len: 0, sons: null}, 
 "3": {kind: 1, offset: 3, typ: NTI3204448260, name: "wdRight", len: 0, sons: null}}};
 NTI3204448260.node = NNI3204448260;
-var NNI3204449676 = {kind: 2, len: 2, offset: 0, typ: null, name: null, sons: [{kind: 1, offset: "val", len: 0, typ: NTI3204448260, name: "val", sons: null}, 
+var NNI3204449691 = {kind: 2, len: 2, offset: 0, typ: null, name: null, sons: [{kind: 1, offset: "val", len: 0, typ: NTI3204448260, name: "val", sons: null}, 
 {kind: 1, offset: "has", len: 0, typ: NTI33554466, name: "has", sons: null}]};
-NTI3204449676.node = NNI3204449676;
-var NNI3204449715 = {kind: 2, len: 2, offset: 0, typ: null, name: null, sons: [{kind: 1, offset: "val", len: 0, typ: NTI3204448260, name: "val", sons: null}, 
+NTI3204449691.node = NNI3204449691;
+var NNI3204449730 = {kind: 2, len: 2, offset: 0, typ: null, name: null, sons: [{kind: 1, offset: "val", len: 0, typ: NTI3204448260, name: "val", sons: null}, 
 {kind: 1, offset: "has", len: 0, typ: NTI33554466, name: "has", sons: null}]};
-NTI3204449715.node = NNI3204449715;
+NTI3204449730.node = NNI3204449730;
 var NNI3254779950 = {kind: 2, len: 2, offset: 0, typ: null, name: null, sons: [{kind: 1, offset: "Field0", len: 0, typ: NTI33554466, name: "Field0", sons: null}, 
 {kind: 1, offset: "Field1", len: 0, typ: NTI3204448259, name: "Field1", sons: null}]};
 NTI3254779950.node = NNI3254779950;
@@ -4284,21 +4284,21 @@ var NNI3170894009 = {kind: 2, len: 3, offset: 0, typ: null, name: null, sons: [{
 {kind: 1, offset: "Field1", len: 0, typ: NTI33554449, name: "Field1", sons: null}, 
 {kind: 1, offset: "Field2", len: 0, typ: NTI33554435, name: "Field2", sons: null}]};
 NTI3170894009.node = NNI3170894009;
-var NNI603985774 = {kind: 1, offset: "state0", len: 0, typ: NTI1476395030, name: "state0", sons: null};
-NTI603985774.node = NNI603985774;
-NTI603985774.base = NTI33555179;
+var NNI603985780 = {kind: 1, offset: "state0", len: 0, typ: NTI1476395030, name: "state0", sons: null};
+NTI603985780.node = NNI603985780;
+NTI603985780.base = NTI33555179;
 var NNI3187671130 = {kind: 2, len: 2, offset: 0, typ: null, name: null, sons: [{kind: 1, offset: "Field0", len: 0, typ: NTI33554449, name: "Field0", sons: null}, 
 {kind: 1, offset: "Field1", len: 0, typ: NTI1493172228, name: "Field1", sons: null}]};
 NTI3187671130.node = NNI3187671130;
-var NNI603985804 = {kind: 1, offset: "state0", len: 0, typ: NTI1476395030, name: "state0", sons: null};
-NTI603985804.node = NNI603985804;
-NTI603985804.base = NTI33555179;
+var NNI603985810 = {kind: 1, offset: "state0", len: 0, typ: NTI1476395030, name: "state0", sons: null};
+NTI603985810.node = NNI603985810;
+NTI603985810.base = NTI33555179;
 var NNI2231369982 = {kind: 2, len: 2, offset: 0, typ: null, name: null, sons: [{kind: 1, offset: "Field0", len: 0, typ: NTI33554449, name: "Field0", sons: null}, 
 {kind: 1, offset: "Field1", len: 0, typ: NTI1493172228, name: "Field1", sons: null}]};
 NTI2231369982.node = NNI2231369982;
-var NNI603985826 = {kind: 1, offset: "state0", len: 0, typ: NTI1476395030, name: "state0", sons: null};
-NTI603985826.node = NNI603985826;
-NTI603985826.base = NTI33555179;
+var NNI603985832 = {kind: 1, offset: "state0", len: 0, typ: NTI1476395030, name: "state0", sons: null};
+NTI603985832.node = NNI603985832;
+NTI603985832.base = NTI33555179;
 
 function makeNimstrLit(c_p0) {
       var result = [];
@@ -5877,13 +5877,13 @@ var idleSince_3170893851 = [0.0];
 var lastJobKey_3170893852 = [[]];
 var roomExpanded_3170893853 = [false];
 var worldLoaded_3170893854 = [false];
-var worldWalk_3170893855 = [({floor: ({width: 0, height: 0, desks: []}), tile: {Field0: 0, Field1: 0}, path: [], card: []})];
+var worldWalk_3170893855 = [({floor: ({width: 0, height: 0, stations: []}), tile: {Field0: 0, Field1: 0}, path: [], card: []})];
 var worldRoster_3170893856 = [[]];
 var worldChatOpen_3170893857 = [true];
 var worldMenuOpen_3170893858 = [false];
 var worldMotion_3170893859 = [true];
 var worldTimer_3170893860 = [0];
-var escapeInstalled_3170894325 = [false];
+var escapeInstalled_3170894334 = [false];
 var pendingDashboardFocus_3154116647 = [[]];
 var dashboardDismissInstalled_3154116790 = [false];
 
@@ -61319,52 +61319,71 @@ function roomEscape__componentsZgladiators_u273() {
 
 }
 
-function ownerStart__appZworld_u162(floor_p0) {
-  var result_3204448420 = {Field0: 0, Field1: 0};
+function ownerStart__appZworld_u171(floor_p0) {
+  var result_3204448429 = {Field0: 0, Field1: 0};
 
-    result_3204448420 = nimCopy(result_3204448420, {Field0: divInt(floor_p0.width, 2), Field1: subInt(floor_p0.height, 1)}, NTI3204448259);
-
-  return result_3204448420;
-
-}
-
-function newWorldWalk__appZworld_u2736(floor_p0) {
-  var result_3204450994 = ({floor: ({width: 0, height: 0, desks: []}), tile: {Field0: 0, Field1: 0}, path: [], card: []});
-
-    result_3204450994 = nimCopy(result_3204450994, {floor: nimCopy(null, floor_p0, NTI3204448262), tile: nimCopy(null, ownerStart__appZworld_u162(floor_p0), NTI3204448259), path: [], card: []}, NTI3204449668);
-
-  return result_3204450994;
-
-}
-
-function worldFloor__appZworld_u27(roster_p0, columns_p1) {
-  var result_3204448286 = ({width: 0, height: 0, desks: []});
-
-    var perRow_3204448287 = nimMax(1, columns_p1);
+    var middle_3204448430 = divInt(floor_p0.width, 2);
+    var best_3204448431 = 0;
     Label1: {
-      var index_3204448311 = 0;
-      var agent_3204448312 = [];
-      var i_603988590 = 0;
-      var L_603988591 = (roster_p0).length;
+      var x_3204448437 = 0;
+      var colontmp__603988589 = 0;
+      colontmp__603988589 = subInt(floor_p0.width, 1);
+      var res_603988590 = 0;
       Label2: {
           Label3: while (true) {
-          if (!(i_603988590 < L_603988591)) break Label3;
-            index_3204448311 = i_603988590;
-            agent_3204448312 = roster_p0[chckIndx(i_603988590, 0, (roster_p0).length - 1)];
-            result_3204448286.desks.push({agent: nimCopy(null, agent_3204448312, NTI33554449), tile: nimCopy(null, {Field0: addInt(1, mulInt(modInt(index_3204448311, perRow_3204448287), 3)), Field1: addInt(1, mulInt(divInt(index_3204448311, perRow_3204448287), 3))}, NTI3204448259)});;
-            i_603988590 += 1;
-            if (!(((roster_p0).length == L_603988591))) {
+          if (!(res_603988590 <= colontmp__603988589)) break Label3;
+            x_3204448437 = res_603988590;
+            if (((absInt(subInt(x_3204448437, middle_3204448430)) < absInt(subInt(best_3204448431, middle_3204448430))) || ((absInt(subInt(x_3204448437, middle_3204448430)) == absInt(subInt(best_3204448431, middle_3204448430))) && (best_3204448431 < x_3204448437)))) {
+            best_3204448431 = x_3204448437;
+            }
+            
+            res_603988590 = addInt(res_603988590, 3);
+          }
+      };
+    };
+    result_3204448429 = nimCopy(result_3204448429, {Field0: best_3204448431, Field1: subInt(floor_p0.height, 1)}, NTI3204448259);
+
+  return result_3204448429;
+
+}
+
+function newWorldWalk__appZworld_u2757(floor_p0) {
+  var result_3204451015 = ({floor: ({width: 0, height: 0, stations: []}), tile: {Field0: 0, Field1: 0}, path: [], card: []});
+
+    result_3204451015 = nimCopy(result_3204451015, {floor: nimCopy(null, floor_p0, NTI3204448262), tile: nimCopy(null, ownerStart__appZworld_u171(floor_p0), NTI3204448259), path: [], card: []}, NTI3204449683);
+
+  return result_3204451015;
+
+}
+
+function worldFloor__appZworld_u29(roster_p0, columns_p1) {
+  var result_3204448288 = ({width: 0, height: 0, stations: []});
+
+    var perRow_3204448289 = nimMax(1, columns_p1);
+    Label1: {
+      var index_3204448313 = 0;
+      var agent_3204448314 = [];
+      var i_603988594 = 0;
+      var L_603988595 = (roster_p0).length;
+      Label2: {
+          Label3: while (true) {
+          if (!(i_603988594 < L_603988595)) break Label3;
+            index_3204448313 = i_603988594;
+            agent_3204448314 = roster_p0[chckIndx(i_603988594, 0, (roster_p0).length - 1)];
+            result_3204448288.stations.push({agent: nimCopy(null, agent_3204448314, NTI33554449), tile: nimCopy(null, {Field0: addInt(1, mulInt(modInt(index_3204448313, perRow_3204448289), 3)), Field1: addInt(2, mulInt(divInt(index_3204448313, perRow_3204448289), 3))}, NTI3204448259)});;
+            i_603988594 += 1;
+            if (!(((roster_p0).length == L_603988595))) {
             failedAssertImpl__stdZassertions_u86(makeNimstrLit("iterators.nim(187, 11) `len(a) == L` the length of the seq changed while iterating over it"));
             }
             
           }
       };
     };
-    var rows_3204448322 = nimMax(1, divInt(subInt(addInt((roster_p0).length, perRow_3204448287), 1), perRow_3204448287));
-    result_3204448286.width = addInt(addInt(addInt(1, mulInt(subInt(perRow_3204448287, 1), 3)), 1), 1);
-    result_3204448286.height = addInt(1, mulInt(rows_3204448322, 3));
+    var rows_3204448324 = nimMax(1, divInt(subInt(addInt((roster_p0).length, perRow_3204448289), 1), perRow_3204448289));
+    result_3204448288.width = addInt(addInt(addInt(1, mulInt(subInt(perRow_3204448289, 1), 3)), 1), 1);
+    result_3204448288.height = addInt(addInt(2, mulInt(rows_3204448324, 3)), 2);
 
-  return result_3204448286;
+  return result_3204448288;
 
 }
 
@@ -61377,22 +61396,31 @@ function worldColumns__componentsZgladiators_u21(roster_p0) {
 
 }
 
-function inside__appZworld_u85(floor_p0, tile_p1) {
-  var result_3204448344 = false;
+function inside__appZworld_u94(floor_p0, tile_p1) {
+  var result_3204448353 = false;
 
-    result_3204448344 = ((((0 <= tile_p1.Field0) && (0 <= tile_p1.Field1)) && (tile_p1.Field0 < floor_p0.width)) && (tile_p1.Field1 < floor_p0.height));
+    result_3204448353 = ((((0 <= tile_p1.Field0) && (0 <= tile_p1.Field1)) && (tile_p1.Field0 < floor_p0.width)) && (tile_p1.Field1 < floor_p0.height));
 
-  return result_3204448344;
+  return result_3204448353;
 
 }
 
-function HEX3DHEX3D__appZworld_u116(x_p0, y_p1) {
-  var result_3204448376 = false;
+function yardRow__appZworld_u87(floor_p0) {
+  var result_3204448345 = 0;
+
+    result_3204448345 = subInt(floor_p0.height, 2);
+
+  return result_3204448345;
+
+}
+
+function HEX3DHEX3D__appZworld_u125(x_p0, y_p1) {
+  var result_3204448385 = false;
 
   BeforeRet: {
     if (true) {
     if (!((x_p0["Field0"] == y_p1["Field0"]))) {
-    result_3204448376 = false;
+    result_3204448385 = false;
     break BeforeRet;
     }
     
@@ -61400,39 +61428,39 @@ function HEX3DHEX3D__appZworld_u116(x_p0, y_p1) {
     
     if (true) {
     if (!((x_p0["Field1"] == y_p1["Field1"]))) {
-    result_3204448376 = false;
+    result_3204448385 = false;
     break BeforeRet;
     }
     
     }
     
-    result_3204448376 = true;
+    result_3204448385 = true;
     break BeforeRet;
   };
 
-  return result_3204448376;
+  return result_3204448385;
 
 }
 
-function deskAt__appZworld_u89(floor_p0, tile_p1) {
-  var result_3204448348 = [];
+function stationAt__appZworld_u98(floor_p0, tile_p1) {
+  var result_3204448357 = [];
 
   BeforeRet: {
     Label1: {
-      var desk_3204448371 = ({agent: [], tile: {Field0: 0, Field1: 0}});
-      var i_603988595 = 0;
-      var L_603988596 = (floor_p0.desks).length;
+      var station_3204448380 = ({agent: [], tile: {Field0: 0, Field1: 0}});
+      var i_603988599 = 0;
+      var L_603988600 = (floor_p0.stations).length;
       Label2: {
           Label3: while (true) {
-          if (!(i_603988595 < L_603988596)) break Label3;
-            desk_3204448371 = floor_p0.desks[chckIndx(i_603988595, 0, (floor_p0.desks).length - 1)];
-            if (HEX3DHEX3D__appZworld_u116(desk_3204448371.tile, tile_p1)) {
-            result_3204448348 = nimCopy(null, desk_3204448371.agent, NTI33554449);
+          if (!(i_603988599 < L_603988600)) break Label3;
+            station_3204448380 = floor_p0.stations[chckIndx(i_603988599, 0, (floor_p0.stations).length - 1)];
+            if (HEX3DHEX3D__appZworld_u125(station_3204448380.tile, tile_p1)) {
+            result_3204448357 = nimCopy(null, station_3204448380.agent, NTI33554449);
             break BeforeRet;
             }
             
-            i_603988595 += 1;
-            if (!(((floor_p0.desks).length == L_603988596))) {
+            i_603988599 += 1;
+            if (!(((floor_p0.stations).length == L_603988600))) {
             failedAssertImpl__stdZassertions_u86(makeNimstrLit("iterators.nim(254, 11) `len(a) == L` the length of the seq changed while iterating over it"));
             }
             
@@ -61441,35 +61469,47 @@ function deskAt__appZworld_u89(floor_p0, tile_p1) {
     };
   };
 
-  return result_3204448348;
+  return result_3204448357;
 
 }
 
-function blocked__appZworld_u158(floor_p0, tile_p1) {
-  var result_3204448417 = false;
+function blocked__appZworld_u167(floor_p0, tile_p1) {
+  var result_3204448426 = false;
 
-    result_3204448417 = (!(inside__appZworld_u85(floor_p0, tile_p1)) || (0 < (deskAt__appZworld_u89(floor_p0, tile_p1)).length));
+  BeforeRet: {
+    if ((!(inside__appZworld_u94(floor_p0, tile_p1)) || (tile_p1.Field1 < 1))) {
+    result_3204448426 = true;
+    break BeforeRet;
+    }
+    
+    if (((tile_p1.Field1 == yardRow__appZworld_u87(floor_p0)) && !((modInt(tile_p1.Field0, 3) == 0)))) {
+    result_3204448426 = true;
+    break BeforeRet;
+    }
+    
+    result_3204448426 = (0 < (stationAt__appZworld_u98(floor_p0, tile_p1)).length);
+  };
 
-  return result_3204448417;
+  return result_3204448426;
 
 }
 
-function choose__appZworld_u2849(walk_p0, agent_p1) {
+function choose__appZworld_u2870(walk_p0, agent_p1) {
     walk_p0.card = nimCopy(null, [], NTI33554449);
     Label1: {
-      var desk_3204451111 = ({agent: [], tile: {Field0: 0, Field1: 0}});
-      var i_603988599 = 0;
-      var L_603988600 = (walk_p0.floor.desks).length;
+      var station_3204451132 = ({agent: [], tile: {Field0: 0, Field1: 0}});
+      var i_603988603 = 0;
+      var L_603988604 = (walk_p0.floor.stations).length;
       Label2: {
           Label3: while (true) {
-          if (!(i_603988599 < L_603988600)) break Label3;
-            desk_3204451111 = walk_p0.floor.desks[chckIndx(i_603988599, 0, (walk_p0.floor.desks).length - 1)];
-            if (eqStrings(desk_3204451111.agent, agent_p1)) {
+          if (!(i_603988603 < L_603988604)) break Label3;
+            station_3204451132 = walk_p0.floor.stations[chckIndx(i_603988603, 0, (walk_p0.floor.stations).length - 1)];
+            if (eqStrings(station_3204451132.agent, agent_p1)) {
             walk_p0.card = nimCopy(null, agent_p1, NTI33554449);
             }
             
-            i_603988599 += 1;
-            if (!(((walk_p0.floor.desks).length == L_603988600))) {
+            i_603988603 += 1;
+            if (!(((walk_p0.floor.stations).length == L_603988604))) {
             failedAssertImpl__stdZassertions_u86(makeNimstrLit("iterators.nim(254, 11) `len(a) == L` the length of the seq changed while iterating over it"));
             }
             
@@ -61480,15 +61520,15 @@ function choose__appZworld_u2849(walk_p0, agent_p1) {
   
 }
 
-function reseat__appZworld_u2856(walk_p0, floor_p1) {
+function reseat__appZworld_u2877(walk_p0, floor_p1) {
     walk_p0.floor = nimCopy(walk_p0.floor, floor_p1, NTI3204448262);
-    walk_p0.path = nimCopy(null, [], NTI3204448379);
-    if (blocked__appZworld_u158(floor_p1, walk_p0.tile)) {
-    walk_p0.tile = nimCopy(walk_p0.tile, ownerStart__appZworld_u162(floor_p1), NTI3204448259);
+    walk_p0.path = nimCopy(null, [], NTI3204448386);
+    if (blocked__appZworld_u167(floor_p1, walk_p0.tile)) {
+    walk_p0.tile = nimCopy(walk_p0.tile, ownerStart__appZworld_u171(floor_p1), NTI3204448259);
     }
     
     if ((0 < (walk_p0.card).length)) {
-    choose__appZworld_u2849(walk_p0, walk_p0.card);
+    choose__appZworld_u2870(walk_p0, walk_p0.card);
     }
     
 
@@ -61568,12 +61608,12 @@ function roomSeats__appZludus_u495(scene_p0) {
 
     Label1: {
       var gladiator_2600469000 = ({agent: [], presence: 0, talkingTo: []});
-      var i_603988648 = 0;
-      var L_603988649 = (scene_p0).length;
+      var i_603988655 = 0;
+      var L_603988656 = (scene_p0).length;
       Label2: {
           Label3: while (true) {
-          if (!(i_603988648 < L_603988649)) break Label3;
-            gladiator_2600469000 = scene_p0[chckIndx(i_603988648, 0, (scene_p0).length - 1)];
+          if (!(i_603988655 < L_603988656)) break Label3;
+            gladiator_2600469000 = scene_p0[chckIndx(i_603988655, 0, (scene_p0).length - 1)];
             var seat_2600469001 = {agent: nimCopy(null, gladiator_2600469000.agent, NTI33554449), presence: gladiator_2600469000.presence, pose: roomPose__appZludus_u457(gladiator_2600469000.presence), screen: roomScreen__appZludus_u476(gladiator_2600469000.presence), visiting: []};
             if ((0 < (gladiator_2600469000.talkingTo).length)) {
             seat_2600469001.pose = 5;
@@ -61583,8 +61623,8 @@ function roomSeats__appZludus_u495(scene_p0) {
             
             var Temporary4 = nimCopy(null, seat_2600469001, NTI2600468486);
             result_2600468977.push(Temporary4);;
-            i_603988648 += 1;
-            if (!(((scene_p0).length == L_603988649))) {
+            i_603988655 += 1;
+            if (!(((scene_p0).length == L_603988656))) {
             failedAssertImpl__stdZassertions_u86(makeNimstrLit("iterators.nim(254, 11) `len(a) == L` the length of the seq changed while iterating over it"));
             }
             
@@ -61596,13 +61636,39 @@ function roomSeats__appZludus_u495(scene_p0) {
 
 }
 
-function deskLabel__componentsZgladiators_u285(seat_p0) {
+function yardFeature__appZworld_u90(floor_p0, x_p1) {
+    var Temporary1;
+
+  var result_3204448349 = [];
+
+    if ((((x_p1 < 0) || (floor_p0.width <= x_p1)) || (modInt(x_p1, 3) == 0))) {
+    Temporary1 = [];
+    }
+    else {
+    if ((x_p1 == subInt(floor_p0.width, 1))) {
+    Temporary1 = [119,101,108,108];
+    }
+    else {
+    if ((modInt(x_p1, 3) == 1)) {
+    Temporary1 = [112,111,115,116];
+    }
+    else {
+    Temporary1 = [115,97,110,100];
+    }
+    }}
+    result_3204448349 = nimCopy(null, Temporary1, NTI33554449);
+
+  return result_3204448349;
+
+}
+
+function stationLabel__componentsZgladiators_u285(seat_p0) {
     var Temporary1;
 
   var result_3170894111 = [];
 
     if ((seat_p0.pose == 5)) {
-    Temporary1 = ([97,116,32,116,104,101,32]).concat(nsuToLowerAsciiStr(gladiatorTitle__appZludus_u322(seat_p0.visiting)),[39,115,32,100,101,115,107]);
+    Temporary1 = ([97,116,32,116,104,101,32]).concat(nsuToLowerAsciiStr(gladiatorTitle__appZludus_u322(seat_p0.visiting)),[39,115,32,115,116,97,116,105,111,110]);
     }
     else {
     Temporary1 = presenceWord__appZludus_u631(seat_p0.presence);
@@ -61614,16 +61680,16 @@ function deskLabel__componentsZgladiators_u285(seat_p0) {
 
 }
 
-function HEX3Aanonymous__componentsZgladiators_u441(event_p0, node_p1) {
-    choose__appZworld_u2849(worldWalk_3170893855[0], cstrToNimstr(getAttr__pkgZkaraxZvdom_u821(node_p1, "data-agent")));
+function HEX3Aanonymous__componentsZgladiators_u450(event_p0, node_p1) {
+    choose__appZworld_u2870(worldWalk_3170893855[0], cstrToNimstr(getAttr__pkgZkaraxZvdom_u821(node_p1, "data-agent")));
 
   
 }
 
-function moved__appZworld_u167(tile_p0, direction_p1) {
+function moved__appZworld_u184(tile_p0, direction_p1) {
     var Temporary1;
 
-  var result_3204448426 = {Field0: 0, Field1: 0};
+  var result_3204448443 = {Field0: 0, Field1: 0};
 
     switch (direction_p1) {
     case 0:
@@ -61639,151 +61705,151 @@ function moved__appZworld_u167(tile_p0, direction_p1) {
       Temporary1 = {Field0: addInt(tile_p0.Field0, 1), Field1: tile_p0.Field1};
       break;
     }
-    result_3204448426 = nimCopy(result_3204448426, Temporary1, NTI3204448259);
+    result_3204448443 = nimCopy(result_3204448443, Temporary1, NTI3204448259);
 
-  return result_3204448426;
+  return result_3204448443;
 
 }
 
-function facing__appZworld_u185(floor_p0, tile_p1) {
-  var result_3204448444 = [];
+function facing__appZworld_u202(floor_p0, tile_p1) {
+  var result_3204448461 = [];
 
   BeforeRet: {
     Label1: {
-      var direction_3204448485 = 0;
+      var direction_3204448502 = 0;
       Label2: {
-        var v_603988728 = 0;
-        var res_603988729 = 0;
+        var v_603988735 = 0;
+        var res_603988736 = 0;
         Label3: {
             Label4: while (true) {
-            if (!(res_603988729 <= 3)) break Label4;
-              v_603988728 = res_603988729;
-              direction_3204448485 = v_603988728;
-              var agent_3204448486 = deskAt__appZworld_u89(floor_p0, moved__appZworld_u167(tile_p1, direction_3204448485));
-              if ((0 < (agent_3204448486).length)) {
-              result_3204448444 = nimCopy(null, agent_3204448486, NTI33554449);
+            if (!(res_603988736 <= 3)) break Label4;
+              v_603988735 = res_603988736;
+              direction_3204448502 = v_603988735;
+              var agent_3204448503 = stationAt__appZworld_u98(floor_p0, moved__appZworld_u184(tile_p1, direction_3204448502));
+              if ((0 < (agent_3204448503).length)) {
+              result_3204448461 = nimCopy(null, agent_3204448503, NTI33554449);
               break BeforeRet;
               }
               
-              res_603988729 = addInt(res_603988729, 1);
+              res_603988736 = addInt(res_603988736, 1);
             }
         };
       };
     };
   };
 
-  return result_3204448444;
+  return result_3204448461;
 
 }
 
-function arrived__appZworld_u241(tile_p0) {
+function arrived__appZworld_u262(tile_p0) {
     var Temporary1;
 
-  var result_3204448499 = false;
+  var result_3204448520 = false;
 
-    if ((0 < (this.deskAgent0).length)) {
-    Temporary1 = ((((deskAt__appZworld_u89(this.floor1, tile_p0)).length == 0) && eqStrings(facing__appZworld_u185(this.floor1, tile_p0), this.deskAgent0)) && (addInt(absInt(subInt(tile_p0.Field0, this.goal2.Field0)), absInt(subInt(tile_p0.Field1, this.goal2.Field1))) == 1));
+    if ((0 < (this.stationAgent0).length)) {
+    Temporary1 = ((((stationAt__appZworld_u98(this.floor1, tile_p0)).length == 0) && eqStrings(facing__appZworld_u202(this.floor1, tile_p0), this.stationAgent0)) && (addInt(absInt(subInt(tile_p0.Field0, this.goal2.Field0)), absInt(subInt(tile_p0.Field1, this.goal2.Field1))) == 1));
     }
     else {
-    Temporary1 = HEX3DHEX3D__appZworld_u116(tile_p0, this.goal2);
+    Temporary1 = HEX3DHEX3D__appZworld_u125(tile_p0, this.goal2);
     }
     
-    result_3204448499 = Temporary1;
+    result_3204448520 = Temporary1;
 
-  return result_3204448499;
-
-}
-
-function initTable__appZworld_u281(initialSize_p0) {
-  var result_3204448541 = ({data: [], counter: 0});
-
-    result_3204448541 = nimCopy(result_3204448541, ({data: [], counter: 0}), NTI3204448397);
-    var correctSizeHEX60gensym9_3204448550 = slotsNeeded__pureZcollectionsZtables_u42(chckRange(initialSize_p0, 0, 2147483647));
-    result_3204448541.counter = 0;
-    result_3204448541.data = new Array(chckRange(correctSizeHEX60gensym9_3204448550, 0, 2147483647)); for (var i = 0 ; i < chckRange(correctSizeHEX60gensym9_3204448550, 0, 2147483647) ; ++i) { result_3204448541.data[i] = {Field0: 0, Field1: {Field0: 0, Field1: 0}, Field2: {Field0: 0, Field1: 0}}; }
-  return result_3204448541;
+  return result_3204448520;
 
 }
 
-function initDeque__appZworld_u354(initialSize_p0) {
-  var result_3204448613 = ({data: [], head: 0, tail: 0});
+function initTable__appZworld_u302(initialSize_p0) {
+  var result_3204448562 = ({data: [], counter: 0});
 
-    var correctSizeHEX60gensym11_3204448615 = nextPowerOfTwo__pureZmath_u274(initialSize_p0);
-    result_3204448613.data = new Array(chckRange(correctSizeHEX60gensym11_3204448615, 0, 2147483647)); for (var i = 0 ; i < chckRange(correctSizeHEX60gensym11_3204448615, 0, 2147483647) ; ++i) { result_3204448613.data[i] = {Field0: 0, Field1: 0}; }
-  return result_3204448613;
-
-}
-
-function len__appZworld_u451(deq_p0) {
-  var result_3204448710 = 0;
-
-    result_3204448710 = chckRange(((deq_p0.tail - deq_p0.head) >>> 0), (-2147483648), 2147483647);
-
-  return result_3204448710;
+    result_3204448562 = nimCopy(result_3204448562, ({data: [], counter: 0}), NTI3204448412);
+    var correctSizeHEX60gensym12_3204448571 = slotsNeeded__pureZcollectionsZtables_u42(chckRange(initialSize_p0, 0, 2147483647));
+    result_3204448562.counter = 0;
+    result_3204448562.data = new Array(chckRange(correctSizeHEX60gensym12_3204448571, 0, 2147483647)); for (var i = 0 ; i < chckRange(correctSizeHEX60gensym12_3204448571, 0, 2147483647) ; ++i) { result_3204448562.data[i] = {Field0: 0, Field1: {Field0: 0, Field1: 0}, Field2: {Field0: 0, Field1: 0}}; }
+  return result_3204448562;
 
 }
 
-function newSeq__appZworld_u522(len_p0) {
-  var result_3204448782 = [];
+function initDeque__appZworld_u375(initialSize_p0) {
+  var result_3204448634 = ({data: [], head: 0, tail: 0});
 
-    result_3204448782 = new Array(len_p0); for (var i = 0 ; i < len_p0 ; ++i) { result_3204448782[i] = {Field0: 0, Field1: 0}; }
-  return result_3204448782;
-
-}
-
-function mask__appZworld_u591(deq_p0) {
-  var result_3204448850 = 0;
-
-    result_3204448850 = ((((deq_p0.data).length >>> 0) - 1) >>> 0);
-
-  return result_3204448850;
+    var correctSizeHEX60gensym14_3204448636 = nextPowerOfTwo__pureZmath_u274(initialSize_p0);
+    result_3204448634.data = new Array(chckRange(correctSizeHEX60gensym14_3204448636, 0, 2147483647)); for (var i = 0 ; i < chckRange(correctSizeHEX60gensym14_3204448636, 0, 2147483647) ; ++i) { result_3204448634.data[i] = {Field0: 0, Field1: 0}; }
+  return result_3204448634;
 
 }
 
-function expandIfNeeded__appZworld_u391(deq_p0) {
+function len__appZworld_u472(deq_p0) {
+  var result_3204448731 = 0;
+
+    result_3204448731 = chckRange(((deq_p0.tail - deq_p0.head) >>> 0), (-2147483648), 2147483647);
+
+  return result_3204448731;
+
+}
+
+function newSeq__appZworld_u543(len_p0) {
+  var result_3204448803 = [];
+
+    result_3204448803 = new Array(len_p0); for (var i = 0 ; i < len_p0 ; ++i) { result_3204448803[i] = {Field0: 0, Field1: 0}; }
+  return result_3204448803;
+
+}
+
+function mask__appZworld_u612(deq_p0) {
+  var result_3204448871 = 0;
+
+    result_3204448871 = ((((deq_p0.data).length >>> 0) - 1) >>> 0);
+
+  return result_3204448871;
+
+}
+
+function expandIfNeeded__appZworld_u412(deq_p0) {
               var Temporary5;
     var Temporary6;
 
     if (((deq_p0.data).length == 0)) {
-    var correctSizeHEX60gensym13_3204448655 = nextPowerOfTwo__pureZmath_u274(4);
-    deq_p0.data = new Array(chckRange(correctSizeHEX60gensym13_3204448655, 0, 2147483647)); for (var i = 0 ; i < chckRange(correctSizeHEX60gensym13_3204448655, 0, 2147483647) ; ++i) { deq_p0.data[i] = {Field0: 0, Field1: 0}; }    }
+    var correctSizeHEX60gensym16_3204448676 = nextPowerOfTwo__pureZmath_u274(4);
+    deq_p0.data = new Array(chckRange(correctSizeHEX60gensym16_3204448676, 0, 2147483647)); for (var i = 0 ; i < chckRange(correctSizeHEX60gensym16_3204448676, 0, 2147483647) ; ++i) { deq_p0.data[i] = {Field0: 0, Field1: 0}; }    }
     
-    var cap_3204448663 = (deq_p0.data).length;
-    if (!((len__appZworld_u451(deq_p0) <= cap_3204448663))) {
+    var cap_3204448684 = (deq_p0.data).length;
+    if (!((len__appZworld_u472(deq_p0) <= cap_3204448684))) {
     failedAssertImpl__stdZassertions_u86([100,101,113,117,101,115,46,110,105,109,40,50,53,53,44,32,51,41,32,96,100,101,113,46,108,101,110,32,60,61,32,99,97,112,96,32]);
     }
     
-    if ((len__appZworld_u451(deq_p0) == cap_3204448663)) {
-    var n_3204448787 = newSeq__appZworld_u522(chckRange(mulInt(cap_3204448663, 2), 0, 2147483647));
-    var i_3204448788 = 0;
+    if ((len__appZworld_u472(deq_p0) == cap_3204448684)) {
+    var n_3204448808 = newSeq__appZworld_u543(chckRange(mulInt(cap_3204448684, 2), 0, 2147483647));
+    var i_3204448809 = 0;
     Label1: {
-      var x_3204448905 = null;
-      var L_603988735 = len__appZworld_u451(deq_p0);
+      var x_3204448926 = null;
+      var L_603988742 = len__appZworld_u472(deq_p0);
       Label2: {
-        var c_603988737 = 0;
-        var i_603988738 = 0;
+        var c_603988744 = 0;
+        var i_603988745 = 0;
         Label3: {
             Label4: while (true) {
-            if (!(i_603988738 < L_603988735)) break Label4;
-              c_603988737 = i_603988738;
-              x_3204448905 = deq_p0.data[chckIndx(((((deq_p0.head + (c_603988737 >>> 0)) >>> 0) & mask__appZworld_u591(deq_p0)) >>> 0), 0, (deq_p0.data).length - 1)];
-              Temporary5 = x_3204448905;
-              x_3204448905 = {Field0: 0, Field1: 0};
-              n_3204448787[chckIndx(i_3204448788, 0, (n_3204448787).length - 1)] = nimCopy(n_3204448787[chckIndx(i_3204448788, 0, (n_3204448787).length - 1)], Temporary5, NTI3204448259);
-              i_3204448788 = addInt(i_3204448788, 1);
-              if (!((len__appZworld_u451(deq_p0) == L_603988735))) {
+            if (!(i_603988745 < L_603988742)) break Label4;
+              c_603988744 = i_603988745;
+              x_3204448926 = deq_p0.data[chckIndx(((((deq_p0.head + (c_603988744 >>> 0)) >>> 0) & mask__appZworld_u612(deq_p0)) >>> 0), 0, (deq_p0.data).length - 1)];
+              Temporary5 = x_3204448926;
+              x_3204448926 = {Field0: 0, Field1: 0};
+              n_3204448808[chckIndx(i_3204448809, 0, (n_3204448808).length - 1)] = nimCopy(n_3204448808[chckIndx(i_3204448809, 0, (n_3204448808).length - 1)], Temporary5, NTI3204448259);
+              i_3204448809 = addInt(i_3204448809, 1);
+              if (!((len__appZworld_u472(deq_p0) == L_603988742))) {
               failedAssertImpl__stdZassertions_u86(makeNimstrLit("deques.nim(222, 11) `len(deq) == L` the length of the Deque changed while iterating over it"));
               }
               
-              i_603988738 = addInt(i_603988738, 1);
+              i_603988745 = addInt(i_603988745, 1);
             }
         };
       };
     };
-    Temporary6 = n_3204448787;
-    n_3204448787 = [];
-    deq_p0.data = nimCopy(null, Temporary6, NTI3204448551);
-    deq_p0.tail = (cap_3204448663 >>> 0);
+    Temporary6 = n_3204448808;
+    n_3204448808 = [];
+    deq_p0.data = nimCopy(null, Temporary6, NTI3204448566);
+    deq_p0.tail = (cap_3204448684 >>> 0);
     deq_p0.head = 0;
     }
     
@@ -61791,9 +61857,9 @@ function expandIfNeeded__appZworld_u391(deq_p0) {
   
 }
 
-function addLast__appZworld_u384(deq_p0, item_p1) {
-    expandIfNeeded__appZworld_u391(deq_p0);
-    deq_p0.data[chckIndx(((deq_p0.tail & mask__appZworld_u591(deq_p0)) >>> 0), 0, (deq_p0.data).length - 1)] = nimCopy(deq_p0.data[chckIndx(((deq_p0.tail & mask__appZworld_u591(deq_p0)) >>> 0), 0, (deq_p0.data).length - 1)], item_p1, NTI3204448259);
+function addLast__appZworld_u405(deq_p0, item_p1) {
+    expandIfNeeded__appZworld_u412(deq_p0);
+    deq_p0.data[chckIndx(((deq_p0.tail & mask__appZworld_u612(deq_p0)) >>> 0), 0, (deq_p0.data).length - 1)] = nimCopy(deq_p0.data[chckIndx(((deq_p0.tail & mask__appZworld_u612(deq_p0)) >>> 0), 0, (deq_p0.data).length - 1)], item_p1, NTI3204448259);
     deq_p0.tail = ((deq_p0.tail + 1) >>> 0);
 
   
@@ -61826,71 +61892,71 @@ function HEX21HEX24__pureZhashes_u19(h_p0) {
 
 }
 
-function hash__appZworld_u825(x_p0) {
-  var result_3204449084 = 0;
+function hash__appZworld_u846(x_p0) {
+  var result_3204449105 = 0;
 
-    result_3204449084 = 0;
+    result_3204449105 = 0;
     if (true) {
-    result_3204449084 = HEX21HEX26__pureZhashes_u4(result_3204449084, hash__pureZhashes_u186(x_p0["Field0"]));
+    result_3204449105 = HEX21HEX26__pureZhashes_u4(result_3204449105, hash__pureZhashes_u186(x_p0["Field0"]));
     }
     
     if (true) {
-    result_3204449084 = HEX21HEX26__pureZhashes_u4(result_3204449084, hash__pureZhashes_u186(x_p0["Field1"]));
+    result_3204449105 = HEX21HEX26__pureZhashes_u4(result_3204449105, hash__pureZhashes_u186(x_p0["Field1"]));
     }
     
-    result_3204449084 = HEX21HEX24__pureZhashes_u19(result_3204449084);
+    result_3204449105 = HEX21HEX24__pureZhashes_u19(result_3204449105);
 
-  return result_3204449084;
+  return result_3204449105;
 
 }
 
-function rawGet__appZworld_u818(t_p0, key_p1, hc_p2, hc_p2_Idx) {
-  var result_3204449080 = 0;
+function rawGet__appZworld_u839(t_p0, key_p1, hc_p2, hc_p2_Idx) {
+  var result_3204449101 = 0;
 
   BeforeRet: {
-    hc_p2[hc_p2_Idx] = hash__appZworld_u825(key_p1);
+    hc_p2[hc_p2_Idx] = hash__appZworld_u846(key_p1);
     if ((hc_p2[hc_p2_Idx] == 0)) {
     hc_p2[hc_p2_Idx] = 314159265;
     }
     
     if (((t_p0.data).length == 0)) {
-    result_3204449080 = (-1);
+    result_3204449101 = (-1);
     break BeforeRet;
     }
     
-    var h_3204449147 = (hc_p2[hc_p2_Idx] & (t_p0.data).length - 1);
+    var h_3204449168 = (hc_p2[hc_p2_Idx] & (t_p0.data).length - 1);
     Label1: {
         Label2: while (true) {
-        if (!isFilled__pureZcollectionsZtables_u31(t_p0.data[chckIndx(h_3204449147, 0, (t_p0.data).length - 1)].Field0)) break Label2;
-          if (((t_p0.data[chckIndx(h_3204449147, 0, (t_p0.data).length - 1)].Field0 == hc_p2[hc_p2_Idx]) && HEX3DHEX3D__appZworld_u116(t_p0.data[chckIndx(h_3204449147, 0, (t_p0.data).length - 1)].Field1, key_p1))) {
-          result_3204449080 = h_3204449147;
+        if (!isFilled__pureZcollectionsZtables_u31(t_p0.data[chckIndx(h_3204449168, 0, (t_p0.data).length - 1)].Field0)) break Label2;
+          if (((t_p0.data[chckIndx(h_3204449168, 0, (t_p0.data).length - 1)].Field0 == hc_p2[hc_p2_Idx]) && HEX3DHEX3D__appZworld_u125(t_p0.data[chckIndx(h_3204449168, 0, (t_p0.data).length - 1)].Field1, key_p1))) {
+          result_3204449101 = h_3204449168;
           break BeforeRet;
           }
           
-          h_3204449147 = nextTry__pureZcollectionsZtables_u34(h_3204449147, (t_p0.data).length - 1);
+          h_3204449168 = nextTry__pureZcollectionsZtables_u34(h_3204449168, (t_p0.data).length - 1);
         }
     };
-    result_3204449080 = subInt((-1), h_3204449147);
+    result_3204449101 = subInt((-1), h_3204449168);
   };
 
-  return result_3204449080;
+  return result_3204449101;
 
 }
 
-function mustRehash__appZworld_u1211(t_p0) {
-  var result_3204449470 = false;
+function mustRehash__appZworld_u1232(t_p0) {
+  var result_3204449491 = false;
 
     if (!((t_p0.counter < (t_p0.data).length))) {
     failedAssertImpl__stdZassertions_u86([104,97,115,104,99,111,109,109,111,110,46,110,105,109,40,51,52,44,32,57,41,32,96,10,116,46,99,111,117,110,116,101,114,32,60,32,116,46,100,97,116,97,76,101,110,96,32]);
     }
     
-    result_3204449470 = (((t_p0.data).length < addInt(t_p0.counter, divInt(t_p0.counter, 2))) || (subInt((t_p0.data).length, t_p0.counter) < 4));
+    result_3204449491 = (((t_p0.data).length < addInt(t_p0.counter, divInt(t_p0.counter, 2))) || (subInt((t_p0.data).length, t_p0.counter) < 4));
 
-  return result_3204449470;
+  return result_3204449491;
 
 }
 
-function rawInsert__appZworld_u1688(t_p0, data_p1, data_p1_Idx, key_p2, val_p3, hc_p4, h_p5) {
+function rawInsert__appZworld_u1709(t_p0, data_p1, data_p1_Idx, key_p2, val_p3, hc_p4, h_p5) {
     data_p1[data_p1_Idx][chckIndx(h_p5, 0, (data_p1[data_p1_Idx]).length - 1)].Field1 = nimCopy(data_p1[data_p1_Idx][chckIndx(h_p5, 0, (data_p1[data_p1_Idx]).length - 1)].Field1, key_p2, NTI3204448259);
     data_p1[data_p1_Idx][chckIndx(h_p5, 0, (data_p1[data_p1_Idx]).length - 1)].Field2 = nimCopy(data_p1[data_p1_Idx][chckIndx(h_p5, 0, (data_p1[data_p1_Idx]).length - 1)].Field2, val_p3, NTI3204448259);
     data_p1[data_p1_Idx][chckIndx(h_p5, 0, (data_p1[data_p1_Idx]).length - 1)].Field0 = hc_p4;
@@ -61898,33 +61964,33 @@ function rawInsert__appZworld_u1688(t_p0, data_p1, data_p1_Idx, key_p2, val_p3, 
   
 }
 
-function enlarge__appZworld_u1363(t_p0) {
-    var n_3204449625 = [];
-    n_3204449625 = new Array(chckRange(mulInt((t_p0.data).length, 2), 0, 2147483647)); for (var i = 0 ; i < chckRange(mulInt((t_p0.data).length, 2), 0, 2147483647) ; ++i) { n_3204449625[i] = {Field0: 0, Field1: {Field0: 0, Field1: 0}, Field2: {Field0: 0, Field1: 0}}; }    var HEX3Atmp_603988746 = nimCopy(null, t_p0.data, NTI3204448400);
-    t_p0.data = n_3204449625;
-    n_3204449625 = HEX3Atmp_603988746;
+function enlarge__appZworld_u1384(t_p0) {
+    var n_3204449646 = [];
+    n_3204449646 = new Array(chckRange(mulInt((t_p0.data).length, 2), 0, 2147483647)); for (var i = 0 ; i < chckRange(mulInt((t_p0.data).length, 2), 0, 2147483647) ; ++i) { n_3204449646[i] = {Field0: 0, Field1: {Field0: 0, Field1: 0}, Field2: {Field0: 0, Field1: 0}}; }    var HEX3Atmp_603988753 = nimCopy(null, t_p0.data, NTI3204448415);
+    t_p0.data = n_3204449646;
+    n_3204449646 = HEX3Atmp_603988753;
     Label1: {
-      var i_3204449688 = 0;
-      var colontmp__603988743 = 0;
-      colontmp__603988743 = (n_3204449625).length - 1;
-      var res_603988744 = 0;
+      var i_3204449709 = 0;
+      var colontmp__603988750 = 0;
+      colontmp__603988750 = (n_3204449646).length - 1;
+      var res_603988751 = 0;
       Label2: {
           Label3: while (true) {
-          if (!(res_603988744 <= colontmp__603988743)) break Label3;
-            i_3204449688 = res_603988744;
-            var eh_3204449750 = n_3204449625[chckIndx(i_3204449688, 0, (n_3204449625).length - 1)].Field0;
-            if (isFilled__pureZcollectionsZtables_u31(eh_3204449750)) {
-            var j_3204449754 = (eh_3204449750 & (t_p0.data).length - 1);
+          if (!(res_603988751 <= colontmp__603988750)) break Label3;
+            i_3204449709 = res_603988751;
+            var eh_3204449771 = n_3204449646[chckIndx(i_3204449709, 0, (n_3204449646).length - 1)].Field0;
+            if (isFilled__pureZcollectionsZtables_u31(eh_3204449771)) {
+            var j_3204449775 = (eh_3204449771 & (t_p0.data).length - 1);
             Label4: {
                 Label5: while (true) {
-                if (!isFilled__pureZcollectionsZtables_u31(t_p0.data[chckIndx(j_3204449754, 0, (t_p0.data).length - 1)].Field0)) break Label5;
-                  j_3204449754 = nextTry__pureZcollectionsZtables_u34(j_3204449754, (t_p0.data).length - 1);
+                if (!isFilled__pureZcollectionsZtables_u31(t_p0.data[chckIndx(j_3204449775, 0, (t_p0.data).length - 1)].Field0)) break Label5;
+                  j_3204449775 = nextTry__pureZcollectionsZtables_u34(j_3204449775, (t_p0.data).length - 1);
                 }
             };
-            rawInsert__appZworld_u1688(t_p0, t_p0, "data", n_3204449625[chckIndx(i_3204449688, 0, (n_3204449625).length - 1)].Field1, n_3204449625[chckIndx(i_3204449688, 0, (n_3204449625).length - 1)].Field2, eh_3204449750, j_3204449754);
+            rawInsert__appZworld_u1709(t_p0, t_p0, "data", n_3204449646[chckIndx(i_3204449709, 0, (n_3204449646).length - 1)].Field1, n_3204449646[chckIndx(i_3204449709, 0, (n_3204449646).length - 1)].Field2, eh_3204449771, j_3204449775);
             }
             
-            res_603988744 = addInt(res_603988744, 1);
+            res_603988751 = addInt(res_603988751, 1);
           }
       };
     };
@@ -61932,58 +61998,58 @@ function enlarge__appZworld_u1363(t_p0) {
   
 }
 
-function rawGetKnownHC__appZworld_u1881(t_p0, key_p1, hc_p2) {
-  var result_3204450143 = 0;
+function rawGetKnownHC__appZworld_u1902(t_p0, key_p1, hc_p2) {
+  var result_3204450164 = 0;
 
   BeforeRet: {
     if (((t_p0.data).length == 0)) {
-    result_3204450143 = (-1);
+    result_3204450164 = (-1);
     break BeforeRet;
     }
     
-    var h_3204450193 = (hc_p2 & (t_p0.data).length - 1);
+    var h_3204450214 = (hc_p2 & (t_p0.data).length - 1);
     Label1: {
         Label2: while (true) {
-        if (!isFilled__pureZcollectionsZtables_u31(t_p0.data[chckIndx(h_3204450193, 0, (t_p0.data).length - 1)].Field0)) break Label2;
-          if (((t_p0.data[chckIndx(h_3204450193, 0, (t_p0.data).length - 1)].Field0 == hc_p2) && HEX3DHEX3D__appZworld_u116(t_p0.data[chckIndx(h_3204450193, 0, (t_p0.data).length - 1)].Field1, key_p1))) {
-          result_3204450143 = h_3204450193;
+        if (!isFilled__pureZcollectionsZtables_u31(t_p0.data[chckIndx(h_3204450214, 0, (t_p0.data).length - 1)].Field0)) break Label2;
+          if (((t_p0.data[chckIndx(h_3204450214, 0, (t_p0.data).length - 1)].Field0 == hc_p2) && HEX3DHEX3D__appZworld_u125(t_p0.data[chckIndx(h_3204450214, 0, (t_p0.data).length - 1)].Field1, key_p1))) {
+          result_3204450164 = h_3204450214;
           break BeforeRet;
           }
           
-          h_3204450193 = nextTry__pureZcollectionsZtables_u34(h_3204450193, (t_p0.data).length - 1);
+          h_3204450214 = nextTry__pureZcollectionsZtables_u34(h_3204450214, (t_p0.data).length - 1);
         }
     };
-    result_3204450143 = subInt((-1), h_3204450193);
+    result_3204450164 = subInt((-1), h_3204450214);
   };
 
-  return result_3204450143;
+  return result_3204450164;
 
 }
 
-function HEX5BHEX5DHEX3D__appZworld_u754(t_p0, key_p1, val_p2) {
+function HEX5BHEX5DHEX3D__appZworld_u775(t_p0, key_p1, val_p2) {
     if (((t_p0.data).length == 0)) {
-    var correctSizeHEX60gensym20_3204449064 = slotsNeeded__pureZcollectionsZtables_u42(32);
+    var correctSizeHEX60gensym23_3204449085 = slotsNeeded__pureZcollectionsZtables_u42(32);
     t_p0.counter = 0;
-    t_p0.data = new Array(chckRange(correctSizeHEX60gensym20_3204449064, 0, 2147483647)); for (var i = 0 ; i < chckRange(correctSizeHEX60gensym20_3204449064, 0, 2147483647) ; ++i) { t_p0.data[i] = {Field0: 0, Field1: {Field0: 0, Field1: 0}, Field2: {Field0: 0, Field1: 0}}; }    }
+    t_p0.data = new Array(chckRange(correctSizeHEX60gensym23_3204449085, 0, 2147483647)); for (var i = 0 ; i < chckRange(correctSizeHEX60gensym23_3204449085, 0, 2147483647) ; ++i) { t_p0.data[i] = {Field0: 0, Field1: {Field0: 0, Field1: 0}, Field2: {Field0: 0, Field1: 0}}; }    }
     
-    var hc_3204449073 = [0];
-    var index_3204449353 = rawGet__appZworld_u818(t_p0, key_p1, hc_3204449073, 0);
-    if ((0 <= index_3204449353)) {
-    t_p0.data[chckIndx(index_3204449353, 0, (t_p0.data).length - 1)].Field2 = nimCopy(t_p0.data[chckIndx(index_3204449353, 0, (t_p0.data).length - 1)].Field2, val_p2, NTI3204448259);
+    var hc_3204449094 = [0];
+    var index_3204449374 = rawGet__appZworld_u839(t_p0, key_p1, hc_3204449094, 0);
+    if ((0 <= index_3204449374)) {
+    t_p0.data[chckIndx(index_3204449374, 0, (t_p0.data).length - 1)].Field2 = nimCopy(t_p0.data[chckIndx(index_3204449374, 0, (t_p0.data).length - 1)].Field2, val_p2, NTI3204448259);
     }
     else {
       if (((t_p0.data).length == 0)) {
-      var correctSizeHEX60gensym25_3204449462 = slotsNeeded__pureZcollectionsZtables_u42(32);
+      var correctSizeHEX60gensym28_3204449483 = slotsNeeded__pureZcollectionsZtables_u42(32);
       t_p0.counter = 0;
-      t_p0.data = new Array(chckRange(correctSizeHEX60gensym25_3204449462, 0, 2147483647)); for (var i = 0 ; i < chckRange(correctSizeHEX60gensym25_3204449462, 0, 2147483647) ; ++i) { t_p0.data[i] = {Field0: 0, Field1: {Field0: 0, Field1: 0}, Field2: {Field0: 0, Field1: 0}}; }      }
+      t_p0.data = new Array(chckRange(correctSizeHEX60gensym28_3204449483, 0, 2147483647)); for (var i = 0 ; i < chckRange(correctSizeHEX60gensym28_3204449483, 0, 2147483647) ; ++i) { t_p0.data[i] = {Field0: 0, Field1: {Field0: 0, Field1: 0}, Field2: {Field0: 0, Field1: 0}}; }      }
       
-      if (mustRehash__appZworld_u1211(t_p0)) {
-      enlarge__appZworld_u1363(t_p0);
-      index_3204449353 = rawGetKnownHC__appZworld_u1881(t_p0, key_p1, hc_3204449073[0]);
+      if (mustRehash__appZworld_u1232(t_p0)) {
+      enlarge__appZworld_u1384(t_p0);
+      index_3204449374 = rawGetKnownHC__appZworld_u1902(t_p0, key_p1, hc_3204449094[0]);
       }
       
-      index_3204449353 = subInt((-1), index_3204449353);
-      rawInsert__appZworld_u1688(t_p0, t_p0, "data", key_p1, val_p2, hc_3204449073[0], index_3204449353);
+      index_3204449374 = subInt((-1), index_3204449374);
+      rawInsert__appZworld_u1709(t_p0, t_p0, "data", key_p1, val_p2, hc_3204449094[0], index_3204449374);
       t_p0.counter = addInt(t_p0.counter, 1);
     }
     
@@ -61991,37 +62057,37 @@ function HEX5BHEX5DHEX3D__appZworld_u754(t_p0, key_p1, val_p2) {
   
 }
 
-function popFirst__appZworld_u2195(deq_p0) {
+function popFirst__appZworld_u2216(deq_p0) {
     var Temporary1;
 
-  var result_3204450454 = {Field0: 0, Field1: 0};
+  var result_3204450475 = {Field0: 0, Field1: 0};
 
-    if ((len__appZworld_u451(deq_p0) < 1)) {
+    if ((len__appZworld_u472(deq_p0) < 1)) {
     raiseException({message: [69,109,112,116,121,32,100,101,113,117,101,46], parent: null, m_type: NTI134217749, name: null, trace: [], up: null}, "IndexDefect");
     }
     
-    Temporary1 = deq_p0.data[chckIndx(((deq_p0.head & mask__appZworld_u591(deq_p0)) >>> 0), 0, (deq_p0.data).length - 1)];
-    deq_p0.data[chckIndx(((deq_p0.head & mask__appZworld_u591(deq_p0)) >>> 0), 0, (deq_p0.data).length - 1)] = {Field0: 0, Field1: 0};
-    result_3204450454 = nimCopy(result_3204450454, Temporary1, NTI3204448259);
+    Temporary1 = deq_p0.data[chckIndx(((deq_p0.head & mask__appZworld_u612(deq_p0)) >>> 0), 0, (deq_p0.data).length - 1)];
+    deq_p0.data[chckIndx(((deq_p0.head & mask__appZworld_u612(deq_p0)) >>> 0), 0, (deq_p0.data).length - 1)] = {Field0: 0, Field1: 0};
+    result_3204450475 = nimCopy(result_3204450475, Temporary1, NTI3204448259);
     deq_p0.head = ((deq_p0.head + 1) >>> 0);
 
-  return result_3204450454;
+  return result_3204450475;
 
 }
 
-function hasKey__appZworld_u2303(t_p0, key_p1) {
-  var result_3204450564 = false;
+function hasKey__appZworld_u2324(t_p0, key_p1) {
+  var result_3204450585 = false;
 
-    var hc_3204450565 = [0];
-    result_3204450564 = (0 <= rawGet__appZworld_u818(t_p0, key_p1, hc_3204450565, 0));
+    var hc_3204450586 = [0];
+    result_3204450585 = (0 <= rawGet__appZworld_u839(t_p0, key_p1, hc_3204450586, 0));
 
-  return result_3204450564;
+  return result_3204450585;
 
 }
 
-function insert__appZworld_u2374(x_p0, x_p0_Idx, item_p1, i_p2) {
-    var it_3204450655 = {Field0: 0, Field1: 0};
-    x_p0[x_p0_Idx] = x_p0[x_p0_Idx] || []; x_p0[x_p0_Idx].splice(i_p2, 0, it_3204450655);
+function insert__appZworld_u2395(x_p0, x_p0_Idx, item_p1, i_p2) {
+    var it_3204450676 = {Field0: 0, Field1: 0};
+    x_p0[x_p0_Idx] = x_p0[x_p0_Idx] || []; x_p0[x_p0_Idx].splice(i_p2, 0, it_3204450676);
     x_p0[x_p0_Idx][chckIndx(i_p2, 0, (x_p0[x_p0_Idx]).length - 1)] = nimCopy(x_p0[x_p0_Idx][chckIndx(i_p2, 0, (x_p0[x_p0_Idx]).length - 1)], item_p1, NTI3204448259);
 
   
@@ -62033,128 +62099,133 @@ function addQuoted__pureZstrutils_u1414(s_p0, s_p0_Idx, x_p1) {
   
 }
 
-function HEX24__appZworld_u2581(x_p0) {
-  var result_3204450840 = [[]];
+function HEX24__appZworld_u2602(x_p0) {
+  var result_3204450861 = [[]];
 
-    result_3204450840[0] = nimCopy(null, [40], NTI33554449);
-    var countHEX60gensym46_3204450851 = 0;
+    result_3204450861[0] = nimCopy(null, [40], NTI33554449);
+    var countHEX60gensym49_3204450872 = 0;
     if (true) {
-    if ((0 < countHEX60gensym46_3204450851)) {
-    nimAddStrStr(result_3204450840[0], [44,32]);;
+    if ((0 < countHEX60gensym49_3204450872)) {
+    nimAddStrStr(result_3204450861[0], [44,32]);;
     }
     
-    nimAddStrStr(result_3204450840[0], [120]);;
-    nimAddStrStr(result_3204450840[0], [58,32]);;
-    countHEX60gensym46_3204450851 += 1;
-    addQuoted__pureZstrutils_u1414(result_3204450840, 0, x_p0["Field0"]);
+    nimAddStrStr(result_3204450861[0], [120]);;
+    nimAddStrStr(result_3204450861[0], [58,32]);;
+    countHEX60gensym49_3204450872 += 1;
+    addQuoted__pureZstrutils_u1414(result_3204450861, 0, x_p0["Field0"]);
     }
     
     if (true) {
-    if ((0 < countHEX60gensym46_3204450851)) {
-    nimAddStrStr(result_3204450840[0], [44,32]);;
+    if ((0 < countHEX60gensym49_3204450872)) {
+    nimAddStrStr(result_3204450861[0], [44,32]);;
     }
     
-    nimAddStrStr(result_3204450840[0], [121]);;
-    nimAddStrStr(result_3204450840[0], [58,32]);;
-    countHEX60gensym46_3204450851 += 1;
-    addQuoted__pureZstrutils_u1414(result_3204450840, 0, x_p0["Field1"]);
+    nimAddStrStr(result_3204450861[0], [121]);;
+    nimAddStrStr(result_3204450861[0], [58,32]);;
+    countHEX60gensym49_3204450872 += 1;
+    addQuoted__pureZstrutils_u1414(result_3204450861, 0, x_p0["Field1"]);
     }
     
-    nimAddStrStr(result_3204450840[0], [41]);;
+    nimAddStrStr(result_3204450861[0], [41]);;
 
-  return result_3204450840[0];
+  return result_3204450861[0];
 
 }
 
-function raiseKeyError__appZworld_u2536(key_p0) {
-    raiseException({message: ([107,101,121,32,110,111,116,32,102,111,117,110,100,58,32]).concat(HEX24__appZworld_u2581(key_p0)), parent: null, m_type: NTI134217747, name: null, trace: [], up: null}, "KeyError");
+function raiseKeyError__appZworld_u2557(key_p0) {
+    raiseException({message: ([107,101,121,32,110,111,116,32,102,111,117,110,100,58,32]).concat(HEX24__appZworld_u2602(key_p0)), parent: null, m_type: NTI134217747, name: null, trace: [], up: null}, "KeyError");
 
   
 }
 
-function HEX5BHEX5D__appZworld_u2461(t_p0, key_p1) {
-  var result_3204450722 = null;
+function HEX5BHEX5D__appZworld_u2482(t_p0, key_p1) {
+  var result_3204450743 = null;
 
-    var hcHEX60gensym22_3204450723 = [0];
-    var indexHEX60gensym22_3204450730 = rawGet__appZworld_u818(t_p0, key_p1, hcHEX60gensym22_3204450723, 0);
-    if ((0 <= indexHEX60gensym22_3204450730)) {
-    result_3204450722 = t_p0.data[chckIndx(indexHEX60gensym22_3204450730, 0, (t_p0.data).length - 1)].Field2;
+    var hcHEX60gensym22_3204450744 = [0];
+    var indexHEX60gensym22_3204450751 = rawGet__appZworld_u839(t_p0, key_p1, hcHEX60gensym22_3204450744, 0);
+    if ((0 <= indexHEX60gensym22_3204450751)) {
+    result_3204450743 = t_p0.data[chckIndx(indexHEX60gensym22_3204450751, 0, (t_p0.data).length - 1)].Field2;
     }
     else {
-    raiseKeyError__appZworld_u2536(key_p1);
+    raiseKeyError__appZworld_u2557(key_p1);
     }
     
 
-  return result_3204450722;
+  return result_3204450743;
 
 }
 
-function walkTo__appZworld_u231(floor_p0, start_p1, goal_p2) {
+function walkTo__appZworld_u248(floor_p0, start_p1, goal_p2) {
       var Temporary1;
                         var Temporary9;
 
-  var result_3204448491 = [];
+  var result_3204448508 = [];
 
   BeforeRet: {
-    var HEX3Aenv_603988661 = null;
-    HEX3Aenv_603988661 = {m_type: NTI603985692, deskAgent0: [], floor1: ({width: 0, height: 0, desks: []}), goal2: {Field0: 0, Field1: 0}};
-    HEX3Aenv_603988661.floor1 = nimCopy(HEX3Aenv_603988661.floor1, floor_p0, NTI3204448262);
-    HEX3Aenv_603988661.goal2 = nimCopy(HEX3Aenv_603988661.goal2, goal_p2, NTI3204448259);
-    if ((!(inside__appZworld_u85(HEX3Aenv_603988661.floor1, HEX3Aenv_603988661.goal2)) || blocked__appZworld_u158(HEX3Aenv_603988661.floor1, start_p1))) {
-    result_3204448491 = nimCopy(null, [], NTI3204448379);
+    var HEX3Aenv_603988668 = null;
+    HEX3Aenv_603988668 = {m_type: NTI603985698, stationAgent0: [], floor1: ({width: 0, height: 0, stations: []}), goal2: {Field0: 0, Field1: 0}};
+    HEX3Aenv_603988668.floor1 = nimCopy(HEX3Aenv_603988668.floor1, floor_p0, NTI3204448262);
+    HEX3Aenv_603988668.goal2 = nimCopy(HEX3Aenv_603988668.goal2, goal_p2, NTI3204448259);
+    if ((!(inside__appZworld_u94(HEX3Aenv_603988668.floor1, HEX3Aenv_603988668.goal2)) || blocked__appZworld_u167(HEX3Aenv_603988668.floor1, start_p1))) {
+    result_3204448508 = nimCopy(null, [], NTI3204448386);
     break BeforeRet;
     }
     
-    HEX3Aenv_603988661.deskAgent0 = nimCopy(null, deskAt__appZworld_u89(HEX3Aenv_603988661.floor1, HEX3Aenv_603988661.goal2), NTI33554449);
-      Temporary1 = arrived__appZworld_u241.bind(HEX3Aenv_603988661); Temporary1.ClP_0 = arrived__appZworld_u241; Temporary1.ClE_0 = HEX3Aenv_603988661;
+    HEX3Aenv_603988668.stationAgent0 = nimCopy(null, stationAt__appZworld_u98(HEX3Aenv_603988668.floor1, HEX3Aenv_603988668.goal2), NTI33554449);
+    if ((((HEX3Aenv_603988668.stationAgent0).length == 0) && blocked__appZworld_u167(HEX3Aenv_603988668.floor1, HEX3Aenv_603988668.goal2))) {
+    result_3204448508 = nimCopy(null, [], NTI3204448386);
+    break BeforeRet;
+    }
+    
+      Temporary1 = arrived__appZworld_u262.bind(HEX3Aenv_603988668); Temporary1.ClP_0 = arrived__appZworld_u262; Temporary1.ClE_0 = HEX3Aenv_603988668;
     if (Temporary1(start_p1)) {
-    result_3204448491 = nimCopy(null, [], NTI3204448379);
+    result_3204448508 = nimCopy(null, [], NTI3204448386);
     break BeforeRet;
     }
     
-    var came_3204448588 = [initTable__appZworld_u281(32)];
-    var queue_3204448636 = [initDeque__appZworld_u354(4)];
-    addLast__appZworld_u384(queue_3204448636[0], start_p1);
-    HEX5BHEX5DHEX3D__appZworld_u754(came_3204448588[0], start_p1, start_p1);
+    var came_3204448609 = [initTable__appZworld_u302(32)];
+    var queue_3204448657 = [initDeque__appZworld_u375(4)];
+    addLast__appZworld_u405(queue_3204448657[0], start_p1);
+    HEX5BHEX5DHEX3D__appZworld_u775(came_3204448609[0], start_p1, start_p1);
     Label2: {
         Label3: while (true) {
-        if (!(0 < len__appZworld_u451(queue_3204448636[0]))) break Label3;
-          var tile_3204450516 = popFirst__appZworld_u2195(queue_3204448636[0]);
+        if (!(0 < len__appZworld_u472(queue_3204448657[0]))) break Label3;
+          var tile_3204450537 = popFirst__appZworld_u2216(queue_3204448657[0]);
           Label4: {
-            var direction_3204450521 = 0;
+            var direction_3204450542 = 0;
             Label5: {
-              var v_603988723 = 0;
-              var res_603988724 = 0;
+              var v_603988730 = 0;
+              var res_603988731 = 0;
               Label6: {
                   Label7: while (true) {
-                  if (!(res_603988724 <= 3)) break Label7;
-                    v_603988723 = res_603988724;
-                    direction_3204450521 = v_603988723;
+                  if (!(res_603988731 <= 3)) break Label7;
+                    v_603988730 = res_603988731;
+                    direction_3204450542 = v_603988730;
                     Label8: {
-                      var next_3204450522 = moved__appZworld_u167(tile_3204450516, direction_3204450521);
-                      if ((blocked__appZworld_u158(HEX3Aenv_603988661.floor1, next_3204450522) || hasKey__appZworld_u2303(came_3204448588[0], next_3204450522))) {
+                      var next_3204450543 = moved__appZworld_u184(tile_3204450537, direction_3204450542);
+                      if ((blocked__appZworld_u167(HEX3Aenv_603988668.floor1, next_3204450543) || hasKey__appZworld_u2324(came_3204448609[0], next_3204450543))) {
                       break Label8;
                       }
                       
-                      HEX5BHEX5DHEX3D__appZworld_u754(came_3204448588[0], next_3204450522, tile_3204450516);
-                        Temporary9 = arrived__appZworld_u241.bind(HEX3Aenv_603988661); Temporary9.ClP_0 = arrived__appZworld_u241; Temporary9.ClE_0 = HEX3Aenv_603988661;
-                      if (Temporary9(next_3204450522)) {
-                      var path_3204450624 = [[nimCopy(null, next_3204450522, NTI3204448259)]];
-                      var back_3204450625 = nimCopy(null, tile_3204450516, NTI3204448259);
+                      HEX5BHEX5DHEX3D__appZworld_u775(came_3204448609[0], next_3204450543, tile_3204450537);
+                        Temporary9 = arrived__appZworld_u262.bind(HEX3Aenv_603988668); Temporary9.ClP_0 = arrived__appZworld_u262; Temporary9.ClE_0 = HEX3Aenv_603988668;
+                      if (Temporary9(next_3204450543)) {
+                      var path_3204450645 = [[nimCopy(null, next_3204450543, NTI3204448259)]];
+                      var back_3204450646 = nimCopy(null, tile_3204450537, NTI3204448259);
                       Label10: {
                           Label11: while (true) {
-                          if (!!(HEX3DHEX3D__appZworld_u116(back_3204450625, start_p1))) break Label11;
-                            insert__appZworld_u2374(path_3204450624, 0, back_3204450625, 0);
-                            back_3204450625 = nimCopy(back_3204450625, HEX5BHEX5D__appZworld_u2461(came_3204448588[0], back_3204450625), NTI3204448259);
+                          if (!!(HEX3DHEX3D__appZworld_u125(back_3204450646, start_p1))) break Label11;
+                            insert__appZworld_u2395(path_3204450645, 0, back_3204450646, 0);
+                            back_3204450646 = nimCopy(back_3204450646, HEX5BHEX5D__appZworld_u2482(came_3204448609[0], back_3204450646), NTI3204448259);
                           }
                       };
-                      result_3204448491 = nimCopy(null, path_3204450624[0], NTI3204449493);
+                      result_3204448508 = nimCopy(null, path_3204450645[0], NTI3204449508);
                       break BeforeRet;
                       }
                       
-                      addLast__appZworld_u384(queue_3204448636[0], next_3204450522);
+                      addLast__appZworld_u405(queue_3204448657[0], next_3204450543);
                     };
-                    res_603988724 = addInt(res_603988724, 1);
+                    res_603988731 = addInt(res_603988731, 1);
                   }
               };
             };
@@ -62163,26 +62234,26 @@ function walkTo__appZworld_u231(floor_p0, start_p1, goal_p2) {
     };
   };
 
-  return result_3204448491;
+  return result_3204448508;
 
 }
 
-function goTo__appZworld_u2794(walk_p0, goal_p1) {
-    walk_p0.path = nimCopy(null, walkTo__appZworld_u231(walk_p0.floor, walk_p0.tile, goal_p1), NTI3204448371);
+function goTo__appZworld_u2815(walk_p0, goal_p1) {
+    walk_p0.path = nimCopy(null, walkTo__appZworld_u248(walk_p0.floor, walk_p0.tile, goal_p1), NTI3204448378);
 
   
 }
 
-function walking__appZworld_u2779(walk_p0) {
-  var result_3204451037 = false;
+function walking__appZworld_u2800(walk_p0) {
+  var result_3204451058 = false;
 
-    result_3204451037 = (0 < (walk_p0.path).length);
+    result_3204451058 = (0 < (walk_p0.path).length);
 
-  return result_3204451037;
+  return result_3204451058;
 
 }
 
-function delete__appZworld_u2803(x_p0, x_p0_Idx, i_p1) {
+function delete__appZworld_u2824(x_p0, x_p0_Idx, i_p1) {
     if (((x_p0[x_p0_Idx]).length - 1 < i_p1)) {
     raiseException({message: ([105,110,100,101,120,32,111,117,116,32,111,102,32,98,111,117,110,100,115,58,32,39]).concat(HEX24__systemZdollars_u14(i_p1),[39,32,60,32,39],HEX24__systemZdollars_u14((x_p0[x_p0_Idx]).length),[39,32,102,97,105,108,101,100]), m_type: NTI134217749, parent: null, name: null, trace: [], up: null}, "IndexDefect");
     }
@@ -62192,31 +62263,31 @@ function delete__appZworld_u2803(x_p0, x_p0_Idx, i_p1) {
   
 }
 
-function arrive__appZworld_u2785(walk_p0) {
-    walk_p0.card = nimCopy(null, facing__appZworld_u185(walk_p0.floor, walk_p0.tile), NTI33554449);
+function arrive__appZworld_u2806(walk_p0) {
+    walk_p0.card = nimCopy(null, facing__appZworld_u202(walk_p0.floor, walk_p0.tile), NTI33554449);
 
   
 }
 
-function advance__appZworld_u2797(walk_p0) {
-  var result_3204451055 = false;
+function advance__appZworld_u2818(walk_p0) {
+  var result_3204451076 = false;
 
   BeforeRet: {
     if (((walk_p0.path).length == 0)) {
-    result_3204451055 = false;
+    result_3204451076 = false;
     break BeforeRet;
     }
     
     walk_p0.tile = nimCopy(walk_p0.tile, walk_p0.path[chckIndx(0, 0, (walk_p0.path).length - 1)], NTI3204448259);
-    delete__appZworld_u2803(walk_p0, "path", 0);
+    delete__appZworld_u2824(walk_p0, "path", 0);
     if (((walk_p0.path).length == 0)) {
-    arrive__appZworld_u2785(walk_p0);
+    arrive__appZworld_u2806(walk_p0);
     }
     
-    result_3204451055 = true;
+    result_3204451076 = true;
   };
 
-  return result_3204451055;
+  return result_3204451076;
 
 }
 
@@ -62238,7 +62309,7 @@ function stepWorldOwner__appZworld3d_u78(selector_p0, owner_p1, walking_p2, open
 
 function showOwner__componentsZgladiators_u275() {
     if ((globalThis.AgenticRoom3D ? globalThis.AgenticRoom3D.supported() : false)) {
-    stepWorldOwner__appZworld3d_u78([46,119,111,114,108,100,32,46,114,111,111,109,51,100,45,104,111,115,116], worldWalk_3170893855[0].tile, walking__appZworld_u2779(worldWalk_3170893855[0]), worldWalk_3170893855[0].card);
+    stepWorldOwner__appZworld3d_u78([46,119,111,114,108,100,32,46,114,111,111,109,51,100,45,104,111,115,116], worldWalk_3170893855[0].tile, walking__appZworld_u2800(worldWalk_3170893855[0]), worldWalk_3170893855[0].card);
     }
     
     redraw__pkgZkaraxZkarax_u1562(kxi__);
@@ -62247,7 +62318,7 @@ function showOwner__componentsZgladiators_u275() {
 }
 
 function walkTick__componentsZgladiators_u276() {
-    if (!(advance__appZworld_u2797(worldWalk_3170893855[0]))) {
+    if (!(advance__appZworld_u2818(worldWalk_3170893855[0]))) {
     stopWalking__componentsZgladiators_u268();
     }
     
@@ -62261,15 +62332,15 @@ function startWalk__componentsZgladiators_u277(goal_p0) {
 
   BeforeRet: {
     stopWalking__componentsZgladiators_u268();
-    goTo__appZworld_u2794(worldWalk_3170893855[0], goal_p0);
-    if (!(walking__appZworld_u2779(worldWalk_3170893855[0]))) {
+    goTo__appZworld_u2815(worldWalk_3170893855[0], goal_p0);
+    if (!(walking__appZworld_u2800(worldWalk_3170893855[0]))) {
     break BeforeRet;
     }
     
     if (!(worldMotion_3170893859[0])) {
     Label1: {
         Label2: while (true) {
-        if (!advance__appZworld_u2797(worldWalk_3170893855[0])) break Label2;
+        if (!advance__appZworld_u2818(worldWalk_3170893855[0])) break Label2;
         }
     };
     showOwner__componentsZgladiators_u275();
@@ -62283,21 +62354,21 @@ function startWalk__componentsZgladiators_u277(goal_p0) {
   
 }
 
-function walkToDesk__componentsZgladiators_u279(agent_p0) {
+function walkToStation__componentsZgladiators_u279(agent_p0) {
     Label1: {
-      var desk_3170894108 = ({agent: [], tile: {Field0: 0, Field1: 0}});
-      var i_603988652 = 0;
-      var L_603988653 = (worldWalk_3170893855[0].floor.desks).length;
+      var station_3170894108 = ({agent: [], tile: {Field0: 0, Field1: 0}});
+      var i_603988659 = 0;
+      var L_603988660 = (worldWalk_3170893855[0].floor.stations).length;
       Label2: {
           Label3: while (true) {
-          if (!(i_603988652 < L_603988653)) break Label3;
-            desk_3170894108 = worldWalk_3170893855[0].floor.desks[chckIndx(i_603988652, 0, (worldWalk_3170893855[0].floor.desks).length - 1)];
-            if (eqStrings(desk_3170894108.agent, agent_p0)) {
-            startWalk__componentsZgladiators_u277(desk_3170894108.tile);
+          if (!(i_603988659 < L_603988660)) break Label3;
+            station_3170894108 = worldWalk_3170893855[0].floor.stations[chckIndx(i_603988659, 0, (worldWalk_3170893855[0].floor.stations).length - 1)];
+            if (eqStrings(station_3170894108.agent, agent_p0)) {
+            startWalk__componentsZgladiators_u277(station_3170894108.tile);
             }
             
-            i_603988652 += 1;
-            if (!(((worldWalk_3170893855[0].floor.desks).length == L_603988653))) {
+            i_603988659 += 1;
+            if (!(((worldWalk_3170893855[0].floor.stations).length == L_603988660))) {
             failedAssertImpl__stdZassertions_u86(makeNimstrLit("iterators.nim(254, 11) `len(a) == L` the length of the seq changed while iterating over it"));
             }
             
@@ -62308,8 +62379,8 @@ function walkToDesk__componentsZgladiators_u279(agent_p0) {
   
 }
 
-function HEX3Aanonymous__componentsZgladiators_u444(event_p0, node_p1) {
-    walkToDesk__componentsZgladiators_u279(cstrToNimstr(getAttr__pkgZkaraxZvdom_u821(node_p1, "data-agent")));
+function HEX3Aanonymous__componentsZgladiators_u453(event_p0, node_p1) {
+    walkToStation__componentsZgladiators_u279(cstrToNimstr(getAttr__pkgZkaraxZvdom_u821(node_p1, "data-agent")));
 
   
 }
@@ -62320,7 +62391,7 @@ function ownerLabel__componentsZgladiators_u414() {
   var result_3170894239 = [];
 
     if ((0 < (worldWalk_3170893855[0].card).length)) {
-    Temporary1 = ([44,32,98,101,115,105,100,101,32,116,104,101,32]).concat(nsuToLowerAsciiStr(gladiatorTitle__appZludus_u322(worldWalk_3170893855[0].card)),[39,115,32,100,101,115,107]);
+    Temporary1 = ([44,32,98,101,115,105,100,101,32,116,104,101,32]).concat(nsuToLowerAsciiStr(gladiatorTitle__appZludus_u322(worldWalk_3170893855[0].card)),[39,115,32,115,116,97,116,105,111,110]);
     }
     else {
     Temporary1 = [];
@@ -62332,125 +62403,125 @@ function ownerLabel__componentsZgladiators_u414() {
 
 }
 
-function some__appZworld_u2694(val_p0) {
-  var result_3204450953 = ({val: 0, has: false});
+function some__appZworld_u2715(val_p0) {
+  var result_3204450974 = ({val: 0, has: false});
 
-    result_3204450953 = nimCopy(result_3204450953, {has: true, val: val_p0}, NTI3204449676);
+    result_3204450974 = nimCopy(result_3204450974, {has: true, val: val_p0}, NTI3204449691);
 
-  return result_3204450953;
-
-}
-
-function none__appZworld_u2726() {
-  var result_3204450989 = ({val: 0, has: false});
-
-    result_3204450989 = nimCopy(result_3204450989, {val: 0, has: false}, NTI3204449715);
-
-  return result_3204450989;
+  return result_3204450974;
 
 }
 
-function worldKeyDirection__appZworld_u2686(key_p0) {
+function none__appZworld_u2747() {
+  var result_3204451010 = ({val: 0, has: false});
+
+    result_3204451010 = nimCopy(result_3204451010, {val: 0, has: false}, NTI3204449730);
+
+  return result_3204451010;
+
+}
+
+function worldKeyDirection__appZworld_u2707(key_p0) {
     var Temporary1;
 
-  var result_3204450949 = ({val: 0, has: false});
+  var result_3204450970 = ({val: 0, has: false});
 
     switch (toJSStr(nsuToLowerAsciiStr(key_p0))) {
     case "arrowup":
     case "w":
-      Temporary1 = some__appZworld_u2694(0);
+      Temporary1 = some__appZworld_u2715(0);
       break;
     case "arrowdown":
     case "s":
-      Temporary1 = some__appZworld_u2694(1);
+      Temporary1 = some__appZworld_u2715(1);
       break;
     case "arrowleft":
     case "a":
-      Temporary1 = some__appZworld_u2694(2);
+      Temporary1 = some__appZworld_u2715(2);
       break;
     case "arrowright":
     case "d":
-      Temporary1 = some__appZworld_u2694(3);
+      Temporary1 = some__appZworld_u2715(3);
       break;
     default: 
-      Temporary1 = none__appZworld_u2726();
+      Temporary1 = none__appZworld_u2747();
       break;
     }
-    result_3204450949 = nimCopy(result_3204450949, Temporary1, NTI3204449676);
+    result_3204450970 = nimCopy(result_3204450970, Temporary1, NTI3204449691);
 
-  return result_3204450949;
-
-}
-
-function isSome__componentsZgladiators_u454(self_p0) {
-  var result_3170894281 = false;
-
-    result_3170894281 = self_p0.has;
-
-  return result_3170894281;
+  return result_3204450970;
 
 }
 
-function step__appZworld_u179(floor_p0, tile_p1, direction_p2) {
+function isSome__componentsZgladiators_u463(self_p0) {
+  var result_3170894290 = false;
+
+    result_3170894290 = self_p0.has;
+
+  return result_3170894290;
+
+}
+
+function step__appZworld_u196(floor_p0, tile_p1, direction_p2) {
     var Temporary1;
 
-  var result_3204448439 = {Field0: 0, Field1: 0};
+  var result_3204448456 = {Field0: 0, Field1: 0};
 
-    var next_3204448440 = moved__appZworld_u167(tile_p1, direction_p2);
-    if (blocked__appZworld_u158(floor_p0, next_3204448440)) {
+    var next_3204448457 = moved__appZworld_u184(tile_p1, direction_p2);
+    if (blocked__appZworld_u167(floor_p0, next_3204448457)) {
     Temporary1 = tile_p1;
     }
     else {
-    Temporary1 = next_3204448440;
+    Temporary1 = next_3204448457;
     }
     
-    result_3204448439 = nimCopy(result_3204448439, Temporary1, NTI3204448259);
+    result_3204448456 = nimCopy(result_3204448456, Temporary1, NTI3204448259);
 
-  return result_3204448439;
+  return result_3204448456;
 
 }
 
-function press__appZworld_u2787(walk_p0, direction_p1) {
-    walk_p0.path = nimCopy(null, [], NTI3204448379);
-    walk_p0.tile = nimCopy(walk_p0.tile, step__appZworld_u179(walk_p0.floor, walk_p0.tile, direction_p1), NTI3204448259);
-    arrive__appZworld_u2785(walk_p0);
+function press__appZworld_u2808(walk_p0, direction_p1) {
+    walk_p0.path = nimCopy(null, [], NTI3204448386);
+    walk_p0.tile = nimCopy(walk_p0.tile, step__appZworld_u196(walk_p0.floor, walk_p0.tile, direction_p1), NTI3204448259);
+    arrive__appZworld_u2806(walk_p0);
 
   
 }
 
-function isNone__componentsZgladiators_u475(self_p0) {
-  var result_3170894302 = false;
+function isNone__componentsZgladiators_u484(self_p0) {
+  var result_3170894311 = false;
 
-    result_3170894302 = !(self_p0.has);
+    result_3170894311 = !(self_p0.has);
 
-  return result_3170894302;
+  return result_3170894311;
 
 }
 
-function get__componentsZgladiators_u468(self_p0) {
-  var result_3170894295 = 0;
+function get__componentsZgladiators_u477(self_p0) {
+  var result_3170894304 = 0;
 
-    if (isNone__componentsZgladiators_u475(self_p0)) {
+    if (isNone__componentsZgladiators_u484(self_p0)) {
     raiseException({message: [67,97,110,39,116,32,111,98,116,97,105,110,32,97,32,118,97,108,117,101,32,102,114,111,109,32,97,32,96,110,111,110,101,96], parent: null, m_type: NTI1610612759, name: null, trace: [], up: null}, "UnpackDefect");
     }
     
-    result_3170894295 = self_p0["val"];
+    result_3170894304 = self_p0["val"];
 
-  return result_3170894295;
+  return result_3170894304;
 
 }
 
-function HEX3Aanonymous__componentsZgladiators_u447(event_p0, node_p1) {
+function HEX3Aanonymous__componentsZgladiators_u456(event_p0, node_p1) {
   BeforeRet: {
     if ((((t) => !!t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable))(event_p0.target))) {
     break BeforeRet;
     }
     
-    var direction_3170894274 = worldKeyDirection__appZworld_u2686(cstrToNimstr((event_p0.key || '')));
-    if (isSome__componentsZgladiators_u454(direction_3170894274)) {
+    var direction_3170894283 = worldKeyDirection__appZworld_u2707(cstrToNimstr((event_p0.key || '')));
+    if (isSome__componentsZgladiators_u463(direction_3170894283)) {
     event_p0.preventDefault();
     stopWalking__componentsZgladiators_u268();
-    press__appZworld_u2787(worldWalk_3170893855[0], get__componentsZgladiators_u468(direction_3170894274));
+    press__appZworld_u2808(worldWalk_3170893855[0], get__componentsZgladiators_u477(direction_3170894283));
     showOwner__componentsZgladiators_u275();
     }
     
@@ -62486,9 +62557,9 @@ function pickWorldTile__appZworld3d_u86(selector_p0, x_p1, y_p2) {
   BeforeRet: {
     var node_3254779997 = worldTileAt__appZworld3d_u57(toJSStr(selector_p0), x_p1, y_p2);
     if (((node_3254779997 == null) || !((node_3254779997.kind == 5)))) {
-    var colontmp__603988753 = false;
-    var colontmp__603988754 = nimCopy(null, {Field0: 0, Field1: 0}, NTI3204448259);
-    result_3254779996 = nimCopy(result_3254779996, {Field0: colontmp__603988753, Field1: nimCopy(null, colontmp__603988754, NTI3204448259)}, NTI3254779950);
+    var colontmp__603988760 = false;
+    var colontmp__603988761 = nimCopy(null, {Field0: 0, Field1: 0}, NTI3204448259);
+    result_3254779996 = nimCopy(result_3254779996, {Field0: colontmp__603988760, Field1: nimCopy(null, colontmp__603988761, NTI3204448259)}, NTI3254779950);
     break BeforeRet;
     }
     
@@ -62499,15 +62570,15 @@ function pickWorldTile__appZworld3d_u86(selector_p0, x_p1, y_p2) {
 
 }
 
-function HEX3Aanonymous__componentsZgladiators_u497(event_p0, node_p1) {
+function HEX3Aanonymous__componentsZgladiators_u506(event_p0, node_p1) {
   BeforeRet: {
     if (!(this.drawn3d0)) {
     break BeforeRet;
     }
     
-    var picked_3170894324 = pickWorldTile__appZworld3d_u86([46,119,111,114,108,100,32,46,114,111,111,109,51,100,45,104,111,115,116], (event_p0.clientX), (event_p0.clientY));
-    if (picked_3170894324.Field0) {
-    startWalk__componentsZgladiators_u277(picked_3170894324.Field1);
+    var picked_3170894333 = pickWorldTile__appZworld3d_u86([46,119,111,114,108,100,32,46,114,111,111,109,51,100,45,104,111,115,116], (event_p0.clientX), (event_p0.clientY));
+    if (picked_3170894333.Field0) {
+    startWalk__componentsZgladiators_u277(picked_3170894333.Field1);
     }
     
   };
@@ -62516,132 +62587,167 @@ function HEX3Aanonymous__componentsZgladiators_u497(event_p0, node_p1) {
 }
 
 function renderFloor__componentsZgladiators_u416(state_p0, scene_p1, drawn3d_p2) {
-            var Temporary7;
-            var Temporary8;
-            var Temporary9;
             var Temporary10;
             var Temporary11;
-    var Temporary12;
-    var Temporary13;
-    var Temporary14;
+            var Temporary12;
+            var Temporary13;
+            var Temporary14;
+    var Temporary15;
+    var Temporary16;
+    var Temporary17;
 
   var result_3170894244 = null;
 
-    var HEX3Aenv_603988605 = null;
-    HEX3Aenv_603988605 = {m_type: NTI603985667, drawn3d0: false};
-    HEX3Aenv_603988605.drawn3d0 = drawn3d_p2;
+    var HEX3Aenv_603988609 = null;
+    HEX3Aenv_603988609 = {m_type: NTI603985670, drawn3d0: false};
+    HEX3Aenv_603988609.drawn3d0 = drawn3d_p2;
     var seats_3170894245 = roomSeats__appZludus_u495(scene_p1);
     var floor_3170894246 = nimCopy(null, worldWalk_3170893855[0].floor, NTI3204448262);
     var tmp_3170894247 = tree__pkgZkaraxZvdom_u969(44, []);
     tmp_3170894247.class = toJSStr(([119,111,114,108,100,45,102,108,111,111,114,32,99,111,108,117,109,110,115,45]).concat(HEX24__systemZdollars_u14(floor_3170894246.width),[32,114,111,119,115,45],HEX24__systemZdollars_u14(floor_3170894246.height)));
     setAttr__pkgZkaraxZvdom_u772(tmp_3170894247, "tabindex", "0");
     setAttr__pkgZkaraxZvdom_u772(tmp_3170894247, "role", "application");
-    setAttr__pkgZkaraxZvdom_u772(tmp_3170894247, "aria-label", "The agents' floor. Arrow keys or W, A, S, D move you; click a desk to see an agent.");
+    setAttr__pkgZkaraxZvdom_u772(tmp_3170894247, "aria-label", "The agents' floor. Arrow keys or W, A, S, D move you; click a station to see an agent.");
     setAttr__pkgZkaraxZvdom_u772(tmp_3170894247, "data-columns", toJSStr(HEX24__systemZdollars_u14(floor_3170894246.width)));
     setAttr__pkgZkaraxZvdom_u772(tmp_3170894247, "data-rows", toJSStr(HEX24__systemZdollars_u14(floor_3170894246.height)));
+    if (!(HEX3Aenv_603988609.drawn3d0)) {
+    var tmp_3170894248 = tree__pkgZkaraxZvdom_u969(71, []);
+    tmp_3170894248.class = "world-barracks";
+    setAttr__pkgZkaraxZvdom_u772(tmp_3170894248, "aria-hidden", "true");
+    add__pkgZkaraxZvdom_u857(tmp_3170894248, text__pkgZkaraxZvdom_u1037([66,97,114,114,97,99,107,115]));
+    add__pkgZkaraxZvdom_u857(tmp_3170894247, tmp_3170894248);
+    var tmp_3170894249 = tree__pkgZkaraxZvdom_u969(71, []);
+    tmp_3170894249.class = "world-sand";
+    setAttr__pkgZkaraxZvdom_u772(tmp_3170894249, "data-y", toJSStr(HEX24__systemZdollars_u14(yardRow__appZworld_u87(floor_3170894246))));
+    setAttr__pkgZkaraxZvdom_u772(tmp_3170894249, "aria-hidden", "true");
+    add__pkgZkaraxZvdom_u857(tmp_3170894247, tmp_3170894249);
     Label1: {
-      var seat_3170894255 = ({agent: [], presence: 0, pose: 0, screen: 0, visiting: []});
-      var i_603988644 = 0;
-      var L_603988645 = (seats_3170894245).length;
+      var x_3170894259 = 0;
+      var i_603988643 = 0;
       Label2: {
           Label3: while (true) {
-          if (!(i_603988644 < L_603988645)) break Label3;
-            seat_3170894255 = seats_3170894245[chckIndx(i_603988644, 0, (seats_3170894245).length - 1)];
-            var tile_3170894256 = {Field0: 0, Field1: 0};
-            Label4: {
-              var desk_3170894260 = ({agent: [], tile: {Field0: 0, Field1: 0}});
-              var i_603988640 = 0;
-              var L_603988641 = (floor_3170894246.desks).length;
-              Label5: {
-                  Label6: while (true) {
-                  if (!(i_603988640 < L_603988641)) break Label6;
-                    desk_3170894260 = floor_3170894246.desks[chckIndx(i_603988640, 0, (floor_3170894246.desks).length - 1)];
-                    if (eqStrings(desk_3170894260.agent, seat_3170894255.agent)) {
-                    tile_3170894256 = nimCopy(tile_3170894256, desk_3170894260.tile, NTI3204448259);
+          if (!(i_603988643 < floor_3170894246.width)) break Label3;
+            x_3170894259 = i_603988643;
+            var feature_3170894260 = yardFeature__appZworld_u90(floor_3170894246, x_3170894259);
+            if ((0 < (feature_3170894260).length)) {
+            var tmp_3170894250 = tree__pkgZkaraxZvdom_u969(71, []);
+            tmp_3170894250.class = "world-yard";
+            setAttr__pkgZkaraxZvdom_u772(tmp_3170894250, "data-feature", toJSStr(feature_3170894260));
+            setAttr__pkgZkaraxZvdom_u772(tmp_3170894250, "data-x", toJSStr(HEX24__systemZdollars_u14(x_3170894259)));
+            setAttr__pkgZkaraxZvdom_u772(tmp_3170894250, "data-y", toJSStr(HEX24__systemZdollars_u14(yardRow__appZworld_u87(floor_3170894246))));
+            setAttr__pkgZkaraxZvdom_u772(tmp_3170894250, "aria-hidden", "true");
+            add__pkgZkaraxZvdom_u857(tmp_3170894247, tmp_3170894250);
+            }
+            
+            i_603988643 = addInt(i_603988643, 1);
+          }
+      };
+    };
+    }
+    
+    Label4: {
+      var seat_3170894264 = ({agent: [], presence: 0, pose: 0, screen: 0, visiting: []});
+      var i_603988651 = 0;
+      var L_603988652 = (seats_3170894245).length;
+      Label5: {
+          Label6: while (true) {
+          if (!(i_603988651 < L_603988652)) break Label6;
+            seat_3170894264 = seats_3170894245[chckIndx(i_603988651, 0, (seats_3170894245).length - 1)];
+            var tile_3170894265 = {Field0: 0, Field1: 0};
+            Label7: {
+              var station_3170894269 = ({agent: [], tile: {Field0: 0, Field1: 0}});
+              var i_603988647 = 0;
+              var L_603988648 = (floor_3170894246.stations).length;
+              Label8: {
+                  Label9: while (true) {
+                  if (!(i_603988647 < L_603988648)) break Label9;
+                    station_3170894269 = floor_3170894246.stations[chckIndx(i_603988647, 0, (floor_3170894246.stations).length - 1)];
+                    if (eqStrings(station_3170894269.agent, seat_3170894264.agent)) {
+                    tile_3170894265 = nimCopy(tile_3170894265, station_3170894269.tile, NTI3204448259);
                     }
                     
-                    i_603988640 += 1;
-                    if (!(((floor_3170894246.desks).length == L_603988641))) {
+                    i_603988647 += 1;
+                    if (!(((floor_3170894246.stations).length == L_603988648))) {
                     failedAssertImpl__stdZassertions_u86(makeNimstrLit("iterators.nim(254, 11) `len(a) == L` the length of the seq changed while iterating over it"));
                     }
                     
                   }
               };
             };
-            var tmp_3170894248 = tree__pkgZkaraxZvdom_u969(195, []);
-            tmp_3170894248.class = "world-desk";
-            setAttr__pkgZkaraxZvdom_u772(tmp_3170894248, "data-agent", toJSStr(seat_3170894255.agent));
-            setAttr__pkgZkaraxZvdom_u772(tmp_3170894248, "data-tile", toJSStr((HEX24__systemZdollars_u14(tile_3170894256.Field0)).concat([44],HEX24__systemZdollars_u14(tile_3170894256.Field1))));
-            setAttr__pkgZkaraxZvdom_u772(tmp_3170894248, "data-x", toJSStr(HEX24__systemZdollars_u14(tile_3170894256.Field0)));
-            setAttr__pkgZkaraxZvdom_u772(tmp_3170894248, "data-y", toJSStr(HEX24__systemZdollars_u14(tile_3170894256.Field1)));
-            setAttr__pkgZkaraxZvdom_u772(tmp_3170894248, "aria-label", toJSStr(deskLabel__componentsZgladiators_u285(seat_3170894255)));
-            setAttr__pkgZkaraxZvdom_u772(tmp_3170894248, "title", toJSStr(deskLabel__componentsZgladiators_u285(seat_3170894255)));
-            if (eqStrings(seat_3170894255.agent, [104,117,98])) {
-            Temporary7 = "true";
+            var tmp_3170894251 = tree__pkgZkaraxZvdom_u969(195, []);
+            tmp_3170894251.class = "world-station";
+            setAttr__pkgZkaraxZvdom_u772(tmp_3170894251, "data-agent", toJSStr(seat_3170894264.agent));
+            setAttr__pkgZkaraxZvdom_u772(tmp_3170894251, "data-tile", toJSStr((HEX24__systemZdollars_u14(tile_3170894265.Field0)).concat([44],HEX24__systemZdollars_u14(tile_3170894265.Field1))));
+            setAttr__pkgZkaraxZvdom_u772(tmp_3170894251, "data-x", toJSStr(HEX24__systemZdollars_u14(tile_3170894265.Field0)));
+            setAttr__pkgZkaraxZvdom_u772(tmp_3170894251, "data-y", toJSStr(HEX24__systemZdollars_u14(tile_3170894265.Field1)));
+            setAttr__pkgZkaraxZvdom_u772(tmp_3170894251, "aria-label", toJSStr(stationLabel__componentsZgladiators_u285(seat_3170894264)));
+            setAttr__pkgZkaraxZvdom_u772(tmp_3170894251, "title", toJSStr(stationLabel__componentsZgladiators_u285(seat_3170894264)));
+            if (eqStrings(seat_3170894264.agent, [104,117,98])) {
+            Temporary10 = "true";
             }
             else {
-            Temporary7 = "false";
+            Temporary10 = "false";
             }
             
-            setAttr__pkgZkaraxZvdom_u772(tmp_3170894248, "data-hub", Temporary7);
-            if (eqStrings(worldWalk_3170893855[0].card, seat_3170894255.agent)) {
-            Temporary8 = "true";
+            setAttr__pkgZkaraxZvdom_u772(tmp_3170894251, "data-hub", Temporary10);
+            if (eqStrings(worldWalk_3170893855[0].card, seat_3170894264.agent)) {
+            Temporary11 = "true";
             }
             else {
-            Temporary8 = "false";
+            Temporary11 = "false";
             }
             
-            setAttr__pkgZkaraxZvdom_u772(tmp_3170894248, "data-open", Temporary8);
-            var tmp_3170894249 = tree__pkgZkaraxZvdom_u969(71, []);
-            tmp_3170894249.class = "world-desk-name";
-            add__pkgZkaraxZvdom_u857(tmp_3170894249, text__pkgZkaraxZvdom_u1037(gladiatorTitle__appZludus_u322(seat_3170894255.agent)));
-            add__pkgZkaraxZvdom_u857(tmp_3170894248, tmp_3170894249);
-            var tmp_3170894250 = tree__pkgZkaraxZvdom_u969(71, []);
-            tmp_3170894250.class = "world-desk-state";
-            setAttr__pkgZkaraxZvdom_u772(tmp_3170894250, "aria-hidden", "true");
-            if ((seat_3170894255.pose == 5)) {
-            Temporary9 = [118,105,115,105,116,105,110,103];
+            setAttr__pkgZkaraxZvdom_u772(tmp_3170894251, "data-open", Temporary11);
+            var tmp_3170894252 = tree__pkgZkaraxZvdom_u969(71, []);
+            tmp_3170894252.class = "world-station-name";
+            add__pkgZkaraxZvdom_u857(tmp_3170894252, text__pkgZkaraxZvdom_u1037(gladiatorTitle__appZludus_u322(seat_3170894264.agent)));
+            add__pkgZkaraxZvdom_u857(tmp_3170894251, tmp_3170894252);
+            var tmp_3170894253 = tree__pkgZkaraxZvdom_u969(71, []);
+            tmp_3170894253.class = "world-station-state";
+            setAttr__pkgZkaraxZvdom_u772(tmp_3170894253, "aria-hidden", "true");
+            if ((seat_3170894264.pose == 5)) {
+            Temporary12 = [118,105,115,105,116,105,110,103];
             }
             else {
-            Temporary9 = presenceWord__appZludus_u631(seat_3170894255.presence);
+            Temporary12 = presenceWord__appZludus_u631(seat_3170894264.presence);
             }
             
-            add__pkgZkaraxZvdom_u857(tmp_3170894250, text__pkgZkaraxZvdom_u1037(Temporary9));
-            add__pkgZkaraxZvdom_u857(tmp_3170894248, tmp_3170894250);
-            Temporary10 = HEX3Aanonymous__componentsZgladiators_u441.bind(null); Temporary10.ClP_0 = HEX3Aanonymous__componentsZgladiators_u441; Temporary10.ClE_0 = null;
-            addEventHandler__pkgZkaraxZkarax_u1975(tmp_3170894248, 0, Temporary10, kxi__);
-            Temporary11 = HEX3Aanonymous__componentsZgladiators_u444.bind(null); Temporary11.ClP_0 = HEX3Aanonymous__componentsZgladiators_u444; Temporary11.ClE_0 = null;
-            addEventHandler__pkgZkaraxZkarax_u1975(tmp_3170894248, 2, Temporary11, kxi__);
-            add__pkgZkaraxZvdom_u857(tmp_3170894247, tmp_3170894248);
-            i_603988644 += 1;
-            if (!(((seats_3170894245).length == L_603988645))) {
+            add__pkgZkaraxZvdom_u857(tmp_3170894253, text__pkgZkaraxZvdom_u1037(Temporary12));
+            add__pkgZkaraxZvdom_u857(tmp_3170894251, tmp_3170894253);
+            Temporary13 = HEX3Aanonymous__componentsZgladiators_u450.bind(null); Temporary13.ClP_0 = HEX3Aanonymous__componentsZgladiators_u450; Temporary13.ClE_0 = null;
+            addEventHandler__pkgZkaraxZkarax_u1975(tmp_3170894251, 0, Temporary13, kxi__);
+            Temporary14 = HEX3Aanonymous__componentsZgladiators_u453.bind(null); Temporary14.ClP_0 = HEX3Aanonymous__componentsZgladiators_u453; Temporary14.ClE_0 = null;
+            addEventHandler__pkgZkaraxZkarax_u1975(tmp_3170894251, 2, Temporary14, kxi__);
+            add__pkgZkaraxZvdom_u857(tmp_3170894247, tmp_3170894251);
+            i_603988651 += 1;
+            if (!(((seats_3170894245).length == L_603988652))) {
             failedAssertImpl__stdZassertions_u86(makeNimstrLit("iterators.nim(254, 11) `len(a) == L` the length of the seq changed while iterating over it"));
             }
             
           }
       };
     };
-    var tmp_3170894251 = tree__pkgZkaraxZvdom_u969(71, []);
-    tmp_3170894251.class = "world-owner";
-    setAttr__pkgZkaraxZvdom_u772(tmp_3170894251, "role", "img");
-    setAttr__pkgZkaraxZvdom_u772(tmp_3170894251, "aria-label", toJSStr(ownerLabel__componentsZgladiators_u414()));
-    setAttr__pkgZkaraxZvdom_u772(tmp_3170894251, "data-tile", toJSStr((HEX24__systemZdollars_u14(worldWalk_3170893855[0].tile.Field0)).concat([44],HEX24__systemZdollars_u14(worldWalk_3170893855[0].tile.Field1))));
-    setAttr__pkgZkaraxZvdom_u772(tmp_3170894251, "data-x", toJSStr(HEX24__systemZdollars_u14(worldWalk_3170893855[0].tile.Field0)));
-    setAttr__pkgZkaraxZvdom_u772(tmp_3170894251, "data-y", toJSStr(HEX24__systemZdollars_u14(worldWalk_3170893855[0].tile.Field1)));
-    if (walking__appZworld_u2779(worldWalk_3170893855[0])) {
-    Temporary12 = "true";
+    var tmp_3170894254 = tree__pkgZkaraxZvdom_u969(71, []);
+    tmp_3170894254.class = "world-owner";
+    setAttr__pkgZkaraxZvdom_u772(tmp_3170894254, "role", "img");
+    setAttr__pkgZkaraxZvdom_u772(tmp_3170894254, "aria-label", toJSStr(ownerLabel__componentsZgladiators_u414()));
+    setAttr__pkgZkaraxZvdom_u772(tmp_3170894254, "data-tile", toJSStr((HEX24__systemZdollars_u14(worldWalk_3170893855[0].tile.Field0)).concat([44],HEX24__systemZdollars_u14(worldWalk_3170893855[0].tile.Field1))));
+    setAttr__pkgZkaraxZvdom_u772(tmp_3170894254, "data-x", toJSStr(HEX24__systemZdollars_u14(worldWalk_3170893855[0].tile.Field0)));
+    setAttr__pkgZkaraxZvdom_u772(tmp_3170894254, "data-y", toJSStr(HEX24__systemZdollars_u14(worldWalk_3170893855[0].tile.Field1)));
+    if (walking__appZworld_u2800(worldWalk_3170893855[0])) {
+    Temporary15 = "true";
     }
     else {
-    Temporary12 = "false";
+    Temporary15 = "false";
     }
     
-    setAttr__pkgZkaraxZvdom_u772(tmp_3170894251, "data-walking", Temporary12);
-    add__pkgZkaraxZvdom_u857(tmp_3170894251, text__pkgZkaraxZvdom_u1037([89,111,117]));
-    add__pkgZkaraxZvdom_u857(tmp_3170894247, tmp_3170894251);
-    Temporary13 = HEX3Aanonymous__componentsZgladiators_u447.bind(null); Temporary13.ClP_0 = HEX3Aanonymous__componentsZgladiators_u447; Temporary13.ClE_0 = null;
-    addEventHandler__pkgZkaraxZkarax_u1975(tmp_3170894247, 4, Temporary13, kxi__);
-    Temporary14 = HEX3Aanonymous__componentsZgladiators_u497.bind(HEX3Aenv_603988605); Temporary14.ClP_0 = HEX3Aanonymous__componentsZgladiators_u497; Temporary14.ClE_0 = HEX3Aenv_603988605;
-    addEventHandler__pkgZkaraxZkarax_u1975(tmp_3170894247, 0, Temporary14, kxi__);
+    setAttr__pkgZkaraxZvdom_u772(tmp_3170894254, "data-walking", Temporary15);
+    add__pkgZkaraxZvdom_u857(tmp_3170894254, text__pkgZkaraxZvdom_u1037([89,111,117]));
+    add__pkgZkaraxZvdom_u857(tmp_3170894247, tmp_3170894254);
+    Temporary16 = HEX3Aanonymous__componentsZgladiators_u456.bind(null); Temporary16.ClP_0 = HEX3Aanonymous__componentsZgladiators_u456; Temporary16.ClE_0 = null;
+    addEventHandler__pkgZkaraxZkarax_u1975(tmp_3170894247, 4, Temporary16, kxi__);
+    Temporary17 = HEX3Aanonymous__componentsZgladiators_u506.bind(HEX3Aenv_603988609); Temporary17.ClP_0 = HEX3Aanonymous__componentsZgladiators_u506; Temporary17.ClE_0 = HEX3Aenv_603988609;
+    addEventHandler__pkgZkaraxZkarax_u1975(tmp_3170894247, 0, Temporary17, kxi__);
     result_3170894244 = tmp_3170894247;
 
   return result_3170894244;
@@ -62703,12 +62809,12 @@ function roomTopBar__appZludus_u582(scene_p0, run_p1) {
     result_2600469065 = nimCopy(result_2600469065, {step: roomStep__appZludus_u579(run_p1), steps: 4, busy: 0, waiting: 0, training: 0, failed: 0}, NTI2600468487);
     Label1: {
       var gladiator_2600469069 = ({agent: [], presence: 0, talkingTo: []});
-      var i_603988765 = 0;
-      var L_603988766 = (scene_p0).length;
+      var i_603988772 = 0;
+      var L_603988773 = (scene_p0).length;
       Label2: {
           Label3: while (true) {
-          if (!(i_603988765 < L_603988766)) break Label3;
-            gladiator_2600469069 = scene_p0[chckIndx(i_603988765, 0, (scene_p0).length - 1)];
+          if (!(i_603988772 < L_603988773)) break Label3;
+            gladiator_2600469069 = scene_p0[chckIndx(i_603988772, 0, (scene_p0).length - 1)];
             switch (gladiator_2600469069.presence) {
             case 2:
             case 3:
@@ -62726,8 +62832,8 @@ function roomTopBar__appZludus_u582(scene_p0, run_p1) {
             default: 
               break;
             }
-            i_603988765 += 1;
-            if (!(((scene_p0).length == L_603988766))) {
+            i_603988772 += 1;
+            if (!(((scene_p0).length == L_603988773))) {
             failedAssertImpl__stdZassertions_u86(makeNimstrLit("iterators.nim(254, 11) `len(a) == L` the length of the seq changed while iterating over it"));
             }
             
@@ -62745,19 +62851,19 @@ function requestTitle__componentsZgladiators_u178(state_p0) {
   BeforeRet: {
     Label1: {
       var chat_3170894008 = ({chatId: [], title: [], createdAt: [], updatedAt: [], pinned: false, working: false});
-      var i_603988769 = 0;
-      var L_603988770 = (state_p0.chats).length;
+      var i_603988776 = 0;
+      var L_603988777 = (state_p0.chats).length;
       Label2: {
           Label3: while (true) {
-          if (!(i_603988769 < L_603988770)) break Label3;
-            chat_3170894008 = state_p0.chats[chckIndx(i_603988769, 0, (state_p0.chats).length - 1)];
+          if (!(i_603988776 < L_603988777)) break Label3;
+            chat_3170894008 = state_p0.chats[chckIndx(i_603988776, 0, (state_p0.chats).length - 1)];
             if (eqStrings(chat_3170894008.chatId, state_p0.currentChatId)) {
             result_3170894004 = nimCopy(null, chat_3170894008.title, NTI33554449);
             break BeforeRet;
             }
             
-            i_603988769 += 1;
-            if (!(((state_p0.chats).length == L_603988770))) {
+            i_603988776 += 1;
+            if (!(((state_p0.chats).length == L_603988777))) {
             failedAssertImpl__stdZassertions_u86(makeNimstrLit("iterators.nim(254, 11) `len(a) == L` the length of the seq changed while iterating over it"));
             }
             
@@ -62818,11 +62924,11 @@ function renderTopBar__componentsZgladiators_u185(state_p0, scene_p1) {
     setAttr__pkgZkaraxZvdom_u772(tmp_3170894019, "data-step", toJSStr(HEX24__systemZdollars_u14(bar_3170894013.step)));
     Label3: {
       var step_3170894030 = 0;
-      var res_603988756 = 1;
+      var res_603988763 = 1;
       Label4: {
           Label5: while (true) {
-          if (!(res_603988756 <= bar_3170894013.steps)) break Label5;
-            step_3170894030 = res_603988756;
+          if (!(res_603988763 <= bar_3170894013.steps)) break Label5;
+            step_3170894030 = res_603988763;
             var tmp_3170894020 = tree__pkgZkaraxZvdom_u969(71, []);
             if ((step_3170894030 <= bar_3170894013.step)) {
             Temporary6 = "room-step-cell done";
@@ -62834,7 +62940,7 @@ function renderTopBar__componentsZgladiators_u185(state_p0, scene_p1) {
             tmp_3170894020.class = Temporary6;
             setAttr__pkgZkaraxZvdom_u772(tmp_3170894020, "title", toJSStr(stepNames_3170893844[chckIndx(step_3170894030, 1, (stepNames_3170893844).length + (1) - 1) - (1)]));
             add__pkgZkaraxZvdom_u857(tmp_3170894019, tmp_3170894020);
-            res_603988756 = addInt(res_603988756, 1);
+            res_603988763 = addInt(res_603988763, 1);
           }
       };
     };
@@ -62850,14 +62956,14 @@ function renderTopBar__componentsZgladiators_u185(state_p0, scene_p1) {
       var key_3170894057 = [];
       var label_3170894058 = [];
       var count_3170894059 = 0;
-      var i_603988760 = 0;
+      var i_603988767 = 0;
       Label8: {
           Label9: while (true) {
           if (!true) break Label9;
-            var colontmp__603988763 = nimCopy(null, (Temporary10 = [nimCopy(null, {Field0: [98,117,115,121], Field1: [66,117,115,121], Field2: bar_3170894013.busy}, NTI3170894009), nimCopy(null, {Field0: [119,97,105,116,105,110,103], Field1: [87,97,105,116,105,110,103,32,102,111,114,32,121,111,117], Field2: bar_3170894013.waiting}, NTI3170894009), nimCopy(null, {Field0: [116,114,97,105,110,105,110,103], Field1: [84,114,97,105,110,105,110,103], Field2: bar_3170894013.training}, NTI3170894009), nimCopy(null, {Field0: [102,97,105,108,101,100], Field1: [70,97,105,108,101,100], Field2: bar_3170894013.failed}, NTI3170894009)], Temporary10)[chckIndx(i_603988760, 0, (Temporary10).length - 1)], NTI3170894009);
-            key_3170894057 = colontmp__603988763["Field0"];
-            label_3170894058 = colontmp__603988763["Field1"];
-            count_3170894059 = colontmp__603988763["Field2"];
+            var colontmp__603988770 = nimCopy(null, (Temporary10 = [nimCopy(null, {Field0: [98,117,115,121], Field1: [66,117,115,121], Field2: bar_3170894013.busy}, NTI3170894009), nimCopy(null, {Field0: [119,97,105,116,105,110,103], Field1: [87,97,105,116,105,110,103,32,102,111,114,32,121,111,117], Field2: bar_3170894013.waiting}, NTI3170894009), nimCopy(null, {Field0: [116,114,97,105,110,105,110,103], Field1: [84,114,97,105,110,105,110,103], Field2: bar_3170894013.training}, NTI3170894009), nimCopy(null, {Field0: [102,97,105,108,101,100], Field1: [70,97,105,108,101,100], Field2: bar_3170894013.failed}, NTI3170894009)], Temporary10)[chckIndx(i_603988767, 0, (Temporary10).length - 1)], NTI3170894009);
+            key_3170894057 = colontmp__603988770["Field0"];
+            label_3170894058 = colontmp__603988770["Field1"];
+            count_3170894059 = colontmp__603988770["Field2"];
             var tmp_3170894023 = tree__pkgZkaraxZvdom_u969(71, []);
             tmp_3170894023.class = "room-counter";
             setAttr__pkgZkaraxZvdom_u772(tmp_3170894023, "data-counter", toJSStr(key_3170894057));
@@ -62872,11 +62978,11 @@ function renderTopBar__componentsZgladiators_u185(state_p0, scene_p1) {
             add__pkgZkaraxZvdom_u857(tmp_3170894025, text__pkgZkaraxZvdom_u1037(label_3170894058));
             add__pkgZkaraxZvdom_u857(tmp_3170894023, tmp_3170894025);
             add__pkgZkaraxZvdom_u857(tmp_3170894022, tmp_3170894023);
-            if ((3 <= i_603988760)) {
+            if ((3 <= i_603988767)) {
             break Label8;
             }
             
-            i_603988760 += 1;
+            i_603988767 += 1;
           }
       };
     };
@@ -63052,18 +63158,18 @@ function HEX3Aanonymous__componentsZgladiators_u343(event_p0, node_p1) {
     var gladiator_3170894139 = ({agent: [], presence: 0, talkingTo: []});
     Label1: {
       var candidate_3170894143 = ({agent: [], presence: 0, talkingTo: []});
-      var i_603988773 = 0;
-      var L_603988774 = (scene_p1).length;
+      var i_603988780 = 0;
+      var L_603988781 = (scene_p1).length;
       Label2: {
           Label3: while (true) {
-          if (!(i_603988773 < L_603988774)) break Label3;
-            candidate_3170894143 = scene_p1[chckIndx(i_603988773, 0, (scene_p1).length - 1)];
+          if (!(i_603988780 < L_603988781)) break Label3;
+            candidate_3170894143 = scene_p1[chckIndx(i_603988780, 0, (scene_p1).length - 1)];
             if (eqStrings(candidate_3170894143.agent, worldWalk_3170893855[0].card)) {
             gladiator_3170894139 = nimCopy(gladiator_3170894139, candidate_3170894143, NTI2600468483);
             }
             
-            i_603988773 += 1;
-            if (!(((scene_p1).length == L_603988774))) {
+            i_603988780 += 1;
+            if (!(((scene_p1).length == L_603988781))) {
             failedAssertImpl__stdZassertions_u86(makeNimstrLit("iterators.nim(254, 11) `len(a) == L` the length of the seq changed while iterating over it"));
             }
             
@@ -63117,17 +63223,17 @@ function HEX3Aanonymous__componentsZgladiators_u343(event_p0, node_p1) {
       setAttr__pkgZkaraxZvdom_u772(tmp_3170894152, "aria-label", "Recent steps");
       Label5: {
         var words_3170894166 = [];
-        var i_603988777 = 0;
-        var L_603988778 = (steps_3170894159).length;
+        var i_603988784 = 0;
+        var L_603988785 = (steps_3170894159).length;
         Label6: {
             Label7: while (true) {
-            if (!(i_603988777 < L_603988778)) break Label7;
-              words_3170894166 = steps_3170894159[chckIndx(i_603988777, 0, (steps_3170894159).length - 1)];
+            if (!(i_603988784 < L_603988785)) break Label7;
+              words_3170894166 = steps_3170894159[chckIndx(i_603988784, 0, (steps_3170894159).length - 1)];
               var tmp_3170894153 = tree__pkgZkaraxZvdom_u969(38, []);
               add__pkgZkaraxZvdom_u857(tmp_3170894153, text__pkgZkaraxZvdom_u1037(words_3170894166));
               add__pkgZkaraxZvdom_u857(tmp_3170894152, tmp_3170894153);
-              i_603988777 += 1;
-              if (!(((steps_3170894159).length == L_603988778))) {
+              i_603988784 += 1;
+              if (!(((steps_3170894159).length == L_603988785))) {
               failedAssertImpl__stdZassertions_u86(makeNimstrLit("iterators.nim(254, 11) `len(a) == L` the length of the seq changed while iterating over it"));
               }
               
@@ -63206,9 +63312,9 @@ function renderDockedChat__componentsZgladiators_u346(state_p0) {
   var result_3170894172 = null;
 
   BeforeRet: {
-    var HEX3Aenv_603988785 = null;
-    HEX3Aenv_603988785 = {m_type: NTI603985774, state0: null};
-    HEX3Aenv_603988785.state0 = state_p0;
+    var HEX3Aenv_603988792 = null;
+    HEX3Aenv_603988792 = {m_type: NTI603985780, state0: null};
+    HEX3Aenv_603988792.state0 = state_p0;
     if (!(worldChatOpen_3170893857[0])) {
     var tmp_3170894173 = tree__pkgZkaraxZvdom_u969(195, []);
     tmp_3170894173.class = "secondary-action world-chat-show";
@@ -63220,7 +63326,7 @@ function renderDockedChat__componentsZgladiators_u346(state_p0) {
     break BeforeRet;
     }
     
-    var busy_3170894177 = backendJobBusy__componentsZcomposer_u19(HEX3Aenv_603988785.state0);
+    var busy_3170894177 = backendJobBusy__componentsZcomposer_u19(HEX3Aenv_603988792.state0);
     var tmp_3170894178 = tree__pkgZkaraxZvdom_u969(20, []);
     tmp_3170894178.class = "world-chat";
     setAttr__pkgZkaraxZvdom_u772(tmp_3170894178, "aria-label", "Chat");
@@ -63231,18 +63337,18 @@ function renderDockedChat__componentsZgladiators_u346(state_p0) {
       var title_3170894187 = [67,104,97,116];
       Label3: {
         var chat_3170894191 = ({chatId: [], title: [], createdAt: [], updatedAt: [], pinned: false, working: false});
-        var i_603988820 = 0;
-        var L_603988821 = (HEX3Aenv_603988785.state0.chats).length;
+        var i_603988827 = 0;
+        var L_603988828 = (HEX3Aenv_603988792.state0.chats).length;
         Label4: {
             Label5: while (true) {
-            if (!(i_603988820 < L_603988821)) break Label5;
-              chat_3170894191 = HEX3Aenv_603988785.state0.chats[chckIndx(i_603988820, 0, (HEX3Aenv_603988785.state0.chats).length - 1)];
-              if ((eqStrings(chat_3170894191.chatId, HEX3Aenv_603988785.state0.currentChatId) && (0 < (chat_3170894191.title).length))) {
+            if (!(i_603988827 < L_603988828)) break Label5;
+              chat_3170894191 = HEX3Aenv_603988792.state0.chats[chckIndx(i_603988827, 0, (HEX3Aenv_603988792.state0.chats).length - 1)];
+              if ((eqStrings(chat_3170894191.chatId, HEX3Aenv_603988792.state0.currentChatId) && (0 < (chat_3170894191.title).length))) {
               title_3170894187 = nimCopy(null, chat_3170894191.title, NTI33554449);
               }
               
-              i_603988820 += 1;
-              if (!(((HEX3Aenv_603988785.state0.chats).length == L_603988821))) {
+              i_603988827 += 1;
+              if (!(((HEX3Aenv_603988792.state0.chats).length == L_603988828))) {
               failedAssertImpl__stdZassertions_u86(makeNimstrLit("iterators.nim(254, 11) `len(a) == L` the length of the seq changed while iterating over it"));
               }
               
@@ -63264,17 +63370,17 @@ function renderDockedChat__componentsZgladiators_u346(state_p0) {
     var tmp_3170894182 = tree__pkgZkaraxZvdom_u969(36, []);
     tmp_3170894182.class = "world-chat-messages";
     setAttr__pkgZkaraxZvdom_u772(tmp_3170894182, "aria-label", "Recent messages");
-    var first_3170894198 = nimMax(0, subInt((HEX3Aenv_603988785.state0.messages).length, 6));
+    var first_3170894198 = nimMax(0, subInt((HEX3Aenv_603988792.state0.messages).length, 6));
     Label7: {
       var index_3170894206 = 0;
-      var colontmp__603988824 = 0;
-      colontmp__603988824 = (HEX3Aenv_603988785.state0.messages).length;
-      var i_603988825 = first_3170894198;
+      var colontmp__603988831 = 0;
+      colontmp__603988831 = (HEX3Aenv_603988792.state0.messages).length;
+      var i_603988832 = first_3170894198;
       Label8: {
           Label9: while (true) {
-          if (!(i_603988825 < colontmp__603988824)) break Label9;
-            index_3170894206 = i_603988825;
-            var message_3170894207 = nimCopy(null, HEX3Aenv_603988785.state0.messages[chckIndx(index_3170894206, 0, (HEX3Aenv_603988785.state0.messages).length - 1)], NTI1476395021);
+          if (!(i_603988832 < colontmp__603988831)) break Label9;
+            index_3170894206 = i_603988832;
+            var message_3170894207 = nimCopy(null, HEX3Aenv_603988792.state0.messages[chckIndx(index_3170894206, 0, (HEX3Aenv_603988792.state0.messages).length - 1)], NTI1476395021);
             var tmp_3170894183 = tree__pkgZkaraxZvdom_u969(38, []);
             if ((message_3170894207.role == 0)) {
             Temporary10 = "world-message mine";
@@ -63286,7 +63392,7 @@ function renderDockedChat__componentsZgladiators_u346(state_p0) {
             tmp_3170894183.class = Temporary10;
             add__pkgZkaraxZvdom_u857(tmp_3170894183, text__pkgZkaraxZvdom_u1037(message_3170894207.content));
             add__pkgZkaraxZvdom_u857(tmp_3170894182, tmp_3170894183);
-            i_603988825 = addInt(i_603988825, 1);
+            i_603988832 = addInt(i_603988832, 1);
           }
       };
     };
@@ -63299,14 +63405,14 @@ function renderDockedChat__componentsZgladiators_u346(state_p0) {
     setAttr__pkgZkaraxZvdom_u772(tmp_3170894185, "rows", "2");
     setAttr__pkgZkaraxZvdom_u772(tmp_3170894185, "aria-label", "Message Janus");
     setAttr__pkgZkaraxZvdom_u772(tmp_3170894185, "placeholder", "Message Janus…");
-    valueHEX3D__pkgZkaraxZvdom_u477(tmp_3170894185, toJSStr(HEX3Aenv_603988785.state0.composerDraft));
-    setAttr__pkgZkaraxZvdom_u772(tmp_3170894185, "value", toJSStr(HEX3Aenv_603988785.state0.composerDraft));
-    Temporary11 = HEX3Aanonymous__componentsZgladiators_u388.bind(HEX3Aenv_603988785); Temporary11.ClP_0 = HEX3Aanonymous__componentsZgladiators_u388; Temporary11.ClE_0 = HEX3Aenv_603988785;
+    valueHEX3D__pkgZkaraxZvdom_u477(tmp_3170894185, toJSStr(HEX3Aenv_603988792.state0.composerDraft));
+    setAttr__pkgZkaraxZvdom_u772(tmp_3170894185, "value", toJSStr(HEX3Aenv_603988792.state0.composerDraft));
+    Temporary11 = HEX3Aanonymous__componentsZgladiators_u388.bind(HEX3Aenv_603988792); Temporary11.ClP_0 = HEX3Aanonymous__componentsZgladiators_u388; Temporary11.ClE_0 = HEX3Aenv_603988792;
     addEventHandler__pkgZkaraxZkarax_u1975(tmp_3170894185, 25, Temporary11, kxi__);
-    Temporary12 = HEX3Aanonymous__componentsZgladiators_u391.bind(HEX3Aenv_603988785); Temporary12.ClP_0 = HEX3Aanonymous__componentsZgladiators_u391; Temporary12.ClE_0 = HEX3Aenv_603988785;
+    Temporary12 = HEX3Aanonymous__componentsZgladiators_u391.bind(HEX3Aenv_603988792); Temporary12.ClP_0 = HEX3Aanonymous__componentsZgladiators_u391; Temporary12.ClE_0 = HEX3Aenv_603988792;
     addEventHandler__pkgZkaraxZkarax_u1975(tmp_3170894185, 4, Temporary12, kxi__);
     add__pkgZkaraxZvdom_u857(tmp_3170894184, tmp_3170894185);
-    var canSend_3170894218 = (!(busy_3170894177) && (0 < (nsuStrip(HEX3Aenv_603988785.state0.composerDraft, true, true, ConstSet332)).length));
+    var canSend_3170894218 = (!(busy_3170894177) && (0 < (nsuStrip(HEX3Aenv_603988792.state0.composerDraft, true, true, ConstSet332)).length));
     var tmp_3170894186 = tree__pkgZkaraxZvdom_u969(195, []);
     if (canSend_3170894218) {
     Temporary13 = "send-button active world-chat-send";
@@ -63319,7 +63425,7 @@ function renderDockedChat__componentsZgladiators_u346(state_p0) {
     setAttr__pkgZkaraxZvdom_u772(tmp_3170894186, "aria-label", "Send message");
     setAttr__pkgZkaraxZvdom_u817(tmp_3170894186, "disabled", !(canSend_3170894218));
     add__pkgZkaraxZvdom_u857(tmp_3170894186, text__pkgZkaraxZvdom_u1037([226,134,145]));
-    Temporary14 = HEX3Aanonymous__componentsZgladiators_u395.bind(HEX3Aenv_603988785); Temporary14.ClP_0 = HEX3Aanonymous__componentsZgladiators_u395; Temporary14.ClE_0 = HEX3Aenv_603988785;
+    Temporary14 = HEX3Aanonymous__componentsZgladiators_u395.bind(HEX3Aenv_603988792); Temporary14.ClP_0 = HEX3Aanonymous__componentsZgladiators_u395; Temporary14.ClE_0 = HEX3Aenv_603988792;
     addEventHandler__pkgZkaraxZkarax_u1975(tmp_3170894186, 0, Temporary14, kxi__);
     add__pkgZkaraxZvdom_u857(tmp_3170894184, tmp_3170894186);
     add__pkgZkaraxZvdom_u857(tmp_3170894178, tmp_3170894184);
@@ -63336,15 +63442,15 @@ function room3dJson__appZroom3d_u116(seats_p0) {
     var rows_3187671159 = newJArray__pureZjson_u203();
     Label1: {
       var seat_3187671182 = ({agent: [], state: [], screen: [], visiting: []});
-      var i_603988833 = 0;
-      var L_603988834 = (seats_p0).length;
+      var i_603988840 = 0;
+      var L_603988841 = (seats_p0).length;
       Label2: {
           Label3: while (true) {
-          if (!(i_603988833 < L_603988834)) break Label3;
-            seat_3187671182 = seats_p0[chckIndx(i_603988833, 0, (seats_p0).length - 1)];
+          if (!(i_603988840 < L_603988841)) break Label3;
+            seat_3187671182 = seats_p0[chckIndx(i_603988840, 0, (seats_p0).length - 1)];
             add__pureZjson_u349(rows_3187671159, HEX25__pureZjson_u1862([nimCopy(null, {Field0: [97,103,101,110,116], Field1: HEX25__pureZjson_u1833(seat_3187671182.agent)}, NTI3187671130), nimCopy(null, {Field0: [115,116,97,116,101], Field1: HEX25__pureZjson_u1833(seat_3187671182.state)}, NTI3187671130), nimCopy(null, {Field0: [115,99,114,101,101,110], Field1: HEX25__pureZjson_u1833(seat_3187671182.screen)}, NTI3187671130), nimCopy(null, {Field0: [118,105,115,105,116,105,110,103], Field1: HEX25__pureZjson_u1833(seat_3187671182.visiting)}, NTI3187671130)]));
-            i_603988833 += 1;
-            if (!(((seats_p0).length == L_603988834))) {
+            i_603988840 += 1;
+            if (!(((seats_p0).length == L_603988841))) {
             failedAssertImpl__stdZassertions_u86(makeNimstrLit("iterators.nim(254, 11) `len(a) == L` the length of the seq changed while iterating over it"));
             }
             
@@ -63400,15 +63506,15 @@ function room3dSeats__appZroom3d_u35(seats_p0) {
 
     Label1: {
       var seat_3187671100 = ({agent: [], presence: 0, pose: 0, screen: 0, visiting: []});
-      var i_603988837 = 0;
-      var L_603988838 = (seats_p0).length;
+      var i_603988844 = 0;
+      var L_603988845 = (seats_p0).length;
       Label2: {
           Label3: while (true) {
-          if (!(i_603988837 < L_603988838)) break Label3;
-            seat_3187671100 = seats_p0[chckIndx(i_603988837, 0, (seats_p0).length - 1)];
+          if (!(i_603988844 < L_603988845)) break Label3;
+            seat_3187671100 = seats_p0[chckIndx(i_603988844, 0, (seats_p0).length - 1)];
             result_3187671077.push({agent: nimCopy(null, seat_3187671100.agent, NTI33554449), state: presenceState__appZroom3d_u11(seat_3187671100.presence), screen: screenWord__appZroom3d_u15(seat_3187671100.screen), visiting: nimCopy(null, seat_3187671100.visiting, NTI33554449)});;
-            i_603988837 += 1;
-            if (!(((seats_p0).length == L_603988838))) {
+            i_603988844 += 1;
+            if (!(((seats_p0).length == L_603988845))) {
             failedAssertImpl__stdZassertions_u86(makeNimstrLit("iterators.nim(254, 11) `len(a) == L` the length of the seq changed while iterating over it"));
             }
             
@@ -63446,15 +63552,15 @@ function HEX3Aanonymous__componentsZgladiators_u305() {
     var names_3170894120 = [];
     Label1: {
       var seat_3170894124 = ({agent: [], presence: 0, pose: 0, screen: 0, visiting: []});
-      var i_603988828 = 0;
-      var L_603988829 = (seats_3170894119).length;
+      var i_603988835 = 0;
+      var L_603988836 = (seats_3170894119).length;
       Label2: {
           Label3: while (true) {
-          if (!(i_603988828 < L_603988829)) break Label3;
-            seat_3170894124 = seats_3170894119[chckIndx(i_603988828, 0, (seats_3170894119).length - 1)];
-            names_3170894120.push(deskLabel__componentsZgladiators_u285(seat_3170894124));;
-            i_603988828 += 1;
-            if (!(((seats_3170894119).length == L_603988829))) {
+          if (!(i_603988835 < L_603988836)) break Label3;
+            seat_3170894124 = seats_3170894119[chckIndx(i_603988835, 0, (seats_3170894119).length - 1)];
+            names_3170894120.push(stationLabel__componentsZgladiators_u285(seat_3170894124));;
+            i_603988835 += 1;
+            if (!(((seats_3170894119).length == L_603988836))) {
             failedAssertImpl__stdZassertions_u86(makeNimstrLit("iterators.nim(254, 11) `len(a) == L` the length of the seq changed while iterating over it"));
             }
             
@@ -63462,112 +63568,112 @@ function HEX3Aanonymous__componentsZgladiators_u305() {
       };
     };
     Temporary4 = HEX3Aanonymous__componentsZgladiators_u305.bind(null); Temporary4.ClP_0 = HEX3Aanonymous__componentsZgladiators_u305; Temporary4.ClE_0 = null;
-    showWorld3d__appZworld3d_u67([46,119,111,114,108,100,32,46,114,111,111,109,51,100,45,104,111,115,116], room3dSeats__appZroom3d_u35(seats_3170894119), worldLabel__appZworld3d_u123(names_3170894120, worldWalk_3170893855[0].tile), worldColumns__componentsZgladiators_u21(worldRoster_3170893856[0]), worldWalk_3170893855[0].tile, walking__appZworld_u2779(worldWalk_3170893855[0]), worldMotion_3170893859[0], worldWalk_3170893855[0].card, Temporary4);
+    showWorld3d__appZworld3d_u67([46,119,111,114,108,100,32,46,114,111,111,109,51,100,45,104,111,115,116], room3dSeats__appZroom3d_u35(seats_3170894119), worldLabel__appZworld3d_u123(names_3170894120, worldWalk_3170893855[0].tile), worldColumns__componentsZgladiators_u21(worldRoster_3170893856[0]), worldWalk_3170893855[0].tile, walking__appZworld_u2800(worldWalk_3170893855[0]), worldMotion_3170893859[0], worldWalk_3170893855[0].card, Temporary4);
 
   
 }
 
-function renderRoomOverlay__componentsZgladiators_u502(state_p0) {
+function renderRoomOverlay__componentsZgladiators_u511(state_p0) {
     var Temporary1;
     var Temporary6;
 
-  var result_3170894328 = null;
+  var result_3170894337 = null;
 
   BeforeRet: {
-    if (!(escapeInstalled_3170894325[0])) {
-    escapeInstalled_3170894325[0] = true;
+    if (!(escapeInstalled_3170894334[0])) {
+    escapeInstalled_3170894334[0] = true;
     Temporary1 = roomEscape__componentsZgladiators_u273.bind(null); Temporary1.ClP_0 = roomEscape__componentsZgladiators_u273; Temporary1.ClE_0 = null;
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !e.defaultPrevented && Temporary1()) e.preventDefault(); }, true);
     }
     
     if (!(roomExpanded_3170893853[0])) {
-    var tmp_3170894329 = tree__pkgZkaraxZvdom_u969(44, []);
-    tmp_3170894329.class = "room-overlay-closed";
-    setAttr__pkgZkaraxZvdom_u817(tmp_3170894329, "hidden", true);
-    result_3170894328 = tmp_3170894329;
+    var tmp_3170894338 = tree__pkgZkaraxZvdom_u969(44, []);
+    tmp_3170894338.class = "room-overlay-closed";
+    setAttr__pkgZkaraxZvdom_u817(tmp_3170894338, "hidden", true);
+    result_3170894337 = tmp_3170894338;
     break BeforeRet;
     }
     
-    var scene_3170894330 = currentScene__componentsZgladiators_u69(state_p0);
-    var roster_3170894331 = [];
+    var scene_3170894339 = currentScene__componentsZgladiators_u69(state_p0);
+    var roster_3170894340 = [];
     Label2: {
-      var gladiator_3170894335 = ({agent: [], presence: 0, talkingTo: []});
+      var gladiator_3170894344 = ({agent: [], presence: 0, talkingTo: []});
       var i_603988585 = 0;
-      var L_603988586 = (scene_3170894330).length;
+      var L_603988586 = (scene_3170894339).length;
       Label3: {
           Label4: while (true) {
           if (!(i_603988585 < L_603988586)) break Label4;
-            gladiator_3170894335 = scene_3170894330[chckIndx(i_603988585, 0, (scene_3170894330).length - 1)];
-            var Temporary5 = nimCopy(null, gladiator_3170894335.agent, NTI33554449);
-            roster_3170894331.push(Temporary5);;
+            gladiator_3170894344 = scene_3170894339[chckIndx(i_603988585, 0, (scene_3170894339).length - 1)];
+            var Temporary5 = nimCopy(null, gladiator_3170894344.agent, NTI33554449);
+            roster_3170894340.push(Temporary5);;
             i_603988585 += 1;
-            if (!(((scene_3170894330).length == L_603988586))) {
+            if (!(((scene_3170894339).length == L_603988586))) {
             failedAssertImpl__stdZassertions_u86(makeNimstrLit("iterators.nim(254, 11) `len(a) == L` the length of the seq changed while iterating over it"));
             }
             
           }
       };
     };
-    if (!(HEX3DHEX3D__appZlearning_u1306(roster_3170894331, worldRoster_3170893856[0]))) {
+    if (!(HEX3DHEX3D__appZlearning_u1306(roster_3170894340, worldRoster_3170893856[0]))) {
     if (((worldRoster_3170893856[0]).length == 0)) {
-    worldWalk_3170893855[0] = nimCopy(worldWalk_3170893855[0], newWorldWalk__appZworld_u2736(worldFloor__appZworld_u27(roster_3170894331, worldColumns__componentsZgladiators_u21(roster_3170894331))), NTI3204449668);
+    worldWalk_3170893855[0] = nimCopy(worldWalk_3170893855[0], newWorldWalk__appZworld_u2757(worldFloor__appZworld_u29(roster_3170894340, worldColumns__componentsZgladiators_u21(roster_3170894340))), NTI3204449683);
     }
     else {
-    reseat__appZworld_u2856(worldWalk_3170893855[0], worldFloor__appZworld_u27(roster_3170894331, worldColumns__componentsZgladiators_u21(roster_3170894331)));
+    reseat__appZworld_u2877(worldWalk_3170893855[0], worldFloor__appZworld_u29(roster_3170894340, worldColumns__componentsZgladiators_u21(roster_3170894340)));
     }
     
-    worldRoster_3170893856[0] = nimCopy(null, roster_3170894331, NTI3170894340);
+    worldRoster_3170893856[0] = nimCopy(null, roster_3170894340, NTI3170894355);
     }
     
-    var drawn3d_3170894347 = (globalThis.AgenticRoom3D ? globalThis.AgenticRoom3D.supported() : false);
-    var tmp_3170894348 = tree__pkgZkaraxZvdom_u969(44, []);
-    tmp_3170894348.class = "world";
-    setAttr__pkgZkaraxZvdom_u772(tmp_3170894348, "role", "dialog");
-    setAttr__pkgZkaraxZvdom_u772(tmp_3170894348, "aria-modal", "true");
-    setAttr__pkgZkaraxZvdom_u772(tmp_3170894348, "aria-label", "Agents' world");
-    var tmp_3170894349 = tree__pkgZkaraxZvdom_u969(44, []);
-    if (drawn3d_3170894347) {
+    var drawn3d_3170894356 = (globalThis.AgenticRoom3D ? globalThis.AgenticRoom3D.supported() : false);
+    var tmp_3170894357 = tree__pkgZkaraxZvdom_u969(44, []);
+    tmp_3170894357.class = "world";
+    setAttr__pkgZkaraxZvdom_u772(tmp_3170894357, "role", "dialog");
+    setAttr__pkgZkaraxZvdom_u772(tmp_3170894357, "aria-modal", "true");
+    setAttr__pkgZkaraxZvdom_u772(tmp_3170894357, "aria-label", "Agents' world");
+    var tmp_3170894358 = tree__pkgZkaraxZvdom_u969(44, []);
+    if (drawn3d_3170894356) {
     Temporary6 = "world-stage room3d-on";
     }
     else {
     Temporary6 = "world-stage";
     }
     
-    tmp_3170894349.class = Temporary6;
-    if (drawn3d_3170894347) {
-    var tmp_3170894350 = tree__pkgZkaraxZvdom_u969(44, []);
-    tmp_3170894350.class = "room3d-host";
-    setAttr__pkgZkaraxZvdom_u772(tmp_3170894350, "aria-hidden", "false");
-    add__pkgZkaraxZvdom_u857(tmp_3170894349, tmp_3170894350);
+    tmp_3170894358.class = Temporary6;
+    if (drawn3d_3170894356) {
+    var tmp_3170894359 = tree__pkgZkaraxZvdom_u969(44, []);
+    tmp_3170894359.class = "room3d-host";
+    setAttr__pkgZkaraxZvdom_u772(tmp_3170894359, "aria-hidden", "false");
+    add__pkgZkaraxZvdom_u857(tmp_3170894358, tmp_3170894359);
     }
     
-    add__pkgZkaraxZvdom_u857(tmp_3170894349, renderFloor__componentsZgladiators_u416(state_p0, scene_3170894330, drawn3d_3170894347));
-    add__pkgZkaraxZvdom_u857(tmp_3170894348, tmp_3170894349);
+    add__pkgZkaraxZvdom_u857(tmp_3170894358, renderFloor__componentsZgladiators_u416(state_p0, scene_3170894339, drawn3d_3170894356));
+    add__pkgZkaraxZvdom_u857(tmp_3170894357, tmp_3170894358);
     if (!(worldLoaded_3170893854[0])) {
-    var tmp_3170894351 = tree__pkgZkaraxZvdom_u969(44, []);
-    tmp_3170894351.class = "world-loading";
-    setAttr__pkgZkaraxZvdom_u772(tmp_3170894351, "role", "status");
-    var tmp_3170894352 = tree__pkgZkaraxZvdom_u969(71, []);
-    add__pkgZkaraxZvdom_u857(tmp_3170894352, text__pkgZkaraxZvdom_u1037([69,110,116,101,114,105,110,103,32,116,104,101,32,76,117,100,117,115,226,128,166]));
-    add__pkgZkaraxZvdom_u857(tmp_3170894351, tmp_3170894352);
-    add__pkgZkaraxZvdom_u857(tmp_3170894348, tmp_3170894351);
+    var tmp_3170894360 = tree__pkgZkaraxZvdom_u969(44, []);
+    tmp_3170894360.class = "world-loading";
+    setAttr__pkgZkaraxZvdom_u772(tmp_3170894360, "role", "status");
+    var tmp_3170894361 = tree__pkgZkaraxZvdom_u969(71, []);
+    add__pkgZkaraxZvdom_u857(tmp_3170894361, text__pkgZkaraxZvdom_u1037([69,110,116,101,114,105,110,103,32,116,104,101,32,76,117,100,117,115,226,128,166]));
+    add__pkgZkaraxZvdom_u857(tmp_3170894360, tmp_3170894361);
+    add__pkgZkaraxZvdom_u857(tmp_3170894357, tmp_3170894360);
     }
     
-    add__pkgZkaraxZvdom_u857(tmp_3170894348, renderTopBar__componentsZgladiators_u185(state_p0, scene_3170894330));
-    add__pkgZkaraxZvdom_u857(tmp_3170894348, renderSettings__componentsZgladiators_u398());
+    add__pkgZkaraxZvdom_u857(tmp_3170894357, renderTopBar__componentsZgladiators_u185(state_p0, scene_3170894339));
+    add__pkgZkaraxZvdom_u857(tmp_3170894357, renderSettings__componentsZgladiators_u398());
     if ((0 < (worldWalk_3170893855[0].card).length)) {
-    add__pkgZkaraxZvdom_u857(tmp_3170894348, renderCard__componentsZgladiators_u311(state_p0, scene_3170894330));
+    add__pkgZkaraxZvdom_u857(tmp_3170894357, renderCard__componentsZgladiators_u311(state_p0, scene_3170894339));
     }
     
-    add__pkgZkaraxZvdom_u857(tmp_3170894348, renderDockedChat__componentsZgladiators_u346(state_p0));
-    result_3170894328 = tmp_3170894348;
-    if (drawn3d_3170894347) {
-    drawWorld3d__componentsZgladiators_u293(scene_3170894330);
+    add__pkgZkaraxZvdom_u857(tmp_3170894357, renderDockedChat__componentsZgladiators_u346(state_p0));
+    result_3170894337 = tmp_3170894357;
+    if (drawn3d_3170894356) {
+    drawWorld3d__componentsZgladiators_u293(scene_3170894339);
     }
     
   };
 
-  return result_3170894328;
+  return result_3170894337;
 
 }
 
@@ -63668,7 +63774,7 @@ function HEX3Aanonymous__agentic70rontend_u521() {
     Temporary6 = HEX3Aanonymous__agentic70rontend_u521.bind(null); Temporary6.ClP_0 = HEX3Aanonymous__agentic70rontend_u521; Temporary6.ClE_0 = null;
     add__pkgZkaraxZvdom_u857(tmp_603980286, renderStatusbar__componentsZstatusbar_u20(appState_603979823[0], Temporary5, Temporary6));
     if (appState_603979823[0].gladiators) {
-    add__pkgZkaraxZvdom_u857(tmp_603980286, renderRoomOverlay__componentsZgladiators_u502(appState_603979823[0]));
+    add__pkgZkaraxZvdom_u857(tmp_603980286, renderRoomOverlay__componentsZgladiators_u511(appState_603979823[0]));
     }
     
     result_603980284 = tmp_603980286;
@@ -63764,10 +63870,10 @@ function HEX3Aanonymous__appZaccount95bridge_u25() {
 function followSystemTheme__appZaccount95bridge_u23(state_p0) {
     var Temporary1;
 
-    var HEX3Aenv_603988843 = null;
-    HEX3Aenv_603988843 = {m_type: NTI603985804, state0: null};
-    HEX3Aenv_603988843.state0 = state_p0;
-    Temporary1 = HEX3Aanonymous__appZaccount95bridge_u25.bind(HEX3Aenv_603988843); Temporary1.ClP_0 = HEX3Aanonymous__appZaccount95bridge_u25; Temporary1.ClE_0 = HEX3Aenv_603988843;
+    var HEX3Aenv_603988850 = null;
+    HEX3Aenv_603988850 = {m_type: NTI603985810, state0: null};
+    HEX3Aenv_603988850.state0 = state_p0;
+    Temporary1 = HEX3Aanonymous__appZaccount95bridge_u25.bind(HEX3Aenv_603988850); Temporary1.ClP_0 = HEX3Aanonymous__appZaccount95bridge_u25; Temporary1.ClE_0 = HEX3Aenv_603988850;
     (cb => window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => cb()))(Temporary1);
 
   
@@ -64011,15 +64117,15 @@ function installDashboardMenu__componentsZsidebar_u183(state_p0) {
     var Temporary1;
 
   BeforeRet: {
-    var HEX3Aenv_603988879 = null;
-    HEX3Aenv_603988879 = {m_type: NTI603985826, state0: null};
-    HEX3Aenv_603988879.state0 = state_p0;
+    var HEX3Aenv_603988886 = null;
+    HEX3Aenv_603988886 = {m_type: NTI603985832, state0: null};
+    HEX3Aenv_603988886.state0 = state_p0;
     if (dashboardDismissInstalled_3154116790[0]) {
     break BeforeRet;
     }
     
     dashboardDismissInstalled_3154116790[0] = true;
-    Temporary1 = HEX3Aanonymous__componentsZsidebar_u185.bind(HEX3Aenv_603988879); Temporary1.ClP_0 = HEX3Aanonymous__componentsZsidebar_u185; Temporary1.ClE_0 = HEX3Aenv_603988879;
+    Temporary1 = HEX3Aanonymous__componentsZsidebar_u185.bind(HEX3Aenv_603988886); Temporary1.ClP_0 = HEX3Aanonymous__componentsZsidebar_u185; Temporary1.ClE_0 = HEX3Aenv_603988886;
     ((close) => {
   document.addEventListener('pointerdown', e => {
     if (!e.target.closest('.dashboard-menu, .dashboard-add')) close(false);

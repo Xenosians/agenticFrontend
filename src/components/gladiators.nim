@@ -14,7 +14,7 @@ import composer
 import icons
 
 const
-  maxColumns = 4    ## desks per row at most; a smaller team gets one column per agent
+  maxColumns = 4    ## stations per row at most; a smaller team gets one column per agent
   stepNames: array[1 .. roomSteps, string] = ["Routing", "Planning", "Running", "Writing"]
 
 proc worldColumns(roster: seq[string]): int = max(1, min(maxColumns, roster.len))
@@ -202,20 +202,20 @@ proc startWalk(goal: Tile) =
     return
   worldTimer = everyMs(walkTick, walkStepMs)
 
-proc walkToDesk(agent: string) =
-  for desk in worldWalk.floor.desks:
-    if desk.agent == agent: startWalk(desk.tile)
+proc walkToStation(agent: string) =
+  for station in worldWalk.floor.stations:
+    if station.agent == agent: startWalk(station.tile)
 
-proc deskLabel(seat: RoomSeat): string =
+proc stationLabel(seat: RoomSeat): string =
   gladiatorTitle(seat.agent) & ", " &
-    (if seat.pose == rpAway: "at the " & gladiatorTitle(seat.visiting).toLowerAscii & "'s desk"
+    (if seat.pose == rpAway: "at the " & gladiatorTitle(seat.visiting).toLowerAscii & "'s station"
      else: presenceWord(seat.presence))
 
 proc drawWorld3d(scene: seq[Gladiator]) =
-  ## The world in 3D: the same seats as the room, on world.nim's floor, and the owner's gladiator.
+  ## The ludus in 3D: the same seats, on world.nim's floor, and the owner (the lanista).
   let seats = roomSeats(scene)
   var names: seq[string]
-  for seat in seats: names.add deskLabel(seat)
+  for seat in seats: names.add stationLabel(seat)
   showWorld3d(worldHost, room3dSeats(seats), worldLabel(names, worldWalk.tile), worldColumns(worldRoster),
               worldWalk.tile,
               worldWalk.walking, worldMotion, worldWalk.card, proc() =
@@ -336,30 +336,39 @@ proc renderSettings(): VNode =
 
 proc ownerLabel(): string =
   "You, on tile " & $worldWalk.tile.x & ", " & $worldWalk.tile.y &
-    (if worldWalk.card.len > 0: ", beside the " & gladiatorTitle(worldWalk.card).toLowerAscii & "'s desk" else: "")
+    (if worldWalk.card.len > 0: ", beside the " & gladiatorTitle(worldWalk.card).toLowerAscii & "'s station" else: "")
 
 proc renderFloor(state: AppState, scene: seq[Gladiator], drawn3d: bool): VNode =
-  ## The walkable floor: one button per desk (the accessible layer over the drawing), and the owner.
-  ## Arrow keys or WASD move the owner; a click on the drawn floor walks him there.
+  ## The walkable floor: one button per station (the accessible layer over the drawing), and the owner.
+  ## Arrow keys or WASD move the owner; a click on the drawn floor walks him there. Without WebGL the
+  ## floor is the world: the barracks row, the stations, the yard's posts, sand and well.
   let seats = roomSeats(scene)
   let floor = worldWalk.floor
   result = buildHtml(tdiv(class = cstring("world-floor columns-" & $floor.width & " rows-" & $floor.height),
                           tabindex = "0", role = "application",
-                          `aria-label` = "The agents' floor. Arrow keys or W, A, S, D move you; click a desk to see an agent.",
+                          `aria-label` = "The agents' floor. Arrow keys or W, A, S, D move you; click a station to see an agent.",
                           `data-columns` = cstring($floor.width), `data-rows` = cstring($floor.height))):
+    if not drawn3d:
+      span(class = "world-barracks", `aria-hidden` = "true"): text "Barracks"
+      span(class = "world-sand", `data-y` = cstring($yardRow(floor)), `aria-hidden` = "true")
+      for x in 0 ..< floor.width:
+        let feature = yardFeature(floor, x)
+        if feature.len > 0:
+          span(class = "world-yard", `data-feature` = cstring(feature), `data-x` = cstring($x),
+               `data-y` = cstring($yardRow(floor)), `aria-hidden` = "true")
     for seat in seats:
       var tile: Tile
-      for desk in floor.desks:
-        if desk.agent == seat.agent: tile = desk.tile
-      button(class = "world-desk", `data-agent` = cstring(seat.agent), `data-tile` = cstring($tile.x & "," & $tile.y),
-             `data-x` = cstring($tile.x), `data-y` = cstring($tile.y), `aria-label` = cstring(deskLabel(seat)),
-             title = cstring(deskLabel(seat)), `data-hub` = (if seat.agent == hubAgent: cstring"true" else: cstring"false"),
+      for station in floor.stations:
+        if station.agent == seat.agent: tile = station.tile
+      button(class = "world-station", `data-agent` = cstring(seat.agent), `data-tile` = cstring($tile.x & "," & $tile.y),
+             `data-x` = cstring($tile.x), `data-y` = cstring($tile.y), `aria-label` = cstring(stationLabel(seat)),
+             title = cstring(stationLabel(seat)), `data-hub` = (if seat.agent == hubAgent: cstring"true" else: cstring"false"),
              `data-open` = (if worldWalk.card == seat.agent: cstring"true" else: cstring"false")):
-        span(class = "world-desk-name"): text gladiatorTitle(seat.agent)
-        span(class = "world-desk-state", `aria-hidden` = "true"):
+        span(class = "world-station-name"): text gladiatorTitle(seat.agent)
+        span(class = "world-station-state", `aria-hidden` = "true"):
           text (if seat.pose == rpAway: "visiting" else: presenceWord(seat.presence))
         proc onclick(event: Event, node: VNode) = worldWalk.choose($node.getAttr("data-agent"))
-        proc ondblclick(event: Event, node: VNode) = walkToDesk($node.getAttr("data-agent"))
+        proc ondblclick(event: Event, node: VNode) = walkToStation($node.getAttr("data-agent"))
     span(class = "world-owner", role = "img", `aria-label` = cstring(ownerLabel()),
          `data-tile` = cstring($worldWalk.tile.x & "," & $worldWalk.tile.y),
          `data-x` = cstring($worldWalk.tile.x), `data-y` = cstring($worldWalk.tile.y),

@@ -1,6 +1,7 @@
-## The virtual world's floor (owner decision, 18 November): every agent's desk on a grid of tiles,
-## in the same order and columns as the agents' room, and the aisles the owner's own gladiator
-## walks. Pure display state: nothing here is sent to the server or changes any agent.
+## The Ludus floor (owner decisions of 18 November and 2 December): the barracks along the back
+## wall (one cell per agent), every agent's station on a grid of tiles in roster order, the sand yard
+## with its training posts at the front, and the aisles the owner's gladiator walks. Pure display
+## state: nothing here is sent to the server or changes any agent.
 
 import std/[deques, options, strutils, tables]
 
@@ -10,44 +11,66 @@ type
   WorldDirection* = enum
     wdUp, wdDown, wdLeft, wdRight
 
-  WorldDesk* = object
+  WorldStation* = object
     agent*: string
     tile*: Tile
 
   WorldFloor* = object
     width*, height*: int
-    desks*: seq[WorldDesk]
+    stations*: seq[WorldStation]
 
 const
-  deskPitch = 3   ## a desk tile, then two aisle tiles, across and down
-  margin = 1      ## a free aisle along the left and back walls
+  stationPitch = 3  ## a station tile, then two aisle tiles, across and down
+  margin = 1        ## a free aisle along the left wall
+  barracksRows = 1  ## the barracks cells along the back wall: no aisle, no place for the owner
+  postPitch = 3     ## in the sand yard a gap every third tile, posts and sparring sand between
 
 proc worldFloor*(roster: seq[string], columns: int): WorldFloor =
-  ## One desk tile per agent in roster order, `columns` to a row, with aisles around each desk
-  ## and a wider front aisle where the owner starts.
+  ## One station tile per agent in roster order, `columns` to a row, with aisles around each station,
+  ## the barracks row at the back and the sand yard and front aisle at the front.
   let perRow = max(1, columns)
   for index, agent in roster:
-    result.desks.add WorldDesk(agent: agent, tile: (x: margin + (index mod perRow) * deskPitch,
-                                                    y: margin + (index div perRow) * deskPitch))
+    result.stations.add WorldStation(agent: agent,
+      tile: (x: margin + (index mod perRow) * stationPitch,
+             y: barracksRows + margin + (index div perRow) * stationPitch))
   let rows = max(1, (roster.len + perRow - 1) div perRow)
-  # One free tile left of the first desk and right of the last; two between desks.
-  result.width = margin + (perRow - 1) * deskPitch + 1 + margin
-  result.height = margin + rows * deskPitch
+  # One free tile left of the first station and right of the last; two between stations.
+  result.width = margin + (perRow - 1) * stationPitch + 1 + margin
+  # Barracks, aisle, station rows (each with its two aisles), the yard, the front aisle.
+  result.height = barracksRows + margin + rows * stationPitch + 2
+
+proc yardRow*(floor: WorldFloor): int =
+  ## The sand yard: the row just before the front aisle.
+  floor.height - 2
+
+proc yardFeature*(floor: WorldFloor, x: int): string =
+  ## What stands on the yard's tile x: "" for a gap, "post", "sand" (where a pair spars) or the
+  ## "well" at the far end. The 3D ludus (room3d_models.js) draws the same.
+  if x < 0 or x >= floor.width or x mod postPitch == 0: ""
+  elif x == floor.width - 1: "well"
+  elif x mod postPitch == 1: "post"
+  else: "sand"
 
 proc inside(floor: WorldFloor, tile: Tile): bool =
   tile.x >= 0 and tile.y >= 0 and tile.x < floor.width and tile.y < floor.height
 
-proc deskAt(floor: WorldFloor, tile: Tile): string =
-  for desk in floor.desks:
-    if desk.tile == tile: return desk.agent
+proc stationAt(floor: WorldFloor, tile: Tile): string =
+  for station in floor.stations:
+    if station.tile == tile: return station.agent
 
 proc blocked*(floor: WorldFloor, tile: Tile): bool =
-  ## Walls and desks block; every other tile is aisle.
-  not floor.inside(tile) or floor.deskAt(tile).len > 0
+  ## Walls, the barracks, stations and the yard's posts block; every other tile is aisle.
+  if not floor.inside(tile) or tile.y < barracksRows: return true
+  if tile.y == floor.yardRow and tile.x mod postPitch != 0: return true
+  floor.stationAt(tile).len > 0
 
 proc ownerStart*(floor: WorldFloor): Tile =
-  ## The middle of the front aisle, nearest the viewer.
-  (x: floor.width div 2, y: floor.height - 1)
+  ## The front aisle, nearest the viewer, below the yard's gap nearest the middle.
+  let middle = floor.width div 2
+  var best = 0
+  for x in countup(0, floor.width - 1, postPitch):
+    if abs(x - middle) < abs(best - middle) or abs(x - middle) == abs(best - middle) and x > best: best = x
+  (x: best, y: floor.height - 1)
 
 proc moved(tile: Tile, direction: WorldDirection): Tile =
   case direction
@@ -57,25 +80,26 @@ proc moved(tile: Tile, direction: WorldDirection): Tile =
   of wdRight: (x: tile.x + 1, y: tile.y)
 
 proc step*(floor: WorldFloor, tile: Tile, direction: WorldDirection): Tile =
-  ## One tile in the direction, or the same tile when a desk or wall is in the way.
+  ## One tile in the direction, or the same tile when a station, post or wall is in the way.
   let next = moved(tile, direction)
   if floor.blocked(next): tile else: next
 
 proc facing*(floor: WorldFloor, tile: Tile): string =
-  ## The agent whose desk is next to the tile (up, left, right or down), or "".
+  ## The agent whose station is next to the tile (up, left, right or down), or "".
   for direction in WorldDirection:
-    let agent = floor.deskAt(moved(tile, direction))
+    let agent = floor.stationAt(moved(tile, direction))
     if agent.len > 0: return agent
 
 proc walkTo*(floor: WorldFloor, start, goal: Tile): seq[Tile] =
   ## The shortest path of free tiles from start to goal (start excluded), one tile per step.
-  ## A desk as the goal means "go to that agent": the walk ends on the nearest free tile beside it.
-  ## No path, or a goal outside the floor: an empty walk.
+  ## A station as the goal means "go to that agent": the walk ends on the nearest free tile beside it.
+  ## No path, or a goal outside the floor or on a post or the barracks: an empty walk.
   if not floor.inside(goal) or floor.blocked(start): return @[]
-  let deskAgent = floor.deskAt(goal)
+  let stationAgent = floor.stationAt(goal)
+  if stationAgent.len == 0 and floor.blocked(goal): return @[]
   proc arrived(tile: Tile): bool =
-    if deskAgent.len > 0: floor.deskAt(tile).len == 0 and floor.facing(tile) == deskAgent and
-                          abs(tile.x - goal.x) + abs(tile.y - goal.y) == 1
+    if stationAgent.len > 0: floor.stationAt(tile).len == 0 and floor.facing(tile) == stationAgent and
+                             abs(tile.x - goal.x) + abs(tile.y - goal.y) == 1
     else: tile == goal
   if arrived(start): return @[]
   var came = initTable[Tile, Tile]()
@@ -121,7 +145,7 @@ proc newWorldWalk*(floor: WorldFloor): WorldWalk =
 proc walking*(walk: WorldWalk): bool = walk.path.len > 0
 
 proc arrive(walk: var WorldWalk) =
-  ## Standing beside a desk opens its agent's card; walking away closes it.
+  ## Standing beside a station opens its agent's card; walking away closes it.
   walk.card = walk.floor.facing(walk.tile)
 
 proc press*(walk: var WorldWalk, direction: WorldDirection) =
@@ -131,7 +155,7 @@ proc press*(walk: var WorldWalk, direction: WorldDirection) =
   walk.arrive()
 
 proc goTo*(walk: var WorldWalk, goal: Tile) =
-  ## Start walking to a tile or a desk (a click); the walk advances one tile per step.
+  ## Start walking to a tile or a station (a click); the walk advances one tile per step.
   walk.path = walk.floor.walkTo(walk.tile, goal)
 
 proc advance*(walk: var WorldWalk): bool =
@@ -145,8 +169,8 @@ proc advance*(walk: var WorldWalk): bool =
 proc choose*(walk: var WorldWalk, agent: string) =
   ## Clicking an agent opens his card where the owner stands; an unknown agent closes it.
   walk.card = ""
-  for desk in walk.floor.desks:
-    if desk.agent == agent: walk.card = agent
+  for station in walk.floor.stations:
+    if station.agent == agent: walk.card = agent
 
 proc reseat*(walk: var WorldWalk, floor: WorldFloor) =
   ## The roster changed: the new floor, and the owner back at the start if his tile is taken.

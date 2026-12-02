@@ -1,4 +1,4 @@
-## The ludus: one gladiator per real agent, each acting out what his agent is doing, at his own desk
+## The ludus: one gladiator per real agent, each acting out what his agent is doing, at his own station
 ## in the agents' room (F1b).
 ##
 ## The roster is the hub plus every specialist the server's capability catalog
@@ -18,7 +18,7 @@ type
     presence*: AgentPresence
     talkingTo*: string    ## the specialist the hub is handing the request to, if any
 
-  ## The agents' room (F1b): every agent at his own desk. A pose is what the seated agent does; his
+  ## The agents' ludus (F1b): every agent at his own station. A pose is what the agent does there; his
   ## screen is dark while he dozes; the hub, visiting a specialist, leaves his own seat empty.
   RoomPose* = enum
     rpIdle, rpTyping, rpPondering, rpDozing, rpWaiting, rpAway, rpCheering, rpSlumped
@@ -31,7 +31,7 @@ type
     presence*: AgentPresence  ## the gladiator's state, for the words that name it
     pose*: RoomPose
     screen*: RoomScreen
-    visiting*: string         ## the hub only: the specialist at whose desk he stands
+    visiting*: string         ## the hub only: the specialist at whose station he stands
 
   ## The room's top bar: the request's step (0 when none: queued, waiting on the provider, failed) of
   ## four (routing, planning, running, writing) and how many agents are busy, waiting for the owner's
@@ -134,7 +134,7 @@ proc roomScreen(presence: AgentPresence): RoomScreen =
   of apWalking, apThinking, apWaiting: rsOn
 
 proc roomSeats*(scene: seq[Gladiator]): seq[RoomSeat] =
-  ## One desk per gladiator, in scene (roster) order. Only the scene decides; nothing is added.
+  ## One station per gladiator, in scene (roster) order. Only the scene decides; nothing is added.
   for gladiator in scene:
     var seat = RoomSeat(agent: gladiator.agent, presence: gladiator.presence, pose: roomPose(gladiator.presence),
                         screen: roomScreen(gladiator.presence))

@@ -6,7 +6,7 @@ import std/[json, strutils]
 import room3d, world
 
 proc worldOwnerJson*(tile: Tile, walking: bool, open = ""): string =
-  ## Where the owner stands, whether he walks, and whose card is open (that desk is marked).
+  ## Where the owner stands, whether he walks, and whose card is open (that station is marked).
   $(%*{"tile": {"x": tile.x, "y": tile.y}, "walking": walking, "open": open})
 
 proc mountWorld3d(selector, seats, label, owner: cstring, columns: int, animate: bool,

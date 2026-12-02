@@ -1,8 +1,9 @@
-"""The agents' world (owner decisions of 18 November): the agents in the chat list open a full page
-world drawn with three.js voxels, the chat docked in a corner and a settings menu. The owner walks his
-own gladiator (arrow keys / WASD or a click) and opens any agent's card by clicking him or walking up
-to his desk. Display only: moving, cards and menus send nothing; the docked chat sends the same request
-as the chat view. Isolated HTTP fixtures only.
+"""The agents' world, the Ludus (owner decisions of 18 November and 2 December): the agents in the chat
+list open a full page ludus drawn with three.js voxels, the chat docked in a corner and a settings menu.
+Every agent works at his station by role, sleeps on his cot in the barracks and trains in the sand yard;
+the owner, the lanista, walks (arrow keys / WASD or a click) and opens any agent's card by clicking him or
+walking up to his station. Display only: moving, cards and menus send nothing; the docked chat sends the
+same request as the chat view. Isolated HTTP fixtures only.
 
 Run after rebuilding: python tests/test_world.py
 """
@@ -42,8 +43,8 @@ class WorldTests(gladiators.GladiatorTests):
         box = world.bounding_box()
         self.assertGreaterEqual(box["width"], 1440 - 2)
         self.assertGreaterEqual(box["height"], 900 - 40)
-        # Every agent keeps an accessible desk, the hub's first.
-        self.assertEqual(world.locator(".world-desk").evaluate_all("nodes => nodes.map(n => n.dataset.agent)"),
+        # Every agent keeps an accessible station, the hub's first.
+        self.assertEqual(world.locator(".world-station").evaluate_all("nodes => nodes.map(n => n.dataset.agent)"),
                          ["hub", "networking-specialist", "proxmox-specialist"])
         self.page.keyboard.press("Escape")
         expect(world).to_have_count(0)
@@ -51,29 +52,34 @@ class WorldTests(gladiators.GladiatorTests):
         expect(self.preview()).to_be_focused()
         self.assertEqual(self.errors, [])
 
-    def test_the_owner_walks_with_the_keys_and_desks_block_him(self):
+    def test_the_owner_walks_with_the_keys_and_stations_block_him(self):
         world = self.open_world()
         floor = world.locator(".world-floor")
         floor.focus()
-        # Three agents, three columns: the hub at 1,1, networking at 4,1, proxmox at 7,1; the owner
-        # starts in the middle of the front aisle.
-        self.assertEqual(self.owner_tile(world), "4,3")
+        # Three agents, three columns: the hub's tribunal at 1,2, the networking brazier at 4,2, the
+        # proxmox forge at 7,2; the barracks along the back, the sand yard on row 5; the owner starts in
+        # the front aisle below the yard's middle gap.
+        self.assertEqual(self.owner_tile(world), "3,6")
         card = world.get_by_role("region", name="Networking specialist", exact=True)
         expect(card).to_have_count(0)
-        # In front of the networking specialist's desk his card opens, and his desk is marked.
+        # Up through the gap, then right in front of the networking specialist's station: his card opens.
+        for key in ("ArrowUp", "ArrowUp", "ArrowRight"):
+            self.page.keyboard.press(key)
+        expect(world.locator(".world-owner")).to_have_attribute("data-tile", "4,4")
         self.page.keyboard.press("ArrowUp")
-        expect(world.locator(".world-owner")).to_have_attribute("data-tile", "4,2")
+        expect(world.locator(".world-owner")).to_have_attribute("data-tile", "4,3")
         expect(card).to_be_visible()
         expect(card).to_contain_text("Networking specialist is asleep.")
-        expect(world.locator('.world-desk[data-agent="networking-specialist"]')).to_have_attribute("data-open", "true")
-        # His desk blocks the way: pressing into it leaves the owner where he is.
+        expect(world.locator('.world-station[data-agent="networking-specialist"]')).to_have_attribute("data-open", "true")
+        # His station blocks the way: pressing into it leaves the owner where he is.
         self.page.keyboard.press("w")
-        expect(world.locator(".world-owner")).to_have_attribute("data-tile", "4,2")
-        # Walking away closes the card.
-        self.page.keyboard.press("ArrowDown")
         expect(world.locator(".world-owner")).to_have_attribute("data-tile", "4,3")
+        # A training post blocks the way too.
+        self.page.keyboard.press("ArrowDown")
+        self.page.keyboard.press("ArrowDown")
+        expect(world.locator(".world-owner")).to_have_attribute("data-tile", "4,4")
         expect(card).to_have_count(0)
-        expect(world.locator('.world-desk[data-open="true"]')).to_have_count(0)
+        expect(world.locator('.world-station[data-open="true"]')).to_have_count(0)
         # The owner's position is said in words for screen readers.
         expect(world.locator(".world-owner")).to_have_attribute("aria-label", re.compile("You"))
         self.assertEqual(self.submissions, [])
@@ -81,7 +87,7 @@ class WorldTests(gladiators.GladiatorTests):
 
     def test_clicking_an_agent_opens_his_card_and_ask_focuses_the_docked_chat(self):
         world = self.open_world()
-        world.locator('.world-desk[data-agent="hub"]').click()
+        world.locator('.world-station[data-agent="hub"]').click()
         card = world.get_by_role("region", name="Janus (hub)", exact=True)
         expect(card).to_be_visible()
         expect(card).to_contain_text("Janus (hub) is walking about.")
@@ -92,15 +98,15 @@ class WorldTests(gladiators.GladiatorTests):
         self.assertEqual(self.submissions, [])
         self.assertEqual(self.errors, [])
 
-    def test_a_click_on_a_desk_walks_the_owner_there(self):
+    def test_a_click_on_a_station_walks_the_owner_there(self):
         world = self.open_world()
-        world.locator('.world-desk[data-agent="networking-specialist"]').dblclick()
+        world.locator('.world-station[data-agent="networking-specialist"]').dblclick()
         card = world.get_by_role("region", name="Networking specialist", exact=True)
         expect(card).to_be_visible()
-        # The owner walks, one tile per step, to a free tile beside the networking specialist's desk
-        # (4,1) and stops there.
+        # The owner walks, one tile per step, to a free tile beside the networking specialist's station
+        # (4,2) and stops there.
         owner = world.locator(".world-owner")
-        expect(owner).to_have_attribute("data-tile", re.compile(r"^(3,1|5,1|4,0|4,2)$"))
+        expect(owner).to_have_attribute("data-tile", re.compile(r"^(3,2|5,2|4,1|4,3)$"))
         self.assertEqual(owner.get_attribute("data-walking"), "false")
         self.assertEqual(self.errors, [])
 
@@ -144,17 +150,22 @@ class WorldTests(gladiators.GladiatorTests):
         self.page.add_init_script("HTMLCanvasElement.prototype.getContext = function () { return null; };")
         world = self.open_world()
         expect(world.locator("canvas.room3d-canvas")).to_have_count(0)
-        expect(world.locator(".world-desk")).to_have_count(3)
+        expect(world.locator(".world-station")).to_have_count(3)
         floor = world.locator(".world-floor")
         # The whole floor is drawn, every row and column (vision review: two rows were missing), with a
-        # gap so neighbouring tiles never merge, and each desk shows its agent's state.
-        self.assertEqual(floor.evaluate("n => getComputedStyle(n).gridTemplateRows.split(' ').length"), 4)
+        # gap so neighbouring tiles never merge, and each station shows its agent's state.
+        self.assertEqual(floor.evaluate("n => getComputedStyle(n).gridTemplateRows.split(' ').length"), 7)
         self.assertEqual(floor.evaluate("n => getComputedStyle(n).gridTemplateColumns.split(' ').length"), 9)
         self.assertNotEqual(floor.evaluate("n => getComputedStyle(n).columnGap"), "0px")
-        expect(world.locator('.world-desk[data-agent="proxmox-specialist"] .world-desk-state')).to_have_text("asleep")
+        expect(world.locator('.world-station[data-agent="proxmox-specialist"] .world-station-state')).to_have_text("asleep")
+        # The yard's posts and the well are drawn on their tiles, and the barracks row behind the stations.
+        self.assertEqual(world.locator(".world-yard").evaluate_all("ns => ns.map(n => n.dataset.feature + '@' + n.dataset.x)"),
+                         ["post@1", "sand@2", "post@4", "sand@5", "post@7", "well@8"])
+        expect(world.locator(".world-barracks")).to_have_count(1)
+        expect(world.locator(".world-sand")).to_have_attribute("data-y", "5")
         floor.focus()
         self.page.keyboard.press("ArrowUp")
-        expect(world.locator(".world-owner")).to_have_attribute("data-tile", "4,2")
+        expect(world.locator(".world-owner")).to_have_attribute("data-tile", "3,5")
         self.assertEqual(self.errors, [])
 
     def test_the_drawing_starts_below_the_request_bar_and_an_empty_message_cannot_be_sent(self):
@@ -187,7 +198,7 @@ class WorldTests(gladiators.GladiatorTests):
             self.assertGreaterEqual(box["x"], 0, selector)
             self.assertLessEqual(box["x"] + box["width"], 390, selector)
         # An open card and the chat never cover each other (vision review), and the card keeps the margins.
-        world.locator('.world-desk[data-agent="hub"]').click()
+        world.locator('.world-station[data-agent="hub"]').click()
         card = world.locator(".world-card").bounding_box()
         chat = world.locator(".world-chat").bounding_box()
         self.assertTrue(card["y"] + card["height"] <= chat["y"] or chat["y"] + chat["height"] <= card["y"],
@@ -216,19 +227,19 @@ class WorldTests(gladiators.GladiatorTests):
         world = self.page.get_by_role("dialog", name="Agents' world", exact=True)
         expect(world).to_be_visible()
         self.push_progress("routing", "hub")
-        expect(world.locator('.world-desk[data-agent="hub"]')).to_have_attribute("aria-label", "Janus (hub), thinking")
+        expect(world.locator('.world-station[data-agent="hub"]')).to_have_attribute("aria-label", "Janus (hub), thinking")
         self.push_progress("planning", "proxmox-specialist")
         self.push_progress("executing", "proxmox-specialist")
-        world.locator('.world-desk[data-agent="proxmox-specialist"]').click()
+        world.locator('.world-station[data-agent="proxmox-specialist"]').click()
         card = world.get_by_role("region", name="Proxmox specialist", exact=True)
         steps = card.get_by_role("list", name="Recent steps", exact=True)
         expect(steps.get_by_role("listitem")).to_have_text(["Planned the action", "Ran the tool"])
         # The hub's card lists his own step; an agent with none says so.
-        world.locator('.world-desk[data-agent="hub"]').click()
+        world.locator('.world-station[data-agent="hub"]').click()
         hub = world.get_by_role("region", name="Janus (hub)", exact=True)
         expect(hub.get_by_role("list", name="Recent steps", exact=True).get_by_role("listitem")).to_have_text(
             ["Chose who handles the request"])
-        world.locator('.world-desk[data-agent="networking-specialist"]').click()
+        world.locator('.world-station[data-agent="networking-specialist"]').click()
         quiet = world.get_by_role("region", name="Networking specialist", exact=True)
         expect(quiet.get_by_role("list")).to_have_count(0)
         expect(quiet).to_contain_text("No steps in this request yet.")
@@ -261,15 +272,82 @@ class WorldTests(gladiators.GladiatorTests):
         self.assertEqual(self.page.evaluate("window.__webglLost"), 0)
         self.assertEqual(self.errors, [])
 
+    def figures(self):
+        return self.page.evaluate("() => document.querySelector('.world .room3d-host').__ludusFigures || []")
+
+    def figure(self, agent):
+        for figure in self.figures():
+            if figure["agent"] == agent:
+                return figure
+        return None
+
+    def test_the_ludus_is_alive_the_specialists_sleep_and_janus_strolls(self):
+        """Owner decisions, 2 December: sleepers lie on their cots in the barracks; with nothing running
+        only Janus strolls the yard (calmly, with pauses)."""
+        world = self.open_world()
+        self.page.wait_for_function("() => (document.querySelector('.world .room3d-host').__ludusFigures || []).length === 3")
+        for agent in ("networking-specialist", "proxmox-specialist"):
+            self.assertEqual(self.figure(agent)["pose"], "sleep", agent)
+        # Within a minute of watching, Janus has walked somewhere (he is drawn moving, not frozen).
+        start = self.figure("hub")
+        self.page.wait_for_function("""(start) => { const hub = (document.querySelector('.world .room3d-host')
+            .__ludusFigures || []).find(f => f.agent === 'hub');
+            return hub && (Math.abs(hub.x - start.x) + Math.abs(hub.z - start.z)) > 4; }""", arg=start, timeout=60000)
+        self.assertEqual(self.errors, [])
+
+    def test_a_woken_specialist_walks_from_his_cell_to_his_forge_and_works_there(self):
+        self.job_status = "processing"
+        self.serve_job_socket()
+        world = self.open_world()
+        self.page.locator(".world-chat #worldMessageInput").fill("Check node hummingbird")
+        self.page.locator(".world-chat #worldMessageInput").press("Enter")
+        deadline = 50
+        while self.job_socket is None and deadline:
+            self.page.wait_for_timeout(100)
+            deadline -= 1
+        self.assertIsNotNone(self.job_socket, "the job socket never joined")
+        self.page.wait_for_function("() => (document.querySelector('.world .room3d-host').__ludusFigures || []).length === 3")
+        asleep = self.figure("proxmox-specialist")
+        self.assertEqual(asleep["pose"], "sleep")
+        self.push_progress("executing", "proxmox-specialist")
+        # He gets up and walks (drawn striding between his cell and his station) ...
+        self.page.wait_for_function("""() => ((document.querySelector('.world .room3d-host').__ludusFigures || [])
+            .find(f => f.agent === 'proxmox-specialist') || {}).pose === 'stride'""", timeout=15000)
+        # ... and works at the forge.
+        self.page.wait_for_function("""() => ((document.querySelector('.world .room3d-host').__ludusFigures || [])
+            .find(f => f.agent === 'proxmox-specialist') || {}).pose === 'work-forge'""", timeout=30000)
+        smith = self.figure("proxmox-specialist")
+        self.assertGreater(abs(smith["z"] - asleep["z"]), 20, "he left the barracks for the stations row")
+        self.assertEqual(self.errors, [])
+
+    def test_with_reduced_motion_everyone_is_drawn_at_his_place_at_once(self):
+        self.page.emulate_media(reduced_motion="reduce")
+        self.job_status = "processing"
+        self.serve_job_socket()
+        world = self.open_world()
+        self.page.locator(".world-chat #worldMessageInput").fill("Check node hummingbird")
+        self.page.locator(".world-chat #worldMessageInput").press("Enter")
+        deadline = 50
+        while self.job_socket is None and deadline:
+            self.page.wait_for_timeout(100)
+            deadline -= 1
+        self.push_progress("executing", "proxmox-specialist")
+        # No walk is drawn: he is at the forge at once, standing still.
+        self.page.wait_for_function("""() => ((document.querySelector('.world .room3d-host').__ludusFigures || [])
+            .find(f => f.agent === 'proxmox-specialist') || {}).pose === 'work-forge'""", timeout=5000)
+        self.assertFalse(self.page.evaluate("() => document.querySelector('.world .room3d-host').__room3dRunning"))
+        self.assertEqual(self.errors, [])
+
+
 class WorldReviewTests(WorldTests):
     """Defects found by the screenshot review, kept as assertions."""
 
-    def test_over_the_drawing_the_open_desk_is_marked_on_the_floor_not_boxed(self):
+    def test_over_the_drawing_the_open_station_is_marked_on_the_floor_not_boxed(self):
         world = self.open_world()
-        hub = world.locator('.world-desk[data-agent="hub"]')
+        hub = world.locator('.world-station[data-agent="hub"]')
         hub.click()
         expect(hub).to_have_attribute("data-open", "true")
-        # A flat box over an isometric desk covered the owner (review): the drawing marks the open desk
+        # A flat box over an isometric station covered the owner (review): the drawing marks the open one
         # on its floor instead, and the button draws nothing once focus and the pointer have left it.
         world.locator(".world-floor").focus()
         self.page.mouse.move(2, 400)

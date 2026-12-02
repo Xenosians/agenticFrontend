@@ -1,336 +1,260 @@
 "use strict";
-// The agents' room in 2.5D (owner decision, 17 November): an isometric voxel room drawn with three.js.
-// These tests cover the pure part: the voxel models and the scene layout, which decide what is drawn
-// for each agent's real state. Rendering itself needs WebGL and is checked in the browser suite.
+// The Ludus in 2.5D (owner decisions, 17 November and 2 December): an isometric voxel ludus drawn with
+// three.js. These tests cover the pure part: the gladiators by type and pose, the stations, the barracks,
+// the sand yard and the floor layout, which decide what is drawn. Rendering needs WebGL and is checked in
+// the browser suite; movement is tested in test_ludus_life.js.
 const {test} = require("node:test");
 const assert = require("node:assert/strict");
 const room = require("../public/js/room3d_models.js");
 
-const STATES = ["sleeping", "walking", "thinking", "working", "training", "waiting", "celebrating", "hurt"];
-const SCREENS = ["off", "on", "working", "training", "done", "error"];
+const TYPES = ["murmillo", "thraex", "secutor", "retiarius", "hoplomachus"];
+const KINDS = ["tribunal", "scribe", "forge", "brazier", "gate"];
+const SEATS = [
+  {agent: "hub", state: "walking", visiting: ""},
+  {agent: "networking-specialist", state: "sleeping", visiting: ""},
+  {agent: "proxmox-specialist", state: "working", visiting: ""},
+];
 
-function voxelsOf(model) {
-  return model.voxels.map(([x, y, z, tone]) => `${x},${y},${z},${tone}`);
+const voxelsOf = model => model.voxels.map(([x, y, z, tone]) => `${x},${y},${z},${tone}`);
+const cellsOf = model => model.voxels.map(([x, y, z]) => `${x},${y},${z}`);
+
+function whole(model) {
+  assert.ok(model.voxels.length > 0);
+  for (const [x, y, z, tone] of model.voxels) {
+    assert.ok(Number.isInteger(x) && Number.isInteger(y) && Number.isInteger(z));
+    assert.ok(x >= 0 && y >= 0 && z >= 0 && x < model.size[0] && y < model.size[1] && z < model.size[2],
+              `voxel ${x},${y},${z} outside ${model.size}`);
+    assert.ok(room.TONES.includes(tone), `tone ${tone} is not monochrome`);
+  }
+  // No two voxels share a cell (they would z-fight), and nothing was cut off at the edge.
+  assert.equal(new Set(cellsOf(model)).size, model.voxels.length);
+  assert.equal(model.dropped, 0);
 }
 
-test("every voxel uses one of the monochrome tones and sits inside its model's bounds", () => {
-  const models = [room.desk("on"), room.stool(), ...STATES.map(state => room.gladiator(state, 0, false))];
-  for (const model of models) {
-    assert.ok(model.voxels.length > 0);
-    for (const [x, y, z, tone] of model.voxels) {
-      assert.ok(Number.isInteger(x) && Number.isInteger(y) && Number.isInteger(z));
-      assert.ok(x >= 0 && x < model.size[0] && y >= 0 && y < model.size[1] && z >= 0 && z < model.size[2],
-                `voxel ${x},${y},${z} outside ${model.size}`);
-      assert.ok(room.TONES.includes(tone), `tone ${tone} is not monochrome`);
+function everyPose(callback) {
+  for (const type of TYPES) {
+    for (const pose of room.POSES) {
+      for (let frame = 0; frame < room.FRAMES[pose]; frame++) callback(type, pose, frame);
     }
-    // No two voxels share a cell: a duplicate would z-fight.
-    assert.equal(new Set(model.voxels.map(([x, y, z]) => `${x},${y},${z}`)).size, model.voxels.length);
   }
+}
+
+test("every model is monochrome, whole and inside its bounds", () => {
+  everyPose((type, pose, frame) => whole(room.gladiator(type, pose, frame)));
+  for (let frame = 0; frame < 4; frame++) for (const walking of [false, true]) whole(room.owner(frame, walking));
+  for (const kind of KINDS) for (const lit of [false, true]) for (const frame of [0, 1]) whole(room.station(kind, lit, frame));
+  for (const model of [room.cot(), room.post(), room.well(), room.pillar(0), room.pillar(1), room.partition()]) whole(model);
   for (const tone of room.TONES) assert.match(tone, /^#([0-9a-f])\1\1$|^#([0-9a-f]{2})\2\2$/);
 });
 
-test("each of the eight states has its own silhouette, and animated states change between frames", () => {
-  const silhouettes = new Set(STATES.map(state => voxelsOf(room.gladiator(state, 0, false)).join(";")));
-  assert.equal(silhouettes.size, STATES.length);
-  for (const state of ["walking", "working", "thinking", "celebrating"]) {
-    assert.ok(room.FRAMES[state] >= 2, `${state} must animate`);
-    assert.notDeepEqual(voxelsOf(room.gladiator(state, 0, false)), voxelsOf(room.gladiator(state, 1, false)));
+test("the five gladiator types are told apart by their gear (owner decision, 2 December)", () => {
+  const rest = Object.fromEntries(TYPES.map(type => [type, room.gladiator(type, "rest", 0)]));
+  const has = (type, part) => rest[type].parts.includes(part);
+  const height = (model, part) => {
+    const ys = model.voxels.filter(voxel => voxel[4] === part).map(([, y]) => y);
+    return Math.max(...ys) - Math.min(...ys) + 1;
+  };
+  // The hub's murmillo: a crested helmet and the tallest shield.
+  assert.ok(has("murmillo", "plume") && has("murmillo", "helmet") && has("murmillo", "shield"));
+  for (const type of ["thraex", "secutor", "hoplomachus"]) {
+    assert.ok(height(rest.murmillo, "shield") > height(rest[type], "shield"), type);
   }
-  for (const state of STATES) assert.ok(Number.isInteger(room.FRAMES[state]) && room.FRAMES[state] >= 1);
+  // The scribes' thraex: a curved sica and a small crest.
+  assert.ok(has("thraex", "sica") && has("thraex", "crest") && !has("thraex", "plume"));
+  // The forge's secutor: a smooth helmet, no crest at all.
+  assert.ok(has("secutor", "helmet") && has("secutor", "gladius") && !has("secutor", "crest"));
+  // Networking's retiarius: net and trident, bare-headed, no shield.
+  assert.ok(has("retiarius", "net") && has("retiarius", "trident") && has("retiarius", "head"));
+  assert.ok(!has("retiarius", "helmet") && !has("retiarius", "shield"));
+  // The gate's hoplomachus: a spear, a crest and a small round shield.
+  assert.ok(has("hoplomachus", "spear") && has("hoplomachus", "crest") && has("hoplomachus", "shield"));
+  for (const type of TYPES.slice(1)) assert.ok(!has(type, "plume"), `only the hub wears the plume: ${type}`);
+  assert.equal(new Set(TYPES.map(type => voxelsOf(rest[type]).join(";"))).size, TYPES.length);
 });
 
-test("the hub is told apart by his plume, and every gladiator carries the shield and gladius", () => {
-  const hub = room.gladiator("waiting", 0, true);
-  const specialist = room.gladiator("waiting", 0, false);
-  assert.ok(hub.voxels.length > specialist.voxels.length);
-  assert.ok(hub.parts.includes("plume") && !specialist.parts.includes("plume"));
-  for (const model of [hub, specialist]) {
-    for (const part of ["helmet", "shield", "gladius"]) assert.ok(model.parts.includes(part), part);
+test("every pose has its own silhouette, and the lively poses move between frames", () => {
+  for (const type of TYPES) {
+    const shapes = new Set(room.POSES.map(pose => voxelsOf(room.gladiator(type, pose, 0)).join(";")));
+    assert.equal(shapes.size, room.POSES.length, type);
   }
-});
-
-test("no pose is cut off at its model's edge: every part it places is drawn", () => {
-  for (const state of STATES) {
-    for (let frame = 0; frame < room.FRAMES[state]; frame++) {
-      for (const hub of [false, true]) {
-        const model = room.gladiator(state, frame, hub);
-        assert.equal(model.dropped, 0, `${state} frame ${frame} hub ${hub} lost voxels`);
-        for (const part of ["legs", "torso", "helmet", "shield", "gladius"]) {
-          assert.ok(model.parts.includes(part), `${state} frame ${frame} has no ${part}`);
-        }
-      }
+  for (const pose of room.POSES) assert.ok(Number.isInteger(room.FRAMES[pose]) && room.FRAMES[pose] >= 1, pose);
+  for (const pose of ["stride", "think", "strike", "spar", "drink", "sleep", "cheer", "work-scribe", "work-forge",
+                      "work-brazier", "work-gate", "work-tribunal"]) {
+    assert.ok(room.FRAMES[pose] >= 2, `${pose} must animate`);
+    for (const type of TYPES) {
+      assert.notDeepEqual(voxelsOf(room.gladiator(type, pose, 0)), voxelsOf(room.gladiator(type, pose, 1)),
+                          `${type} ${pose} does not move`);
     }
   }
-  for (const screen of SCREENS) assert.equal(room.desk(screen).dropped, 0);
+  // An unknown pose or type falls back to a quiet standing thraex instead of failing.
+  assert.deepEqual(voxelsOf(room.gladiator("dancer", "dancing", 0)), voxelsOf(room.gladiator("thraex", "rest", 0)));
 });
 
-test("a seated working gladiator is lower than a standing one, so he sits on his stool", () => {
-  // Posture is the body's height; floating marks (thought dots, sleep Z's) do not count.
-  const top = model => Math.max(...model.voxels.filter(([, , , , part]) => part !== "zed" && part !== "thought")
+test("a sleeper lies on his back, the hurt kneel, and each work pose holds its station's tool", () => {
+  const top = model => Math.max(...model.voxels.filter(voxel => voxel[4] !== "zed" && voxel[4] !== "thought")
     .map(([, y]) => y));
-  assert.ok(top(room.gladiator("working", 0, false)) < top(room.gladiator("waiting", 0, false)));
-  assert.ok(top(room.gladiator("sleeping", 0, false)) < top(room.gladiator("working", 0, false)));
-  assert.ok(top(room.gladiator("hurt", 0, false)) < top(room.gladiator("working", 0, false)));
-});
-
-test("each screen state lights the monitor differently, and off is darker than on", () => {
-  const screens = SCREENS.map(screen => room.desk(screen));
-  assert.equal(new Set(screens.map(model => voxelsOf(model).join(";"))).size, SCREENS.length);
-  const brightness = model => model.voxels.filter(([, , , , part]) => part === "screen")
-    .reduce((sum, [, , , tone]) => sum + parseInt(tone.slice(1, 3), 16), 0);
-  assert.ok(brightness(room.desk("off")) < brightness(room.desk("on")));
-});
-
-test("the layout seats every agent at his own desk in roster order, the hub first, on an isometric grid", () => {
-  const seats = [
-    {agent: "hub", state: "waiting", screen: "on", visiting: ""},
-    {agent: "proxmox-specialist", state: "working", screen: "working", visiting: ""},
-    {agent: "networking-specialist", state: "sleeping", screen: "off", visiting: ""},
-    {agent: "ticket-specialist", state: "hurt", screen: "error", visiting: ""},
-    {agent: "access-specialist", state: "celebrating", screen: "done", visiting: ""},
-  ];
-  const layout = room.layout(seats, 4);
-  assert.deepEqual(layout.desks.map(desk => desk.agent), seats.map(seat => seat.agent));
-  assert.deepEqual(layout.desks.slice(0, 5).map(desk => [desk.column, desk.row]),
-                   [[0, 0], [1, 0], [2, 0], [3, 0], [0, 1]]);
-  // Desks never overlap.
-  const cells = layout.desks.map(desk => `${desk.x},${desk.z}`);
-  assert.equal(new Set(cells).size, cells.length);
-  assert.ok(layout.floor.width >= Math.max(...layout.desks.map(desk => desk.x)) + room.DESK_SPACING);
-});
-
-test("on a hand-off the hub stands at the specialist's desk, and his own stool is empty", () => {
-  const seats = [
-    {agent: "hub", state: "walking", screen: "on", visiting: "proxmox-specialist"},
-    {agent: "proxmox-specialist", state: "thinking", screen: "on", visiting: ""},
-  ];
-  const layout = room.layout(seats, 4);
-  const hub = layout.desks[0], specialist = layout.desks[1];
-  assert.equal(hub.occupied, false);
-  assert.equal(layout.visitor.agent, "hub");
-  assert.equal(layout.visitor.atDesk, "proxmox-specialist");
-  assert.ok(Math.abs(layout.visitor.x - specialist.x) < room.DESK_SPACING);
-  assert.notEqual(layout.visitor.x, hub.x);
-  // He stands (never seated in mid-air) behind the desk, farther from the camera than the screen,
-  // and still on the floor, inside the back wall.
-  assert.equal(layout.visitor.standing, true);
-  assert.ok(layout.visitor.z < specialist.z);
-  assert.ok(layout.visitor.z >= 0 && layout.visitor.x >= 0);
-});
-
-test("a visitor in a seated state is drawn standing, keeping that state's own marks", () => {
-  const body = model => Math.max(...model.voxels.filter(([, , , , part]) => part !== "zed" && part !== "thought")
-    .map(([, y]) => y));
-  const standing = room.gladiator("thinking", 0, true, true);
-  assert.equal(body(standing), body(room.gladiator("waiting", 0, true)));
-  assert.ok(standing.parts.includes("thought"));
-  assert.equal(standing.dropped, 0);
-});
-
-test("the screen faces the seat: a lit screen's face is on the side where its gladiator sits", () => {
-  const model = room.desk("working");
-  const monitor = model.voxels.filter(([, , , , part]) => part === "monitor" || part === "screen");
-  const screenX = Math.max(...model.voxels.filter(([, , , , part]) => part === "screen").map(([x]) => x));
-  assert.equal(screenX, Math.max(...monitor.map(([x]) => x)));
-  assert.ok(room.STATION.seat.x > screenX);
-});
-
-function cellsOf(object) {
-  return object.voxels.map(([x, y, z]) => `${x},${y},${z}`);
-}
-
-function fullRoom(visiting) {
-  // Every state at a desk, the hub on a hand-off when asked, on the dialog's four columns.
-  const seats = [{agent: "hub", state: visiting ? "walking" : "thinking", screen: "on",
-                  visiting: visiting ? "agent-working" : ""}];
-  for (const state of STATES) seats.push({agent: `agent-${state}`, state, screen: "on", visiting: ""});
-  return room.layout(seats, 4);
-}
-
-test("in every frame, nothing in the room shares a cell with anything else, and all of it is on the floor", () => {
-  for (const visiting of [false, true]) {
-    const layout = fullRoom(visiting);
-    for (let frame = 0; frame < 4; frame++) {
-      const owner = new Map();
-      for (const [index, object] of room.scene(layout, frame).entries()) {
-        for (const cell of cellsOf(object)) {
-          assert.ok(!owner.has(cell), `${object.kind} of ${object.agent} overlaps ${owner.get(cell)} at ${cell}` +
-                                      ` (frame ${frame}, hand-off ${visiting})`);
-          owner.set(cell, `${object.kind} of ${object.agent}#${index}`);
-        }
-        for (const [x, y, z] of object.voxels) {
-          assert.ok(x >= 0 && z >= 0 && y >= 0 && x < layout.floor.width && z < layout.floor.depth,
-                    `${object.kind} of ${object.agent} leaves the floor at ${x},${y},${z}`);
-        }
-      }
-    }
+  for (const type of TYPES) {
+    const asleep = room.gladiator(type, "sleep", 0);
+    assert.ok(top(asleep) <= 6 && asleep.size[2] > asleep.size[1] * 1.5, `${type} does not lie down`);
+    assert.ok(asleep.parts.includes("zed"));
+    assert.ok(top(room.gladiator(type, "hurt", 0)) < top(room.gladiator(type, "rest", 0)), `${type} hurt`);
   }
-});
-
-test("a seated gladiator sits on his stool and a working one's hands reach the keyboard", () => {
-  const layout = fullRoom(false);
-  const objects = room.scene(layout, 0);
-  const of = (kind, agent) => objects.find(object => object.kind === kind && object.agent === agent);
-  for (const state of ["sleeping", "thinking", "working", "hurt"]) {
-    const body = of("gladiator", `agent-${state}`), seat = of("stool", `agent-${state}`);
-    const seatTop = new Set(seat.voxels.filter(([, y]) => y === 1).map(([x, , z]) => `${x},${z}`));
-    // Some of his thighs rest right on the seat (one voxel above it).
-    assert.ok(body.voxels.some(([x, y, z, , part]) => part === "legs" && y === 2 && seatTop.has(`${x},${z}`)), state);
+  const tools = {"work-scribe": "tablet", "work-forge": "hammer", "work-brazier": "poker", "work-gate": "key",
+                 "work-tribunal": "scroll"};
+  for (const [pose, part] of Object.entries(tools)) {
+    for (const type of TYPES) assert.ok(room.gladiator(type, pose, 0).parts.includes(part), `${type} ${pose}: ${part}`);
   }
-  const typist = of("gladiator", "agent-working"), deskOf = of("desk", "agent-working");
-  const keys = deskOf.voxels.filter(([, , , , part]) => part === "keyboard");
-  const hands = typist.voxels.filter(([, , , , part]) => part === "arms");
-  const touching = hands.some(([hx, hy, hz]) => keys.some(([kx, ky, kz]) =>
-    Math.abs(hx - kx) + Math.abs(hy - ky) + Math.abs(hz - kz) === 1));
-  assert.ok(touching, "the typing hands must touch the keyboard");
+  assert.ok(room.gladiator("secutor", "drink", 0).parts.includes("cup"));
+  assert.ok(room.gladiator("thraex", "think", 1).parts.includes("thought"));
 });
 
-test("standing gladiators tuck their stool under the desk, and a seated one's stool shows behind him", () => {
-  const objects = room.scene(fullRoom(false), 0);
-  const of = (kind, agent) => objects.find(object => object.kind === kind && object.agent === agent);
-  const top = object => Math.max(...object.voxels.map(([, y]) => y));
-  for (const state of ["walking", "training", "waiting", "celebrating"]) {
-    const desk = of("desk", `agent-${state}`), seat = of("stool", `agent-${state}`);
-    const minX = Math.min(...desk.voxels.map(([x]) => x)), maxX = Math.max(...desk.voxels.map(([x]) => x));
-    assert.ok(seat.voxels.every(([x]) => x >= minX && x <= maxX), `${state}: stool not tucked`);
-    assert.ok(top(seat) < 6);
-  }
-  const body = of("gladiator", "agent-working"), seat = of("stool", "agent-working");
-  // The seat reaches past his back (toward the viewer), so it can be seen.
-  assert.ok(Math.max(...seat.voxels.map(([x]) => x)) > Math.max(...body.voxels.filter(([, y]) => y <= 2).map(([x]) => x)));
-});
-
-test("the hub's crest, thought dots and sleep marks are on the viewer's side once he turns to his screen", () => {
-  const objects = room.scene(fullRoom(false), 1);
-  const of = agent => objects.find(object => object.kind === "gladiator" && object.agent === agent);
-  for (const [agent, part] of [["agent-thinking", "thought"], ["agent-sleeping", "zed"]]) {
-    const body = of(agent);
-    const marks = body.voxels.filter(([, , , , p]) => p === part);
-    const head = body.voxels.filter(([, , , , p]) => p === "helmet");
-    assert.ok(marks.length >= 3, `${agent} shows ${part}`);
-    // Viewer's side: toward +x and +z from the middle of his head, and above it.
-    const middle = axis => head.reduce((sum, voxel) => sum + voxel[axis], 0) / head.length;
-    assert.ok(marks.every(voxel => voxel[1] > Math.max(...head.map(([, y]) => y))));
-    assert.ok(marks.reduce((sum, voxel) => sum + voxel[0] + voxel[2], 0) / marks.length >= middle(0) + middle(2));
-  }
-  assert.ok(objects.find(object => object.agent === "hub" && object.kind === "gladiator").voxels
-    .some(([, , , , part]) => part === "plume"));
-});
-
-test("unknown states and screens fall back to quiet ones instead of failing", () => {
-  assert.deepEqual(voxelsOf(room.gladiator("dancing", 0, false)), voxelsOf(room.gladiator("waiting", 0, false)));
-  assert.deepEqual(voxelsOf(room.desk("rainbow")), voxelsOf(room.desk("on")));
-  assert.deepEqual(room.layout([], 4).desks, []);
-});
-
-// The virtual world (owner decision, 18 November): the same voxel models on the walkable floor of
-// src/app/world.nim (desk tiles at (1 + 3 column, 1 + 3 row), aisles between), and the owner's own
-// gladiator, who walks the aisles. Pure placement; the browser suite checks the drawing.
-
-function worldSeats(visiting) {
-  const seats = [{agent: "hub", state: visiting ? "walking" : "thinking", screen: "on",
-                  visiting: visiting ? "agent-working" : ""}];
-  for (const state of STATES) seats.push({agent: `agent-${state}`, state, screen: "on", visiting: ""});
-  return seats;
-}
-
-test("the world puts each desk on the floor tile world.nim gives it, and the floor matches its size", () => {
-  const seats = worldSeats(false);
-  const world = room.worldLayout(seats, 4);
-  assert.deepEqual(world.desks.map(desk => desk.agent), seats.map(seat => seat.agent));
-  assert.deepEqual(world.desks.slice(0, 6).map(desk => [desk.tile.x, desk.tile.y]),
-                   [[1, 1], [4, 1], [7, 1], [10, 1], [1, 4], [4, 4]]);
-  // world.nim: width 3 x columns, height 1 + 3 x rows (9 agents on 4 columns: 3 rows).
-  assert.deepEqual(world.tiles, {width: 12, height: 10});
-  assert.deepEqual(world.floor, {width: 12 * room.TILE, depth: 10 * room.TILE});
-  // A desk and everything at it stays inside its own tile.
-  for (const object of room.scene(world, 0)) {
-    const desk = world.desks.find(item => item.agent === (object.visiting || object.agent));
-    for (const [x, , z] of object.voxels) {
-      assert.ok(Math.floor(x / room.TILE) === desk.tile.x && Math.floor(z / room.TILE) === desk.tile.y,
-                `${object.kind} of ${object.agent} leaves its desk tile at ${x},${z}`);
-    }
-  }
-});
-
-test("the owner's gladiator is his own: monochrome, whole, no plume, and unlike every agent", () => {
+test("the owner is the lanista: tunic and staff, bare-headed, no armour, unlike every agent", () => {
   for (const walking of [false, true]) {
     for (let frame = 0; frame < 4; frame++) {
       const owner = room.owner(frame, walking);
-      assert.equal(owner.dropped, 0);
-      assert.ok(owner.parts.includes("cape"));
-      assert.ok(!owner.parts.includes("plume"));
-      for (const [x, y, z, tone] of owner.voxels) {
-        assert.ok(room.TONES.includes(tone));
-        assert.ok(x >= 0 && y >= 0 && z >= 0 && x < owner.size[0] && y < owner.size[1] && z < owner.size[2]);
+      for (const part of ["tunic", "staff", "head"]) assert.ok(owner.parts.includes(part), part);
+      for (const armour of ["helmet", "shield", "plume", "crest", "gladius", "sica", "spear", "trident", "net"]) {
+        assert.ok(!owner.parts.includes(armour), armour);
       }
       const mine = voxelsOf(owner).join(";");
-      for (const state of STATES) {
-        for (const hub of [false, true]) assert.notEqual(mine, voxelsOf(room.gladiator(state, frame, hub)).join(";"));
-      }
+      everyPose((type, pose, poseFrame) => assert.notEqual(mine, voxelsOf(room.gladiator(type, pose, poseFrame)).join(";")));
     }
   }
   assert.notDeepEqual(voxelsOf(room.owner(0, true)), voxelsOf(room.owner(1, true)));
 });
 
-test("on every free tile the owner shares no cell with anything and stays on the floor", () => {
-  for (const visiting of [false, true]) {
-    const world = room.worldLayout(worldSeats(visiting), 4);
-    const desks = new Set(world.desks.map(desk => `${desk.tile.x},${desk.tile.y}`));
-    for (let y = 0; y < world.tiles.height; y++) {
-      for (let x = 0; x < world.tiles.width; x++) {
-        if (desks.has(`${x},${y}`)) continue;
-        for (let frame = 0; frame < 4; frame++) {
-          const objects = room.scene(world, frame, {tile: {x, y}, walking: frame % 2 === 1});
-          const mine = objects.find(object => object.kind === "owner");
-          assert.ok(mine, `no owner drawn on ${x},${y}`);
-          const taken = new Set();
-          for (const object of objects) if (object !== mine) for (const cell of cellsOf(object)) taken.add(cell);
-          for (const cell of cellsOf(mine)) assert.ok(!taken.has(cell), `owner on ${x},${y} overlaps at ${cell}`);
-          for (const [vx, , vz] of mine.voxels) {
-            assert.ok(vx >= 0 && vz >= 0 && vx < world.floor.width && vz < world.floor.depth);
-            assert.ok(Math.floor(vx / room.TILE) === x && Math.floor(vz / room.TILE) === y,
-                      `owner on ${x},${y} leaves his tile`);
-          }
-        }
+test("each station is its own furniture, within a tile; a lit one only adds glowing fire", () => {
+  assert.equal(new Set(KINDS.map(kind => voxelsOf(room.station(kind, true, 0)).join(";"))).size, KINDS.length);
+  for (const kind of KINDS) {
+    const lit = room.station(kind, true, 0), cold = room.station(kind, false, 0);
+    assert.ok(lit.size[0] <= room.TILE && lit.size[2] <= room.TILE, `${kind} is wider than a tile`);
+    // Cold is the same furniture without its fire: lighting it only adds glowing voxels.
+    const litCells = new Map(lit.voxels.map(voxel => [voxel.slice(0, 3).join(","), voxel]));
+    for (const voxel of cold.voxels) assert.deepEqual(litCells.get(voxel.slice(0, 3).join(",")), voxel, kind);
+    const added = lit.voxels.length - cold.voxels.length;
+    assert.ok(added > 0, `${kind} has no fire`);
+    assert.equal(lit.voxels.filter(voxel => room.UNLIT_PARTS.includes(voxel[4])).length, added, kind);
+    assert.notDeepEqual(voxelsOf(lit), voxelsOf(room.station(kind, true, 1)), `${kind}'s fire must flicker`);
+    // No desk, screen, keyboard or stool remains (owner decision, 2 December).
+    for (const part of ["screen", "keyboard", "monitor", "seat", "desk"]) assert.ok(!lit.parts.includes(part), part);
+  }
+  const parts = kind => room.station(kind, true, 0).parts;
+  assert.ok(parts("tribunal").includes("standard") && parts("tribunal").includes("platform"));
+  assert.ok(parts("scribe").includes("scroll") && parts("scribe").includes("tablets"));
+  assert.ok(parts("forge").includes("anvil") && parts("forge").includes("hearth"));
+  assert.ok(parts("brazier").includes("bowl"));
+  assert.ok(parts("gate").includes("keys") && parts("gate").includes("bars"));
+});
+
+test("turning a model keeps it whole; facing west keeps the weapon toward the viewer", () => {
+  const model = room.gladiator("thraex", "strike", 0);
+  const turned = Object.fromEntries(room.FACINGS.map(facing => [facing, room.face(model, facing)]));
+  assert.equal(new Set(room.FACINGS.map(facing => voxelsOf(turned[facing]).join(";"))).size, 4);
+  for (const facing of room.FACINGS) {
+    whole(turned[facing]);
+    assert.equal(turned[facing].voxels.length, model.voxels.length);
+  }
+  assert.deepEqual(voxelsOf(turned.south), voxelsOf(model));
+  assert.deepEqual(turned.west.size, [model.size[2], model.size[1], model.size[0]]);
+  const mean = (voxels, axis) => voxels.reduce((sum, voxel) => sum + voxel[axis], 0) / voxels.length;
+  const of = (facing, part) => turned[facing].voxels.filter(voxel => voxel[4] === part);
+  assert.ok(mean(of("west", "sica"), 2) > mean(of("west", "torso"), 2), "the weapon must be on the camera's side");
+  // Facing west his front is at low x; facing east, at high x.
+  assert.ok(mean(of("west", "sica"), 0) < mean(of("east", "sica"), 0));
+});
+
+test("stations by role (owner decision, 2 December), and a gladiator type for each", () => {
+  assert.equal(room.stationKind("hub"), "tribunal");
+  for (const agent of ["ticket-specialist", "jira-specialist", "knowledge-specialist", "service-desk-specialist",
+                       "developer-specialist", "atlassian-specialist", "brand-new-specialist"]) {
+    assert.equal(room.stationKind(agent), "scribe", agent);
+  }
+  for (const agent of ["proxmox-specialist", "operations-specialist", "asset-specialist"]) {
+    assert.equal(room.stationKind(agent), "forge", agent);
+  }
+  assert.equal(room.stationKind("networking-specialist"), "brazier");
+  for (const agent of ["access-specialist", "account-specialist"]) assert.equal(room.stationKind(agent), "gate", agent);
+  const types = {hub: "murmillo", "jira-specialist": "thraex", "proxmox-specialist": "secutor",
+                 "networking-specialist": "retiarius", "access-specialist": "hoplomachus"};
+  for (const [agent, type] of Object.entries(types)) assert.equal(room.gladiatorType(agent), type, agent);
+});
+
+test("the layout matches world.nim: barracks, stations, the sand yard with posts and the well", () => {
+  const world = room.worldLayout(SEATS, 3);
+  assert.deepEqual(world.tiles, {width: 9, height: 7});
+  assert.deepEqual(world.floor, {width: 9 * room.TILE, depth: 7 * room.TILE});
+  assert.deepEqual(world.stations.map(station => [station.agent, station.kind, station.tile.x, station.tile.y]),
+                   [["hub", "tribunal", 1, 2], ["networking-specialist", "brazier", 4, 2],
+                    ["proxmox-specialist", "forge", 7, 2]]);
+  // One cell per agent along the back wall, two to a tile.
+  assert.deepEqual(world.cells.map(cell => [cell.agent, cell.tile.x, cell.tile.y, cell.half]),
+                   [["hub", 0, 0, 0], ["networking-specialist", 0, 0, 1], ["proxmox-specialist", 1, 0, 0]]);
+  assert.equal(world.yard, 5);
+  assert.deepEqual(world.posts.map(post => post.tile.x), [1, 4, 7]);
+  assert.deepEqual(world.sands.map(sand => sand.tile.x), [2, 5]);
+  assert.deepEqual(world.well.tile, {x: 8, y: 5});
+  for (let y = 0; y < 7; y++) {
+    for (let x = 0; x < 9; x++) {
+      const station = world.stations.some(item => item.tile.x === x && item.tile.y === y);
+      assert.equal(room.blocked(world, {x, y}), y === 0 || (y === 5 && x % 3 !== 0) || station, `${x},${y}`);
+    }
+  }
+  assert.ok(room.blocked(world, {x: -1, y: 3}) && room.blocked(world, {x: 9, y: 3}) && room.blocked(world, {x: 3, y: 7}));
+  // Thirteen agents on four columns: every cell still fits in the barracks row.
+  const many = Array.from({length: 13}, (_, index) => ({agent: index ? `agent-${index}` : "hub", state: "sleeping"}));
+  const big = room.worldLayout(many, 4);
+  assert.deepEqual(big.tiles, {width: 12, height: 16});
+  assert.equal(new Set(big.cells.map(cell => `${cell.tile.x}:${cell.half}`)).size, 13);
+  assert.ok(big.cells.every(cell => cell.tile.y === 0 && cell.tile.x < big.tiles.width));
+});
+
+test("the furniture stays on the floor, inside its tiles, and never shares a cell", () => {
+  for (const [seats, columns] of [[SEATS, 3], [SEATS.slice(0, 1), 1]]) {
+    const world = room.worldLayout(seats, columns);
+    const objects = room.furniture(world);
+    const owners = new Map();
+    for (const object of objects) {
+      for (const cell of cellsOf(object)) {
+        assert.ok(!owners.has(cell), `${object.kind} overlaps ${owners.get(cell)} at ${cell}`);
+        owners.set(cell, object.kind);
+      }
+      for (const [x, y, z] of object.voxels) {
+        assert.ok(x >= 0 && y >= 0 && z >= 0 && x < world.floor.width && z < world.floor.depth,
+                  `${object.kind} leaves the floor at ${x},${y},${z}`);
+      }
+    }
+    const count = kind => objects.filter(object => object.kind === kind).length;
+    assert.equal(count("station"), seats.length);
+    // Every agent has his cell; spare cots fill the rest of the back row.
+    assert.equal(count("cot"), world.tiles.width * 2);
+    for (const cell of world.cells) assert.equal(objects.filter(o => o.kind === "cot" && o.agent === cell.agent).length, 1);
+    assert.equal(count("post"), world.posts.length);
+    assert.equal(count("well"), 1);
+    assert.ok(count("pillar") >= 2 && count("partition") >= 1);
+    for (const object of objects.filter(item => item.kind === "station")) {
+      const station = world.stations.find(item => item.agent === object.agent);
+      for (const [x, , z] of object.voxels) {
+        assert.ok(Math.floor(x / room.TILE) === station.tile.x && Math.floor(z / room.TILE) === station.tile.y);
+      }
+    }
+    // The fires: the colonnade's torches always burn; a station's fire only while its agent is awake.
+    const fires = room.fires(world, new Set(["hub"]), 0);
+    assert.ok(fires.some(fire => fire.agent === "hub") && fires.some(fire => fire.kind === "torch"));
+    assert.ok(!fires.some(fire => fire.agent && fire.agent !== "hub"));
+    for (const fire of fires) {
+      for (const voxel of fire.voxels) {
+        assert.ok(room.UNLIT_PARTS.includes(voxel[4]));
+        assert.ok(!owners.has(voxel.slice(0, 3).join(",")), `a ${fire.kind} fire overlaps furniture`);
       }
     }
   }
 });
 
 test("a point on the floor names its tile, and anything outside the floor names none", () => {
-  const world = room.worldLayout(worldSeats(false), 4);
+  const world = room.worldLayout(SEATS, 3);
   assert.deepEqual(room.tileAt(world, 0, 0), {x: 0, y: 0});
-  assert.deepEqual(room.tileAt(world, room.TILE * 4 + 3, room.TILE + 19), {x: 4, y: 1});
+  assert.deepEqual(room.tileAt(world, room.TILE * 4 + 3, room.TILE * 2 + 19), {x: 4, y: 2});
   assert.equal(room.tileAt(world, -1, 5), null);
   assert.equal(room.tileAt(world, world.floor.width, 5), null);
   assert.equal(room.tileAt(world, 5, world.floor.depth), null);
-});
-
-test("a light ring on the floor marks the owner's tile, so he is found at a glance", () => {
-  const world = room.worldLayout(worldSeats(false), 3);
-  const mine = room.scene(world, 0, {tile: {x: 4, y: 3}, walking: false}).find(object => object.kind === "owner");
-  const ring = mine.voxels.filter(([, , , , part]) => part === "ring");
-  assert.ok(ring.length >= 40);
-  assert.ok(ring.every(([x, y, z, tone]) => y === 0 && tone === room.TONES[4] &&
-                       Math.floor(x / room.TILE) === 4 && Math.floor(z / room.TILE) === 3));
-  assert.ok(room.UNLIT_PARTS.includes("ring"));
-});
-
-test("the open agent's desk is marked by a dashed ring on its tile, apart from the owner's solid one", () => {
-  const world = room.worldLayout(worldSeats(false), 3);
-  const objects = room.scene(world, 0, {tile: {x: 0, y: 3}, walking: false, open: "agent-working"});
-  const mark = objects.find(object => object.kind === "mark");
-  assert.ok(mark, "no mark for the open desk");
-  const desk = world.desks.find(item => item.agent === "agent-working");
-  assert.ok(mark.voxels.length >= 20);
-  assert.ok(mark.voxels.every(([x, y, z, , part]) => y === 0 && part === "ring" &&
-                              Math.floor(x / room.TILE) === desk.tile.x && Math.floor(z / room.TILE) === desk.tile.y));
-  // Dashed: no two neighbouring edge voxels both drawn along the ring.
-  const cells = new Set(mark.voxels.map(([x, , z]) => `${x},${z}`));
-  assert.ok(mark.voxels.some(([x, , z]) => !cells.has(`${x + 1},${z}`) && !cells.has(`${x},${z + 1}`)));
-  const taken = new Set();
-  for (const object of objects) if (object !== mark) for (const [x, y, z] of object.voxels) taken.add(`${x},${y},${z}`);
-  for (const [x, y, z] of mark.voxels) assert.ok(!taken.has(`${x},${y},${z}`), `mark overlaps at ${x},${z}`);
-  assert.equal(room.scene(world, 0, {tile: {x: 0, y: 3}, walking: false}).filter(o => o.kind === "mark").length, 0);
 });
