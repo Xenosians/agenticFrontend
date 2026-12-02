@@ -125,6 +125,7 @@
     let sim = null;
     let staticsKey = "";
     let seatsKey = "";
+    let lastOwnerKey = "";
     let you = null;           // where the Nim walk puts the owner: {tile, walking, open}
     let ownerAt = null;       // where he is drawn, moving smoothly toward his tile
     let ownerFacing = "north";
@@ -442,23 +443,31 @@
 
     return {
       update(seats, columns, label, owner) {
-        // Called on every app redraw: the furniture is rebuilt only for a new roster, and a gladiator
-        // sets off only when his agent's state changes.
+        // Called on every app redraw (about once a second, and on every keystroke): the furniture is
+        // rebuilt only for a new roster, a gladiator sets off only when his agent's state changes, and
+        // nothing is drawn when nothing changed. Under software WebGL a drawing blocks the page (live,
+        // 3 December: five full drawings while the owner typed two letters).
         const list = Array.isArray(seats) ? seats : [];
-        const layout = models.worldLayout(list, columns || 4);
         const key = `${columns}|${list.map(seat => seat.agent).join(",")}`;
         const states = JSON.stringify(list.map(seat => [seat.agent, seat.state, seat.visiting]));
-        world = layout;
-        if (key !== staticsKey) { staticsKey = key; openKey = "-"; drawStatics(); }
-        if (!sim) sim = life.create(layout, {seed: SEED, still: !running});
-        else if (states !== seatsKey) sim.update(layout);
-        seatsKey = states;
-        setOwner(owner);
+        const ownerKey = JSON.stringify(owner && owner.tile ? owner : null);
         renderer.domElement.setAttribute("aria-label", label || "The agents' ludus");
+        if (sim && key === staticsKey && states === seatsKey && ownerKey === lastOwnerKey) return;
+        world = models.worldLayout(list, columns || 4);
+        // A new roster changes the floor: the camera is fitted again at once.
+        const refit = !sim || key !== staticsKey;
+        if (key !== staticsKey) { staticsKey = key; openKey = "-"; drawStatics(); }
+        if (!sim) sim = life.create(world, {seed: SEED, still: !running});
+        else if (states !== seatsKey) sim.update(world);
+        seatsKey = states;
+        lastOwnerKey = ownerKey;
+        setOwner(owner);
+        if (running && !refit) return;  // the next tick draws the change
         redraw();
       },
       moveOwner(owner) {
         // The owner stepped or a card opened: only the figures and marks change.
+        lastOwnerKey = JSON.stringify(owner && owner.tile ? owner : null);
         setOwner(owner);
         if (!running) { frame(now(), 0); render(); }
       },

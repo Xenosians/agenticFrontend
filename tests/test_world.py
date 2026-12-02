@@ -320,6 +320,29 @@ class WorldTests(gladiators.GladiatorTests):
         self.assertGreater(abs(smith["z"] - asleep["z"]), 20, "he left the barracks for the stations row")
         self.assertEqual(self.errors, [])
 
+    def test_an_app_redraw_with_nothing_new_does_not_draw_the_world_again(self):
+        """Live, 3 December: every app redraw handed the world its state and drew it in full (about once a
+        second, and on every keystroke), even with motion off; under software WebGL each drawing blocks
+        the page. Only a change is drawn."""
+        world = self.open_world()
+        world.get_by_role("button", name="World settings", exact=True).click()
+        menu = world.get_by_role("menu", name="World settings", exact=True)
+        menu.get_by_role("menuitemcheckbox", name="Motion", exact=True).click()
+        self.page.keyboard.press("Escape")
+        self.page.wait_for_timeout(400)
+        frames = "() => document.querySelector('.world .room3d-host').__room3dFrames || 0"
+        before = self.page.evaluate(frames)
+        chat = self.page.locator(".world-chat #worldMessageInput")
+        chat.fill("a")
+        chat.press("b")
+        self.page.wait_for_timeout(2500)
+        self.assertEqual(self.page.evaluate(frames), before)
+        # A real change is still drawn at once.
+        self.page.locator(".world-floor").focus()
+        self.page.keyboard.press("ArrowUp")
+        self.page.wait_for_function(f"() => ({frames})() > {before}", timeout=5000)
+        self.assertEqual(self.errors, [])
+
     def test_with_reduced_motion_everyone_is_drawn_at_his_place_at_once(self):
         self.page.emulate_media(reduced_motion="reduce")
         self.job_status = "processing"
