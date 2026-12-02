@@ -1,0 +1,49 @@
+name: quick-checks
+
+# Owner decision 2 Dec 2026 (answer 3): GitHub Actions runs the quick checks on every push and pull request;
+# the ci-build VM (Proxmox VM 102) runs the browser suites against the live stack. This lane: the Nim test
+# suites through Nim's JavaScript backend on Node, the Node driver tests, and a release build of the bundle.
+# No secrets are used.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quick-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  nim:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: jiro4989/setup-nim-action@v2
+        with:
+          nim-version: "2.2.10"
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Dependencies (the pinned Karax commit from the .nimble file)
+        run: nimble -y setup
+      - name: Nim suites (JavaScript backend on Node)
+        run: |
+          mkdir -p .runtime
+          for suite in tests/test_*.nim; do
+            nim js --hints:off -o:".runtime/$(basename "$suite" .nim).js" -r "$suite"
+          done
+      - name: Node driver tests
+        run: |
+          nim js --hints:off -o:.runtime/job_submission_client_driver.js tests/job_submission_client_driver.nim
+          nim js --hints:off -o:.runtime/job_submission_flow_driver.js tests/job_submission_flow_driver.nim
+          node --test tests/test_job_submission.js tests/test_job_submission_client.js \
+            tests/test_job_submission_flow.js tests/test_job_socket.js tests/test_room3d_models.js
+      - name: Release build of the bundle
+        run: nimble -y build -d:release
