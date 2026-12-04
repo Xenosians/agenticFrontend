@@ -280,9 +280,9 @@ proc renderPcb(state: AppState): VNode =
 proc renderEngineeringPanel*(state: AppState): VNode =
   let tab = if state.engineeringTab == "pcb": "pcb" else: "infrastructure"
   result = buildHtml(section(class = "conversation")):
-    details(class = "workspace-disclosure topology-disclosure"):
-      summary(class = "workspace-disclosure-summary"):
-        tdiv(class = "workspace-disclosure-copy"):
+    tdiv(class = "workspace-panel topology-panel"):
+      tdiv(class = "workspace-panel-heading"):
+        tdiv(class = "workspace-panel-copy"):
           strong: text "Infrastructure topology and PCB"
           small: text "Desired designs, observed state and read-only comparisons"
       tdiv(class = "developer-view workflow-panel"):

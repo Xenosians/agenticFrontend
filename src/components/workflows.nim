@@ -177,9 +177,9 @@ proc renderRuns(state: AppState): VNode =
 proc renderWorkflowPanel*(state: AppState): VNode =
   let draft = state.automationDraft
   result = buildHtml(section(class = "conversation")):
-    details(class = "workspace-disclosure automation-disclosure"):
-      summary(class = "workspace-disclosure-summary"):
-        tdiv(class = "workspace-disclosure-copy"):
+    tdiv(class = "workspace-panel automation-panel"):
+      tdiv(class = "workspace-panel-heading"):
+        tdiv(class = "workspace-panel-copy"):
           strong: text "Automation workflows"
           small: text "Owner-managed governed workflows · n8n runtime is not connected"
       tdiv(class = "developer-view workflow-panel"):

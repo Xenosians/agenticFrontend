@@ -136,13 +136,12 @@ class EngineeringTests(navigation.ChatNavigationTests):
         self.records[identity] = row
         route.fulfill(json={"topology": row})
 
-    def open_engineering(self, command="Infrastructure topology", expand=True):
+    def open_engineering(self, command="Infrastructure topology"):
         self.page.keyboard.press("Control+k")
         self.page.locator("#commandSearch").fill(command)
         self.page.locator("#commandSearch").press("Enter")
-        if expand:
-            self.page.locator(".topology-disclosure > summary").click()
         expect(self.page.locator(".workflow-panel h2")).to_have_text("Topology & PCB")
+        expect(self.page.locator(".workflow-panel")).to_be_visible()
 
     def open_topology(self):
         self.open_first_chat()
@@ -162,11 +161,10 @@ class EngineeringTests(navigation.ChatNavigationTests):
         expect(entry).to_be_visible()
         entry.click()
         expect(self.page.locator(".workspace-title h1")).to_have_text("Topology & PCB")
-        details = self.page.locator("details.topology-disclosure")
-        expect(details).not_to_have_attribute("open", "")
-        expect(details.locator(".workflow-panel")).to_be_hidden()
-        details.locator("summary").click()
+        expect(self.page.locator("details.topology-disclosure")).to_have_count(0)
+        expect(self.page.locator(".topology-panel summary")).to_have_count(0)
         expect(self.page.locator(".workflow-panel h2")).to_have_text("Topology & PCB")
+        expect(self.page.locator(".workflow-panel")).to_be_visible()
         expect(self.page.locator("#topologyOpen option")).to_have_count(3)
         self.assert_clean()
 

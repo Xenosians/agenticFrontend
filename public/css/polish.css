@@ -2729,8 +2729,8 @@ body {
 .workflow-panel .simulation-toolbar { margin: 20px 0 0; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--panel); }
 .workflow-panel .simulation-tab { color: var(--text-soft); font-size: var(--text-sm); }
 .workflow-panel .simulation-tab.active { color: var(--text); background: var(--panel-active); }
-.workspace-disclosure { width: 100%; }
-.workspace-disclosure-summary {
+.workspace-panel { width: 100%; }
+.workspace-panel-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2741,17 +2741,11 @@ body {
   border-radius: var(--radius-md);
   background: var(--panel);
   color: var(--text);
-  cursor: pointer;
-  list-style: none;
 }
-.workspace-disclosure-summary::-webkit-details-marker { display: none; }
-.workspace-disclosure-summary:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
-.workspace-disclosure-copy { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-.workspace-disclosure-copy strong { font-size: var(--text-sm); font-weight: 600; }
-.workspace-disclosure-copy small { color: var(--text-soft); font-size: var(--header-control-size); }
-.workspace-disclosure-summary::after { content: "+"; color: var(--text-soft); font-size: var(--text-xl); line-height: 1; }
-.workspace-disclosure[open] > .workspace-disclosure-summary::after { content: "−"; }
-.workspace-disclosure > .workflow-panel { padding-top: 16px; }
+.workspace-panel-copy { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.workspace-panel-copy strong { font-size: var(--text-sm); font-weight: 600; }
+.workspace-panel-copy small { color: var(--text-soft); font-size: var(--header-control-size); }
+.workspace-panel > .workflow-panel { padding-top: 16px; }
 .netlist-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 20px 0 0; }
 .netlist-file { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .netlist-choose { display: inline-flex; align-items: center; cursor: pointer; }

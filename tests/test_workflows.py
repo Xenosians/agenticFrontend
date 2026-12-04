@@ -125,22 +125,19 @@ class WorkflowTests(navigation.ChatNavigationTests):
         self.records[identity] = row
         route.fulfill(json=self.save_override if self.save_override is not None else {"workflow": row})
 
-    def open_automation_page(self, expand=True):
+    def open_automation_page(self):
         self.page.keyboard.press("Control+k")
         self.page.locator("#commandSearch").fill("Automation")
         self.page.locator("#commandSearch").press("Enter")
-        if expand:
-            self.page.locator(".automation-disclosure > summary").click()
         expect(self.page.locator(".workflow-panel h2")).to_have_text("Automation")
+        expect(self.page.locator(".workflow-panel")).to_be_visible()
 
-    def test_automation_editor_starts_collapsed_and_can_expand(self):
+    def test_automation_editor_is_always_expanded(self):
         self.open_first_chat()
-        self.open_automation_page(expand=False)
-        details = self.page.locator("details.automation-disclosure")
-        expect(details).not_to_have_attribute("open", "")
-        expect(details.locator(".workflow-panel")).to_be_hidden()
-        details.locator("summary").click()
-        expect(details.locator(".workflow-panel")).to_be_visible()
+        self.open_automation_page()
+        expect(self.page.locator("details.automation-disclosure")).to_have_count(0)
+        expect(self.page.locator(".automation-panel summary")).to_have_count(0)
+        expect(self.page.locator(".workflow-panel")).to_be_visible()
         self.assert_clean()
 
     def open_workflow(self):
