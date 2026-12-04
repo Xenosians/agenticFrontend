@@ -1,6 +1,7 @@
 include karax/prelude
 
 import std/[json, strutils]
+import ../api/connection_check
 
 import ../app/[types, extension_bridge]
 import ../app/connection_draft
@@ -1659,13 +1660,17 @@ proc renderConnectionForm(
 
         else:
 
-          tdiv(class = "plugin-field"):
+          tdiv(class = (if state.extensionErrorField == "model": cstring"plugin-field field-invalid"
+                        else: cstring"plugin-field")):
 
-            label:
+            label(`for` = "connectionModel"):
               text "Model identifier"
 
             input(
+              id = "connectionModel",
               `type` = "text",
+              `aria-invalid` = (if state.extensionErrorField == "model": cstring"true" else: cstring"false"),
+              `aria-describedby` = "connectionModelHint",
               value = cstring(
                 state.connectionModel
               ),
@@ -1674,7 +1679,7 @@ proc renderConnectionForm(
                   "pi",
                   "opencode"
                 ]:
-                  cstring"provider/model-id"
+                  cstring(HarnessExample)
                 else:
                   cstring"Provider model identifier"
             ):
@@ -1692,6 +1697,9 @@ proc renderConnectionForm(
                   resetConnectionOptions(state)
                 state.connectionModel =
                   nextModel
+                if state.extensionErrorField == "model":
+                  state.extensionErrorField = ""
+                  state.extensionError = ""
                 if reasoningEffortsFor(state.extensionCatalog, state.connectionBackend,
                     state.connectionModel, state.connectionUrl).len == 0:
                   state.connectionReasoning = ""
@@ -1702,15 +1710,10 @@ proc renderConnectionForm(
             "opencode"
           ]:
 
-            tdiv(class = "plugin-field-hint"):
+            tdiv(class = "plugin-field-hint", id = "connectionModelHint"):
 
-              if state.connectionBackend == "pi":
-
-                text "Write provider/model, for example openrouter/openrouter/free."
-
-              else:
-
-                text "Write provider/model, for example openrouter/openrouter/free."
+              text "Write provider/model: the provider your key belongs to, a slash, then its model, for " &
+                   "example " & HarnessExample & " or groq/openai/gpt-oss-120b."
 
         if state.connectionBackend == "http":
 
@@ -2582,7 +2585,7 @@ proc renderConnections*(
             )
 
         button(class = tabClass(state, "servers")):
-          text "Servers"
+          text "IT assets"
           proc onclick(event: Event, node: VNode) =
             setPluginSection(state, "servers")
 

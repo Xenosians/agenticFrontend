@@ -137,8 +137,52 @@ class ConnectionActionTests(navigation.ChatNavigationTests):
         self.page.get_by_role("button", name="Answer and request settings", exact=True).click()
         self.page.get_by_label("Retries when the provider is busy", exact=True).fill("9")
         self.page.get_by_role("button", name="Save connection", exact=True).click()
-        expect(self.page.get_by_text("Check the model settings, limits and answer settings, then save again.")).to_be_visible()
+        # The refusal names the setting to fix (owner report 4 Dec 2026), not a generic sentence.
+        expect(self.page.get_by_text("Retries must be a whole number from 0 to 3.")).to_be_visible()
         self.assertEqual(self.connection_mutations, [])
+        self.assertEqual(self.errors, [])
+
+    def test_a_harness_model_without_provider_is_named_before_any_request(self):
+        """Owner report 4 Dec 2026: OpenCode with model 'iceman-contributor-free' was sent three times and refused
+        each time with a generic sentence. The form now names the model field and shows the provider/model form."""
+        self.catalog["harnesses"] = [{"id": "opencode", "available": True}]
+        self.open_connections()
+        provider = PROVIDERS[0]
+        card = self.page.locator(".marketplace-card").filter(has_text=provider["name"])
+        card.get_by_title("Configure provider", exact=True).click()
+        self.page.get_by_label("Connection type", exact=True).select_option("opencode")
+        model = self.page.locator("#connectionModel")
+        model.fill("iceman-contributor-free")
+        self.page.locator('input[type="password"]').fill("fixture-only-key")
+        self.page.get_by_role("button", name="Save connection", exact=True).click()
+        expect(self.page.get_by_text("OpenCode and Pi need the model as provider/model, for example "
+                                     "openrouter/openrouter/free.")).to_be_visible()
+        expect(model).to_have_attribute("aria-invalid", "true")
+        self.assertEqual(self.connection_mutations, [])
+        model.fill("openrouter/openrouter/free")
+        expect(model).to_have_attribute("aria-invalid", "false")
+        self.assertEqual(self.errors, [])
+
+    def test_a_refusal_from_the_server_is_shown_at_the_field_it_names(self):
+        def refuse(route):
+            if urlparse(route.request.url).path == "/api/v1/extensions" and route.request.method == "POST":
+                self.connection_mutations.append(route.request.post_data_json)
+                route.fulfill(status=422, json={"error": "extension_request_rejected", "detail": {
+                    "code": "model_harness_identifier", "field": "model",
+                    "message": "OpenCode and Pi need the model as provider/model."}})
+                return
+            self.route(route)
+        self.page.unroute("**/*")
+        self.page.route("**/*", refuse)
+        self.open_connections()
+        provider = PROVIDERS[0]
+        card = self.page.locator(".marketplace-card").filter(has_text=provider["name"])
+        card.get_by_title("Configure provider", exact=True).click()
+        self.page.locator('input[type="password"]').fill("fixture-only-key")
+        self.page.get_by_role("button", name="Save connection", exact=True).click()
+        expect(self.page.get_by_text("OpenCode and Pi need the model as provider/model.", exact=True)).to_be_visible()
+        expect(self.page.locator("#connectionModel")).to_have_attribute("aria-invalid", "true")
+        self.assertEqual(len(self.connection_mutations), 1)
         self.assertEqual(self.errors, [])
 
 
@@ -149,6 +193,8 @@ def load_tests(loader, _tests, _pattern):
         "test_provider_rows_save_the_clicked_endpoint_model_and_name",
         "test_answer_settings_are_saved_with_a_new_connection",
         "test_out_of_range_settings_are_refused_without_a_request",
+        "test_a_harness_model_without_provider_is_named_before_any_request",
+        "test_a_refusal_from_the_server_is_shown_at_the_field_it_names",
     ))
 
 

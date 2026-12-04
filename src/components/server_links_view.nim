@@ -1,11 +1,15 @@
-## Plugins > Servers: the signed-in account connects its own Proxmox and Tailscale
-## (owner decision, 17 November). Saved links are listed without secrets; the AI
-## service stores each secret encrypted for this account and uses the link for the
-## account's chat, tools and dashboards. An account without a link uses the
-## machine's default, when the machine has one.
+## Model Store > IT assets (owner decision 4 Dec 2026: "Rename it 'IT assets': the asset inventory (search, owner,
+## status) on top, your Proxmox/Tailscale connections below as 'Server connections'").
+##
+## The inventory is read-only here; changing an owner goes through chat and its approval. Below it the signed-in
+## account connects its own Proxmox and Tailscale (owner decision, 17 November). Saved links are listed without
+## secrets; the AI service stores each secret encrypted for this account and uses the link for the account's chat,
+## tools and dashboards. An account without a link uses the machine's default, when the machine has one.
 
 include karax/prelude
-import ../app/[types, extension_bridge, server_links]
+import karax/kdom
+import ../app/[types, extension_bridge, server_links, work_bridge]
+import ../api/work_overview
 
 proc linkStatus(link: ServerLink, connected: string): VNode =
   buildHtml(p(class = "server-link-status")):
@@ -81,13 +85,67 @@ proc renderTailscaleLink(state: AppState, link: ServerLink): VNode =
           text "Remove Tailscale link"
           proc onclick(event: Event, node: VNode) = discard removeServerLink(state, "tailscale")
 
-proc renderServerLinks*(state: AppState): VNode =
-  let links = serverLinks(state.extensionCatalog)
-  result = buildHtml(tdiv(class = "plugin-content-section server-links")):
+proc renderAssetRow(row: AssetRow): VNode =
+  buildHtml(tr):
+    td(class = "asset-id"): text row.id
+    td: text row.name
+    td: text assetStatusLabel(row.kind)
+    td: text assetStatusLabel(row.status)
+    td: text (if row.owner.len > 0: row.owner else: "Unassigned")
+    td: text shownOrDash(row.location)
+
+proc renderAssetInventory(state: AppState): VNode =
+  result = buildHtml(section(class = "asset-inventory", `aria-labelledby` = "assetInventoryTitle")):
     tdiv(class = "plugin-section-heading"):
       tdiv:
-        h3: text "Servers"
-        p: text "Your own Proxmox and Tailscale. Janus stores each secret encrypted for your account " &
-          "and uses these links for your chats, tools and dashboards."
-    renderProxmoxLink(state, linkOf(links, "proxmox"))
-    renderTailscaleLink(state, linkOf(links, "tailscale"))
+        h3(id = "assetInventoryTitle"): text "Asset inventory"
+        p: text "Devices and equipment Janus knows about, with owner and status. Ask in chat to assign or " &
+          "unassign one; the change needs your approval."
+    form(class = "asset-filters", role = "search", `aria-label` = "Search assets"):
+      tdiv(class = "plugin-field"):
+        label(`for` = "assetTextFilter"): text "Find an asset"
+        input(id = "assetTextFilter", `type` = "search", placeholder = "Name, ID or serial",
+              value = cstring(state.assetTextFilter), maxlength = "200"):
+          proc oninput(event: Event, node: VNode) = state.assetTextFilter = $node.value
+      tdiv(class = "plugin-field"):
+        label(`for` = "assetStatusFilter"): text "Status"
+        select(id = "assetStatusFilter", class = "plugin-select", value = cstring(state.assetStatusFilter)):
+          for (value, label) in [("", "Any status"), ("in_use", "In use"), ("available", "Available"),
+                                 ("repair", "In repair"), ("retired", "Retired")]:
+            option(value = cstring(value), selected = (state.assetStatusFilter == value)): text label
+          proc onchange(event: Event, node: VNode) = state.assetStatusFilter = $node.value
+      button(class = "secondary-action", `type` = "submit", disabled = state.assetInventoryBusy):
+        text (if state.assetInventoryBusy: "Searching…" else: "Search")
+      proc onsubmit(event: Event, node: VNode) =
+        event.preventDefault()
+        discard refreshAssetInventory(state)
+    if state.assetInventoryError.len > 0:
+      p(class = "operation-error", role = "alert"): text state.assetInventoryError
+    elif state.assetInventoryLoaded and state.assetInventory.assets.len == 0:
+      p(class = "skills-empty"): text "No assets match."
+    if state.assetInventory.assets.len > 0:
+      table(class = "asset-table"):
+        thead:
+          tr:
+            for heading in ["ID", "Name", "Type", "Status", "Owner", "Location"]:
+              th(scope = "col"): text heading
+        tbody:
+          for row in state.assetInventory.assets:
+            renderAssetRow(row)
+      if state.assetInventory.truncated:
+        p(class = "skills-note"): text "Showing the first 25. Search to narrow the list."
+
+proc renderServerLinks*(state: AppState): VNode =
+  let links = serverLinks(state.extensionCatalog)
+  if not state.assetInventoryLoaded and not state.assetInventoryBusy and state.assetInventoryError.len == 0:
+    discard refreshAssetInventory(state)
+  result = buildHtml(tdiv(class = "plugin-content-section server-links")):
+    renderAssetInventory(state)
+    section(class = "server-connections", `aria-labelledby` = "serverConnectionsTitle"):
+      tdiv(class = "plugin-section-heading"):
+        tdiv:
+          h3(id = "serverConnectionsTitle"): text "Server connections"
+          p: text "Your own Proxmox and Tailscale. Janus stores each secret encrypted for your account " &
+            "and uses these links for your chats, tools and dashboards."
+      renderProxmoxLink(state, linkOf(links, "proxmox"))
+      renderTailscaleLink(state, linkOf(links, "tailscale"))

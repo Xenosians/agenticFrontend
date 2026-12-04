@@ -1,6 +1,7 @@
 import std/[strutils, unicode]
 include karax/prelude
 import karax/kdom
+import ../app/work_bridge
 import ../app/[types, state, extension_bridge, auth_bridge, chat_bridge, account_bridge,
   operations_bridge, review_bridge, request_context, engineering_bridge, backend_bridge,
   knowledge_bridge, learning_bridge, workflow_bridge]
@@ -68,6 +69,7 @@ proc renderViewButton(state: AppState, iconName, label: string, target: AppView)
       if target in [viewPlugin, viewStore]:
         discard refreshExtensions(state)
       elif target == viewReview: discard refreshReview(state)
+      elif target == viewTasks: openTasks(state)
       elif target == viewSettings:
         openSettingsSection(state, state.settingsSection)
 
@@ -258,6 +260,7 @@ proc renderSidebar*(state: AppState, newChatKeys: string): VNode =
             discard createNewChat(state)
         # The core places are always here; dashboards are pinned from "+".
         renderViewButton(state, "search", "Search", viewSearch)
+        renderViewButton(state, "tasks", "Tasks", viewTasks)
         renderViewButton(state, "model-store", "Model Store", viewPlugin)
         renderViewButton(state, "store", "Store", viewStore)
         if isReviewer(state): renderViewButton(state, "review", "Review", viewReview)

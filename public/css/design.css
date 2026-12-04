@@ -484,6 +484,16 @@ textarea::placeholder {
   outline-offset: 2px;
 }
 
+/* The field a refused save names (owner report 4 Dec 2026): marked until its value changes. */
+.plugin-field.field-invalid input,
+.plugin-field.field-invalid select {
+  border-color: var(--danger-line);
+}
+
+.plugin-field.field-invalid label {
+  color: var(--danger);
+}
+
 textarea {
   font-size: var(--text-sm);
   line-height: var(--leading-sm);

@@ -4,6 +4,7 @@ import operations_snapshot
 import proxmox_snapshot
 import proxmox_actions
 import tailnet_snapshot
+import ../api/work_overview
 import proxmox_health
 import feedback_review
 import knowledge
@@ -34,6 +35,7 @@ type
     viewReview,
     viewKnowledge,
     viewLearning,
+    viewTasks,
     viewHelp
 
   StoreSection* = enum
@@ -276,6 +278,15 @@ type
     openToolPackages*: seq[string]  ## Packages the owner opened; kept across catalog reloads.
     extensionBusy*: bool
     extensionError*: string
+    extensionErrorField*: string  ## the form field a refused save names ("" = none)
+    ## Tasks: the Jira ticket queue (owner decision 4 Dec 2026), its filters and the open ticket.
+    ticketQueue*: TicketQueue
+    ticketQueueLoaded*, ticketQueueBusy*: bool
+    ticketQueueError*, ticketStatusFilter*, ticketProjectFilter*, openTicketKey*: string
+    ## IT assets: the inventory above the server connections (owner decision 4 Dec 2026).
+    assetInventory*: AssetInventory
+    assetInventoryLoaded*, assetInventoryBusy*: bool
+    assetInventoryError*, assetTextFilter*, assetStatusFilter*: string
     connectionName*: string
     connectionBackend*: string
     connectionModel*: string

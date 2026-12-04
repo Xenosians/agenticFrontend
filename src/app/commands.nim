@@ -15,6 +15,7 @@ const
     WorkspaceCommand(id: "plugins", label: "Plugin Store: Lua plugins"),
     WorkspaceCommand(id: "settings", label: "Settings: theme, notifications and devices"),
     WorkspaceCommand(id: "knowledge", label: "Knowledge and cited search"),
+    WorkspaceCommand(id: "tasks", label: "Tasks: Jira tickets"),
     WorkspaceCommand(id: "learning", label: "Learning readiness"),
     WorkspaceCommand(id: "automation", label: "Automation workflows"),
     WorkspaceCommand(id: "engineering", label: "Topology & PCB: infrastructure topology and drift"),

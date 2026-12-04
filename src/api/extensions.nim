@@ -1,4 +1,5 @@
 import std/[asyncjs, jsfetch, jsheaders, json]
+import connection_check
 from std/httpcore import HttpGet, HttpPost
 import ../config/runtime_config
 import http_call
@@ -67,6 +68,11 @@ proc extensionErrorMessage(
   )
 
 
+type
+  ExtensionRefused* = object of ValueError
+    ## A refusal the server explained: its stable code and the form field it names ("" = none).
+    code*, field*: string
+
 proc extensionRequest*(action: string, payload: JsonNode, csrf: string): Future[JsonNode] {.async.} =
   let headers = newHeaders()
   headers["Content-Type"] = "application/json"
@@ -75,13 +81,14 @@ proc extensionRequest*(action: string, payload: JsonNode, csrf: string): Future[
     mode = fmCors, headers = headers, body = cstring($(%*{"action": action, "payload": payload})))
   let response = await sendRequest(frontendConfig.backendBaseUrl & "/api/v1/extensions", options)
   if not response.ok:
-    raise newException(
-      ValueError,
-      extensionErrorMessage(
-        response.body,
-        $response.status
-      )
-    )
+    let refusal = parseRefusal(response.body)
+    var error = newException(ExtensionRefused, extensionErrorMessage(response.body, $response.status))
+    error.code = refusal.code
+    error.field = refusal.field
+    if refusal.field.len > 0:
+      # A refusal that names its field reads as one plain sentence, without the code.
+      error.msg = refusal.message
+    raise error
   return decodeJson(response.body)
 
 proc extensionCatalog*(): Future[JsonNode] {.async.} =

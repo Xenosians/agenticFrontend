@@ -248,7 +248,7 @@ class SidebarWorkspaceTests(unittest.TestCase):
 
     def test_the_sidebar_keeps_the_core_and_ends_with_plus(self):
         self.open()
-        self.assertEqual(self.rail_labels(), ["New chat", "Search", "Model Store", "Store", "Settings",
+        self.assertEqual(self.rail_labels(), ["New chat", "Search", "Tasks", "Model Store", "Store", "Settings",
                                               "Knowledge", "Operations"])
         for removed in ("AI Node Builder", "PCB / Infra Simulator", "MCP Tool Store", "Lua Plugin Store",
                         "Skill Store"):
@@ -296,7 +296,7 @@ class SidebarWorkspaceTests(unittest.TestCase):
         # A reload shows the saved rail: the pins live on the server, not in the browser.
         self.page.reload(wait_until="networkidle")
         expect(self.page.get_by_text("Third chat history", exact=True)).to_be_visible()
-        self.assertEqual(self.rail_labels(), ["New chat", "Search", "Model Store", "Store", "Settings",
+        self.assertEqual(self.rail_labels(), ["New chat", "Search", "Tasks", "Model Store", "Store", "Settings",
                                               "Operations", "Topology & PCB"])
         self.rail().get_by_role("button", name="Topology & PCB", exact=True).click()
         expect(self.page.locator(".workspace-title h1")).to_have_text("Topology & PCB")
@@ -317,7 +317,7 @@ class SidebarWorkspaceTests(unittest.TestCase):
         self.preferences["pinned_views"] = ["knowledge", "nowhere"]
         self.open()
         # The rail keeps the core and "+"; nothing is pinned on a guess.
-        self.assertEqual(self.rail_labels(), ["New chat", "Search", "Model Store", "Store", "Settings"])
+        self.assertEqual(self.rail_labels(), ["New chat", "Search", "Tasks", "Model Store", "Store", "Settings"])
         menu = self.open_dashboards()
         expect(menu.get_by_role("alert")).to_contain_text("could not be loaded")
         expect(menu.locator(".dashboard-pin")).to_have_count(5)

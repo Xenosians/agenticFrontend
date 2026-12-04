@@ -14,7 +14,7 @@ from playwright.sync_api import expect
 
 import test_plain_language as plain
 
-VIEWS = ("Chat", "Search", "Model Store", "Store", "Knowledge", "Operations", "Settings")
+VIEWS = ("Chat", "Search", "Tasks", "Model Store", "Store", "Knowledge", "Operations", "Settings")
 # Owner decision, 26 November: "scale everything down", like Hermes (13px body text).
 TYPE_SCALE = {12, 13, 15, 16, 18, 22}
 WEIGHTS = {"400", "500", "600"}

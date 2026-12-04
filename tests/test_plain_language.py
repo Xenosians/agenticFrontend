@@ -20,7 +20,7 @@ from test_workspace_context import CATALOG
 # Implementation names and internal vocabulary that mean nothing to a person using the product.
 INTERNAL = re.compile(r"\b(Phoenix|Karax|SemanticGuard|ToolGateway|durable|harness(es)?|owner-scoped|"
                       r"frontend-visible|backend mailer|governed|orchestration|[a-z]+(-[a-z]+)*\.v\d)\b")
-VIEWS = ("Chat", "Search", "Model Store", "Store", "Knowledge", "Operations", "Settings")
+VIEWS = ("Chat", "Search", "Tasks", "Model Store", "Store", "Knowledge", "Operations", "Settings")
 STORE_SECTIONS = ("Tools", "Skill Library", "Plugin Store")
 
 
@@ -42,6 +42,13 @@ class PlainLanguageTests(navigation.ChatNavigationTests):
                 return
             if path == "/api/v1/integrations":
                 route.fulfill(json=INTEGRATIONS)
+                return
+            if path == "/api/v1/tickets/overview":
+                route.fulfill(json={"ok": True, "schema": "tickets-overview.v1", "count": 1, "truncated": False,
+                                    "tickets": [{"key": "SUP-26", "summary": "Printer offline on floor 2",
+                                                 "status": "Waiting for support", "ticket_type": "Task",
+                                                 "priority": "Medium", "assignee": None, "project_key": "SUP",
+                                                 "created_at": "2026-11-05T05:36:28.765+0700"}]})
                 return
         super().route(route)
 

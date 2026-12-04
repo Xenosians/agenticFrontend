@@ -103,7 +103,7 @@ class SkillsPageTests(navigation.ChatNavigationTests):
         self.open_first_chat()
         rail = self.page.locator(".sidebar-nav")
         labels = rail.locator(".nav-item").evaluate_all("nodes => nodes.map((node) => node.getAttribute('aria-label'))")
-        self.assertEqual(labels[:4], ["New chat", "Search", "Model Store", "Store"])
+        self.assertEqual(labels[:5], ["New chat", "Search", "Tasks", "Model Store", "Store"])
         self.assertNotIn("Capabilities", labels)
         self.assertEqual(self.errors, [])
 
@@ -137,27 +137,63 @@ class SkillsPageTests(navigation.ChatNavigationTests):
         self.assertEqual(self.errors, [])
 
     def test_a_new_skill_is_written_from_a_template_and_saved(self):
+        """The designer (owner decision 4 Dec 2026): fields instead of hand-written YAML, with the file previewed."""
         self.open_skills()
         self.page.get_by_role("button", name="New skill", exact=True).click()
-        editor = self.page.get_by_role("textbox", name="Skill file", exact=True)
-        expect(editor).to_have_value(SKILL_TEXT.replace("Confirm the user's identity first.",
-                                                        "Confirm the user's identity before anything else.")
-                                     .replace("triggers: [password reset, locked out]\n",
-                                              "triggers: [password reset, locked out]\nalways: false\n"))
-        editor.fill(SKILL_TEXT.replace("password-reset", "vpn-access"))
+        expect(self.page.get_by_label("Name", exact=True)).to_have_value("password-reset")
+        expect(self.page.get_by_label("Triggers", exact=True)).to_have_value("password reset, locked out")
+        self.page.get_by_label("Name", exact=True).fill("vpn-access")
+        self.page.get_by_label("Description", exact=True).fill("How to answer VPN access requests.")
+        self.page.get_by_label("Triggers", exact=True).fill("vpn, remote access")
+        self.page.get_by_label("Guidance", exact=True).fill("Check the user's group first.")
+        expected = ("---\nname: vpn-access\ndescription: How to answer VPN access requests.\n"
+                    "triggers: [vpn, remote access]\nalways: false\n---\nCheck the user's group first.\n")
+        expect(self.page.locator(".skill-preview-text")).to_have_text(expected)
         self.page.get_by_role("button", name="Save skill", exact=True).click()
         expect(self.skill("vpn-access")).to_contain_text("Version 1")
-        self.assertEqual(self.commands[-1], {"action": "skill_save",
-                                             "payload": {"text": SKILL_TEXT.replace("password-reset", "vpn-access")}})
-        expect(editor).to_have_count(0)
+        self.assertEqual(self.commands[-1], {"action": "skill_save", "payload": {"text": expected}})
+        expect(self.page.get_by_label("Guidance", exact=True)).to_have_count(0)
+        self.assertEqual(self.errors, [])
+
+    def test_the_designer_names_each_broken_rule_before_sending(self):
+        """Owner report 4 Dec 2026: 4 of 5 skill saves were refused by the AI for the file's format."""
+        self.open_skills()
+        self.page.get_by_role("button", name="New skill", exact=True).click()
+        name = self.page.get_by_label("Name", exact=True)
+        name.fill("VPN Access")
+        expect(self.page.locator("#skillNameHint")).to_have_text(
+            "Use lowercase letters, digits and dashes, for example vpn-access.")
+        expect(name).to_have_attribute("aria-invalid", "true")
+        self.page.get_by_role("button", name="Save skill", exact=True).click()
+        expect(self.page.get_by_role("alert")).to_have_text("Fix the marked fields, then save.")
+        expect(name).to_be_focused()
+        self.assertEqual(self.commands, [])
+        name.fill("vpn-access")
+        expect(name).to_have_attribute("aria-invalid", "false")
+        self.assertEqual(self.errors, [])
+
+    def test_advanced_keeps_raw_editing_and_upload(self):
+        self.open_skills()
+        self.page.get_by_role("button", name="New skill", exact=True).click()
+        self.page.get_by_role("button", name="Advanced: edit the file", exact=True).click()
+        editor = self.page.get_by_role("textbox", name="Skill file", exact=True)
+        expect(editor).to_have_value(
+            "---\nname: password-reset\ndescription: How to answer password reset requests.\n"
+            "triggers: [password reset, locked out]\nalways: false\n---\n"
+            "Confirm the user's identity before anything else.\n")
+        expect(self.page.get_by_text("Upload SKILL.md", exact=True)).to_be_visible()
+        editor.fill(SKILL_TEXT.replace("password-reset", "vpn-access"))
+        self.page.get_by_role("button", name="Back to the designer", exact=True).click()
+        expect(self.page.get_by_label("Name", exact=True)).to_have_value("vpn-access")
         self.assertEqual(self.errors, [])
 
     def test_editing_saves_a_new_version_and_an_older_one_can_be_restored(self):
         self.open_skills()
         reset = self.skill("password-reset")
         reset.get_by_role("button", name="Edit", exact=True).click()
-        editor = self.page.get_by_role("textbox", name="Skill file", exact=True)
-        expect(editor).to_have_value(SKILL_TEXT)
+        # A saved skill opens in the designer, field by field.
+        expect(self.page.get_by_label("Name", exact=True)).to_have_value("password-reset")
+        expect(self.page.get_by_label("Guidance", exact=True)).to_have_value("Confirm the user's identity first.")
         self.page.get_by_role("button", name="Save skill", exact=True).click()
         expect(reset).to_contain_text("Version 3")
         # Each restore button sends its own version, not the last one listed.
@@ -194,11 +230,12 @@ class SkillsPageTests(navigation.ChatNavigationTests):
         self.reject = {"code": "skill_sensitive", "message": "A skill cannot contain credentials or personal identifiers."}
         self.open_skills()
         self.page.get_by_role("button", name="New skill", exact=True).click()
-        editor = self.page.get_by_role("textbox", name="Skill file", exact=True)
-        editor.fill(SKILL_TEXT.replace("first.", "password=supersecret1"))
+        # A refusal from the AI (here a scan the browser does not repeat) keeps the owner's draft.
+        guidance = self.page.get_by_label("Guidance", exact=True)
+        guidance.fill("Confirm the identity of Dana Smith, employee 4411, first.")
         self.page.get_by_role("button", name="Save skill", exact=True).click()
         expect(self.page.get_by_role("alert")).to_contain_text("cannot contain credentials")
-        expect(editor).to_have_value(SKILL_TEXT.replace("first.", "password=supersecret1"))
+        expect(guidance).to_have_value("Confirm the identity of Dana Smith, employee 4411, first.")
         self.assertEqual(self.errors, [])
 
     def test_an_empty_library_says_how_to_start(self):

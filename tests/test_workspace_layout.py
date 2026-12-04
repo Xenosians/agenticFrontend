@@ -19,7 +19,7 @@ from playwright.sync_api import expect
 
 import test_sidebar_workspace as sidebar
 
-NAVIGATION = ["New chat", "Search", "Model Store", "Store", "Settings"]
+NAVIGATION = ["New chat", "Search", "Tasks", "Model Store", "Store", "Settings"]
 COLLAPSED = re.compile(r"(^|\s)collapsed(\s|$)")
 
 
@@ -50,7 +50,7 @@ class WorkspaceLayoutTests(sidebar.SidebarWorkspaceTests):
           return [left('.sidebar-nav .nav-icon'), textLeft('.dashboard-nav .sidebar-section-label'),
                   left('.sidebar .chat-filter input'), textLeft('.sidebar .chat-date-group .section-label')]; }""")
         self.assertEqual(len(set(edges)), 1, edges)
-        self.assertEqual(rows.locator(".nav-label").all_inner_texts()[:5], NAVIGATION)
+        self.assertEqual(rows.locator(".nav-label").all_inner_texts()[:len(NAVIGATION)], NAVIGATION)
         for row in rows.all():
             self.assertTrue(row.locator(".nav-label").is_visible())
             self.assertEqual(row.locator("svg.icon").count(), 1)

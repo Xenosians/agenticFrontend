@@ -11,15 +11,20 @@ import std/[asyncjs, json]
 
 import ../app/types
 import ../app/skills
+import ../app/skill_design
 import ../app/extension_bridge
 import ../api/extensions
+import icons
 
 type
   SkillEditor = object
     open: bool
-    draft, error: string
+    draft, error: string       ## draft: the raw SKILL.md (Advanced)
     busy: bool
     confirmDelete: string
+    advanced: bool             ## raw file editing and upload
+    fields: SkillDraft         ## the designer's fields (owner decision 4 Dec 2026)
+    touched: bool              ## show field problems once the owner has typed or pressed Save
 
 var editor: SkillEditor
 
@@ -48,6 +53,8 @@ proc readSkillFile() {.async.} =
       editor.error = outcome["error"].getStr
     else:
       editor.draft = outcome["value"].getStr
+      editor.fields = parseSkillDraft(editor.draft)
+      editor.advanced = not editor.fields.parsed
       editor.error = ""
   except CatchableError:
     editor.error = "The skill file could not be read."
@@ -73,22 +80,119 @@ proc sendSkill(state: AppState, action: string, payload: JsonNode, closeEditor =
   await refreshExtensions(state)
 
 
+proc focusField(id: cstring) {.importjs: "(document.getElementById(#) || {focus() {}}).focus()".}
+
+
 proc openEditor(text: string) =
-  editor = SkillEditor(open: true, draft: text)
+  ## Opens the designer with the file's fields; a file the designer cannot represent opens in Advanced.
+  let fields = parseSkillDraft(text)
+  editor = SkillEditor(open: true, draft: text, fields: fields, advanced: not fields.parsed)
+
+
+proc currentText(): string =
+  if editor.advanced: editor.draft else: skillMarkdown(editor.fields)
+
+
+proc fieldClass(problems: seq[SkillProblem], field: string, wide = false): cstring =
+  var classes = "plugin-field"
+  if wide: classes &= " plugin-field-wide"
+  if editor.touched and problemFor(problems, field).len > 0: classes &= " field-invalid"
+  cstring(classes)
+
+
+proc fieldHint(problems: seq[SkillProblem], field, id, hint: string): VNode =
+  let problem = if editor.touched: problemFor(problems, field) else: ""
+  buildHtml(p(id = cstring(id), class = (if problem.len > 0: cstring"plugin-field-hint field-problem"
+                                         else: cstring"plugin-field-hint"))):
+    if problem.len > 0:
+      icon("error", 12)
+    text (if problem.len > 0: problem else: hint)
+
+
+proc renderDesigner(problems: seq[SkillProblem]): VNode =
+  result = buildHtml(tdiv(class = "skill-designer-fields")):
+    tdiv(class = fieldClass(problems, "name")):
+      label(`for` = "skillName"): text "Name"
+      input(id = "skillName", `type` = "text", value = cstring(editor.fields.name), spellcheck = "false",
+            placeholder = "vpn-access", `aria-describedby` = "skillNameHint", disabled = editor.busy,
+            `aria-invalid` = (if editor.touched and problemFor(problems, "name").len > 0: cstring"true"
+                              else: cstring"false")):
+        proc oninput(event: Event, node: VNode) =
+          editor.fields.name = $node.value
+          editor.touched = true
+      fieldHint(problems, "name", "skillNameHint", "Lowercase letters, digits and dashes.")
+    tdiv(class = fieldClass(problems, "description", wide = true)):
+      label(`for` = "skillDescription"): text "Description"
+      input(id = "skillDescription", `type` = "text", value = cstring(editor.fields.description),
+            placeholder = "How to answer VPN access requests.", `aria-describedby` = "skillDescriptionHint",
+            disabled = editor.busy, maxlength = "300"):
+        proc oninput(event: Event, node: VNode) =
+          editor.fields.description = $node.value
+          editor.touched = true
+      fieldHint(problems, "description", "skillDescriptionHint", "When this skill helps, in one sentence.")
+    tdiv(class = fieldClass(problems, "triggers", wide = true)):
+      label(`for` = "skillTriggers"): text "Triggers"
+      input(id = "skillTriggers", `type` = "text", value = cstring(editor.fields.triggers),
+            placeholder = "vpn, remote access", `aria-describedby` = "skillTriggersHint", disabled = editor.busy):
+        proc oninput(event: Event, node: VNode) =
+          editor.fields.triggers = $node.value
+          editor.touched = true
+      fieldHint(problems, "triggers", "skillTriggersHint",
+                "Words or phrases, separated by commas. A request that mentions one uses this skill.")
+    label(class = "skill-always"):
+      input(`type` = "checkbox", role = "switch", checked = editor.fields.always, disabled = editor.busy):
+        proc onchange(event: Event, node: VNode) = editor.fields.always = not editor.fields.always
+      span: text "Use for every answer"
+    tdiv(class = fieldClass(problems, "guidance", wide = true)):
+      label(`for` = "skillGuidance"): text "Guidance"
+      textarea(id = "skillGuidance", class = "skill-draft", rows = "6", value = cstring(editor.fields.guidance),
+               `aria-describedby` = "skillGuidanceHint", disabled = editor.busy):
+        proc oninput(event: Event, node: VNode) =
+          editor.fields.guidance = $node.value
+          editor.touched = true
+      fieldHint(problems, "guidance", "skillGuidanceHint",
+                "How Janus should write the answer. It never changes what Janus does or what needs approval.")
 
 
 proc renderEditor(state: AppState): VNode =
-  result = buildHtml(tdiv(class = "skill-editor")):
-    label(`for` = "skillDraft", class = "review-label"): text "Skill file"
-    textarea(id = "skillDraft", class = "skill-draft", rows = "12", spellcheck = "false",
-             `aria-label` = "Skill file", value = cstring(editor.draft), disabled = editor.busy):
-      proc oninput(event: Event, node: VNode) = editor.draft = $node.value
+  let problems = if editor.advanced: @[] else: skillProblems(editor.fields)
+  result = buildHtml(tdiv(class = "skill-editor skill-designer")):
+    tdiv(class = "skill-designer-body"):
+      if editor.advanced:
+        tdiv(class = "skill-designer-fields"):
+          label(`for` = "skillDraft", class = "review-label"): text "Skill file"
+          textarea(id = "skillDraft", class = "skill-draft", rows = "16", spellcheck = "false",
+                   `aria-label` = "Skill file", value = cstring(editor.draft), disabled = editor.busy):
+            proc oninput(event: Event, node: VNode) = editor.draft = $node.value
+      else:
+        renderDesigner(problems)
+      tdiv(class = "skill-preview"):
+        span(class = "review-label", id = "skillPreviewLabel"):
+          text (if problems.len > 0: "SKILL.md · not saved until the marked fields are fixed" else: "SKILL.md")
+        pre(class = "skill-preview-text", `aria-labelledby` = "skillPreviewLabel"):
+          text currentText()
     tdiv(class = "skill-editor-actions"):
-      label(class = "secondary-action skill-upload"):
-        text "Upload SKILL.md"
-        input(id = "skillFile", `type` = "file", accept = ".md,text/markdown,text/plain",
-              class = "visually-hidden", disabled = editor.busy):
-          proc onchange(event: Event, node: VNode) = discard readSkillFile()
+      button(class = "secondary-action skill-advanced-toggle", disabled = editor.busy,
+             `aria-pressed` = (if editor.advanced: cstring"true" else: cstring"false")):
+        text (if editor.advanced: "Back to the designer" else: "Advanced: edit the file")
+        proc onclick(event: Event, node: VNode) =
+          if editor.advanced:
+            let fields = parseSkillDraft(editor.draft)
+            if fields.parsed:
+              editor.fields = fields
+              editor.advanced = false
+              editor.error = ""
+            else:
+              editor.error = "This file has settings the designer cannot show. Keep editing it here."
+          else:
+            editor.draft = skillMarkdown(editor.fields)
+            editor.advanced = true
+      if editor.advanced:
+        label(class = "secondary-action skill-upload"):
+          text "Upload SKILL.md"
+          input(id = "skillFile", `type` = "file", accept = ".md,text/markdown,text/plain",
+                class = "visually-hidden", disabled = editor.busy):
+            proc onchange(event: Event, node: VNode) = discard readSkillFile()
       button(class = "secondary-action", disabled = editor.busy):
         text "Cancel"
         proc onclick(event: Event, node: VNode) =
@@ -96,11 +200,23 @@ proc renderEditor(state: AppState): VNode =
       button(class = "plugin-primary", disabled = editor.busy):
         text (if editor.busy: "Saving…" else: "Save skill")
         proc onclick(event: Event, node: VNode) =
-          let problem = skillFileProblem(editor.draft)
+          editor.touched = true
+          let text = currentText()
+          let problem = if editor.advanced: skillFileProblem(text)
+                        elif problems.len > 0: "Fix the marked fields, then save."
+                        else: skillFileProblem(text)
           if problem.len > 0:
             editor.error = problem
+            # Take the owner to the first field to fix.
+            if not editor.advanced and problems.len > 0:
+              let target = case problems[0].field
+                of "name": "skillName"
+                of "description": "skillDescription"
+                of "triggers": "skillTriggers"
+                else: "skillGuidance"
+              focusField(cstring(target))
           else:
-            discard sendSkill(state, "skill_save", %*{"text": editor.draft}, closeEditor = true)
+            discard sendSkill(state, "skill_save", %*{"text": text}, closeEditor = true)
 
 
 proc renderRestore(state: AppState, version: SkillVersion): VNode =

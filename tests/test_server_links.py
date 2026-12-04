@@ -1,4 +1,5 @@
-"""Each account connects its own Proxmox and Tailscale in Plugins > Servers (owner decision, 17 November).
+"""Each account connects its own Proxmox and Tailscale in Model Store > IT assets (owner decisions 17 November and
+4 December 2026: the tab is "IT assets", the asset inventory on top, the server connections below).
 
 "because this is an agnostic program or user dependant not machine dependant":
 the connection belongs to the signed-in account. The tab lists the account's
@@ -18,6 +19,13 @@ from playwright.sync_api import expect
 import test_chat_navigation as navigation
 from test_workspace_context import CATALOG
 
+ASSETS = [
+    {"provider": "sqlite", "asset_id": "LAPTOP-001", "name": "Field laptop", "asset_type": "laptop",
+     "status": "in_use", "owner_id": "jdoe", "serial_number": None, "platform": "Windows", "location": "HQ"},
+    {"provider": "sqlite", "asset_id": "SRV-002", "name": "Spare server", "asset_type": "server",
+     "status": "available", "owner_id": None, "serial_number": None, "platform": "Linux", "location": None},
+]
+
 PROXMOX_ROW = {"kind": "proxmox", "host": "pve.example.test", "token_id": "janus@pve!dashboard",
                "verify_tls": True, "server_name": None, "credential_configured": True}
 
@@ -27,6 +35,7 @@ class ServerLinkTests(navigation.ChatNavigationTests):
         self.catalog = copy.deepcopy(CATALOG)
         self.catalog["links"] = []
         self.mutations = []
+        self.asset_reads = []
         self.reply = None
         super().setUp()
         self.page.set_default_timeout(5000)
@@ -38,6 +47,11 @@ class ServerLinkTests(navigation.ChatNavigationTests):
         if bundle and request.url.startswith(self.base + "/") and path == "/js/app.js":
             route.fulfill(content_type="application/javascript", headers=navigation.SECURITY_HEADERS,
                           body=Path(bundle).read_text())
+            return
+        if path == "/api/v1/assets/overview" and request.url.startswith(self.base + "/api/"):
+            self.asset_reads.append(urlparse(request.url).query)
+            route.fulfill(json={"ok": True, "schema": "assets-overview.v1", "count": 2, "truncated": False,
+                                "assets": ASSETS})
             return
         if path == "/api/v1/extensions" and request.url.startswith(self.base + "/api/"):
             if request.method == "GET":
@@ -67,7 +81,7 @@ class ServerLinkTests(navigation.ChatNavigationTests):
     def open_servers(self):
         self.open_first_chat()
         self.page.keyboard.press("Control+,")
-        self.page.locator(".plugin-tabs").get_by_role("button", name="Servers", exact=True).click()
+        self.page.locator(".plugin-tabs").get_by_role("button", name="IT assets", exact=True).click()
 
     def card(self, kind):
         return self.page.locator(f".server-link[data-kind='{kind}']")
@@ -124,6 +138,25 @@ class ServerLinkTests(navigation.ChatNavigationTests):
         card.get_by_role("button", name="Remove Proxmox link", exact=True).click()
         expect(card).to_contain_text("Not connected")
         self.assertEqual(self.mutations[-1], {"action": "link_remove", "payload": {"kind": "proxmox"}})
+
+
+    def test_it_assets_shows_the_inventory_above_the_server_connections(self):
+        self.open_servers()
+        headings = self.page.locator(".server-links h3")
+        expect(headings).to_have_text(["Asset inventory", "Server connections"])
+        table = self.page.locator(".asset-table")
+        expect(table.locator("tbody tr")).to_have_count(2)
+        expect(table.locator("tbody tr").first).to_contain_text("LAPTOP-001")
+        expect(table.locator("tbody tr").nth(1)).to_contain_text("Unassigned")
+        expect(table.locator("tbody tr").first).to_contain_text("In use")
+        expect(table.locator("tbody tr").nth(1).locator("td").last).to_have_text("—")
+        filters = self.page.get_by_role("search", name="Search assets")
+        filters.get_by_role("searchbox", name="Find an asset", exact=True).fill("laptop")
+        filters.get_by_label("Status", exact=True).select_option("in_use")
+        filters.get_by_role("button", name="Search", exact=True).click()
+        expect(self.page.locator(".asset-table tbody tr")).to_have_count(2)
+        self.assertEqual(self.asset_reads[-1], "text=laptop&status=in_use")
+        self.assertEqual(self.errors, [])
 
 
 def load_tests(loader, _tests, _pattern):

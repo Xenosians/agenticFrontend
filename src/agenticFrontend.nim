@@ -13,6 +13,7 @@ import app/backend_bridge
 import app/operations_bridge
 import app/review_bridge
 import app/knowledge_bridge
+import app/work_bridge
 import app/learning_bridge
 import app/workflow_bridge
 import app/engineering_bridge
@@ -33,6 +34,7 @@ import components/required_operations
 import components/statusbar
 import components/gladiators
 import components/chat_search
+import components/tasks
 import components/operations
 import components/review
 import components/knowledge
@@ -147,6 +149,8 @@ proc activeViewTitle(): string =
     "Knowledge"
   of viewLearning:
     "Learning"
+  of viewTasks:
+    "Tasks"
   of viewHelp:
     "Help"
 
@@ -385,6 +389,7 @@ proc renderWorkspaceCommand(command: WorkspaceCommand): VNode =
            of "skills": "skills"
            of "review": "review"
            of "knowledge": "knowledge"
+           of "tasks": "tasks"
            of "inspector": "panel"
            of "refresh": "refresh"
            of "compose": "rename"
@@ -414,6 +419,8 @@ proc renderWorkspaceCommand(command: WorkspaceCommand): VNode =
           text "Decide on critiques and corrections"
         of "knowledge":
           text "Search your reference datasets with citations"
+        of "tasks":
+          text "Your Jira tickets and unassigned service-desk tickets"
         of "inspector":
           text "Toggle developer diagnostics"
         of "refresh":
@@ -566,6 +573,8 @@ proc renderWorkspaceBody(): VNode =
     renderKnowledgePanel(appState)
   of viewLearning:
     renderLearningPanel(appState)
+  of viewTasks:
+    renderTasksPanel(appState)
   of viewHelp:
     renderWorkspaceHelp()
 
@@ -817,6 +826,7 @@ proc runWorkspaceCommand(action: string) =
   of "operations": openOperations(appState)
   of "review": openReview(appState)
   of "knowledge": openKnowledge(appState)
+  of "tasks": openTasks(appState)
   of "learning": openLearning(appState)
   of "automation": openWorkflows(appState)
   of "engineering": openEngineering(appState)

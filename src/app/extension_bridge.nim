@@ -9,6 +9,7 @@ import server_links
 import connection_draft
 import ../api/extensions
 import ../api/connection_options
+import ../api/connection_check
 import ../config/runtime_config
 
 proc sameSession(state: AppState, session: string): bool =
@@ -41,6 +42,7 @@ proc changeExtension*(state: AppState, action: string, payload: JsonNode) {.asyn
   let session = state.auth.sessionId
   state.extensionBusy = true
   state.extensionError = ""
+  state.extensionErrorField = ""
   try:
     let response = await extensionRequest(action, payload, state.auth.csrfToken)
     if not sameSession(state, session): return
@@ -49,6 +51,10 @@ proc changeExtension*(state: AppState, action: string, payload: JsonNode) {.asyn
     state.connectionKey = ""
     state.datasetApiKey = ""
     await loadExtensions(state, session)
+  except ExtensionRefused as exc:
+    if sameSession(state, session):
+      state.extensionError = exc.msg
+      state.extensionErrorField = exc.field
   except CatchableError as exc:
     if sameSession(state, session): state.extensionError = exc.msg
   finally:
@@ -65,6 +71,14 @@ proc saveConnectionOptions*(state: AppState, existing = false) {.async.} =
       payload["id"] = %state.connectionOptionsId
       await changeExtension(state, "model_options", payload)
     else:
+      # Name the field to fix before anything is sent; the AI service checks again.
+      let problem = modelConnectionProblem(state.connectionName, state.connectionBackend,
+                                           state.connectionModel, state.connectionUrl)
+      if problem.field.len > 0:
+        state.extensionError = problem.message
+        state.extensionErrorField = problem.field
+        redraw(kxi)
+        return
       payload["name"] = %state.connectionName
       payload["backend"] = %state.connectionBackend
       payload["model"] = %state.connectionModel
@@ -75,8 +89,10 @@ proc saveConnectionOptions*(state: AppState, existing = false) {.async.} =
         payload["provider_id"] = %state.connectionProviderId.strip().toLowerAscii()
       payload["api_key"] = %state.connectionKey
       await changeExtension(state, "model", payload)
-  except CatchableError:
-    state.extensionError = "Check the model settings, limits and answer settings, then save again."
+  except CatchableError as exc:
+    # A limit or answer setting the form could not read; its message names the setting.
+    state.extensionError = if exc.msg.len > 0: exc.msg
+                           else: "Check the model settings, limits and answer settings, then save again."
     redraw(kxi)
 
 proc loadProviderModels*(state: AppState) {.async.} =
