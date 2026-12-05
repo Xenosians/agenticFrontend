@@ -166,6 +166,12 @@ proc renderApprovalAction(
             text state.run.proposal.tool
           pre(class = "approval-arguments"):
             text pretty(state.run.proposal.arguments)
+          # Values Janus composed (owner decisions 4-5 Dec 2026): reviewed before anything runs.
+          let generated = generatedNote(state.run.proposal)
+          if generated.len > 0:
+            p(class = "approval-generated"):
+              span(class = "approval-generated-mark"): text "Generated"
+              text generated
           if state.run.decisionError.len > 0:
             p(class = "approval-decision-error"):
               text state.run.decisionError

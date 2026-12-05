@@ -35,3 +35,24 @@ suite "authoritative approval details":
       %*{"proposed_tool": {"tool": "workspace_mkdir", "arguments": {}, "approval_id": " "}},
       %*{"proposed_tool": nil}]:
       check not reviewableProposal(parseToolProposal(data))
+
+suite "generated values (owner decisions 4-5 Dec 2026, empty values slice 2)":
+  test "the names of values Janus composed are kept, in order":
+    let parsed = parseToolProposal(%*{"proposed_tool": {
+      "tool": "ticket_create", "arguments": {"project_key": "SUP", "summary": "Printer offline"},
+      "approval_id": "approval", "generated_arguments": ["summary"]}})
+    check parsed.generated == @["summary"]
+    check generatedNote(parsed) == "Janus wrote summary. Check it before approving."
+
+  test "two generated values read as one sentence":
+    let parsed = parseToolProposal(%*{"proposed_tool": {"tool": "t", "arguments": {"a": 1, "name": "x"},
+      "approval_id": "approval", "generated_arguments": ["name", "memory_mib"]}})
+    check generatedNote(parsed) == "Janus wrote name and memory mib. Check them before approving."
+
+  test "no generated values, or malformed ones, show no note":
+    check generatedNote(parseToolProposal(%*{"proposed_tool": {"tool": "t", "arguments": {},
+      "approval_id": "approval"}})) == ""
+    for bad in [%*"summary", %*[1], %*[""], %*["not a name"], %*{"summary": true}]:
+      let parsed = parseToolProposal(%*{"proposed_tool": {"tool": "t", "arguments": {},
+        "approval_id": "approval", "generated_arguments": bad}})
+      check parsed.generated.len == 0

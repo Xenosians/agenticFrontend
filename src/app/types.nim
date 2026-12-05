@@ -107,6 +107,7 @@ type
     arguments*: JsonNode
     approvalId*: string
     confirmationText*: string  ## destructive only: the exact name the owner must type to approve
+    generated*: seq[string]    ## arguments Janus composed (not the owner's words), marked on the card
 
   RunState* = object
     active*: bool

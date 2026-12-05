@@ -25,6 +25,8 @@ type
     advanced: bool             ## raw file editing and upload
     fields: SkillDraft         ## the designer's fields (owner decision 4 Dec 2026)
     touched: bool              ## show field problems once the owner has typed or pressed Save
+    switching: string          ## the skill whose Use switch is being saved ...
+    switchedTo: bool           ## ... and the owner's choice, shown until the catalog is read again
 
 var editor: SkillEditor
 
@@ -66,6 +68,10 @@ proc sendSkill(state: AppState, action: string, payload: JsonNode, closeEditor =
   if editor.busy or not state.auth.authenticated: return
   editor.busy = true
   editor.error = ""
+  if action == "skill_enable":
+    # The switch keeps the owner's choice while it is saved; the busy redraw must not flick it back.
+    editor.switching = payload["name"].getStr()
+    editor.switchedTo = payload["enabled"].getBool()
   redraw(kxi)
   try:
     discard await extensionRequest(action, payload, state.auth.csrfToken)
@@ -75,9 +81,12 @@ proc sendSkill(state: AppState, action: string, payload: JsonNode, closeEditor =
     editor.confirmDelete = ""
   except CatchableError as exc:
     editor.error = exc.msg
+    editor.switching = ""  # refused: show the saved state again
   finally:
     editor.busy = false
   await refreshExtensions(state)
+  editor.switching = ""
+  redraw(kxi)
 
 
 proc focusField(id: cstring) {.importjs: "(document.getElementById(#) || {focus() {}}).focus()".}
@@ -237,8 +246,9 @@ proc renderSkill(state: AppState, row: SavedSkill): VNode =
         text "Version " & $row.version & (if row.enabled: "" else: " · Off") &
           (if row.builtin: " · " & skillOrigin(row) else: "")
       label(class = "skill-toggle"):
-        input(`type` = "checkbox", role = "switch", checked = row.enabled, disabled = editor.busy,
-              `aria-label` = cstring("Use " & row.name)):
+        input(`type` = "checkbox", role = "switch",
+              checked = (if editor.switching == row.name: editor.switchedTo else: row.enabled),
+              disabled = editor.busy, `aria-label` = cstring("Use " & row.name)):
           proc onchange(event: Event, node: VNode) =
             discard sendSkill(state, "skill_enable", %*{"name": row.name, "enabled": not row.enabled})
         span: text "Use"

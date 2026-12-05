@@ -44,6 +44,7 @@ class SkillsPageTests(navigation.ChatNavigationTests):
         self.commands = []
         self.reject = None
         self.answer_skills = []
+        self.while_saving = None  # called while a switch change is being saved, before Phoenix answers
         super().setUp()
         self.page.set_default_timeout(5000)
 
@@ -69,6 +70,8 @@ class SkillsPageTests(navigation.ChatNavigationTests):
                 skills[:] = [item for item in skills if item["name"] != name] + [row]
                 route.fulfill(json=row)
             elif action == "skill_enable":
+                if self.while_saving:
+                    self.while_saving()
                 row = next(row for row in skills if row["name"] == payload["name"])
                 row["enabled"] = payload["enabled"]
                 route.fulfill(json=row)
@@ -225,6 +228,36 @@ class SkillsPageTests(navigation.ChatNavigationTests):
         expect(self.skill("password-reset")).to_have_count(0)
         self.assertEqual(self.commands[-1], {"action": "skill_delete", "payload": {"name": "password-reset"}})
         self.assertEqual(self.errors, [])
+
+    def test_the_switch_shows_the_owners_choice_while_it_is_saved(self):
+        """FE gate 5 Dec 2026, under load: the busy redraw rebuilt the switch from the old saved state, so it flicked
+        back on while "off" was being saved and the click appeared not to take. It shows the choice until saved."""
+        seen = []
+        self.open_skills()
+        reset = self.skill("password-reset")
+        toggle = reset.get_by_role("switch", name="Use password-reset", exact=True)
+
+        def while_saving():
+            expect(toggle).to_be_disabled()
+            seen.append(toggle.is_checked())
+
+        self.while_saving = while_saving
+        toggle.click()
+        expect(reset).to_contain_text("Off")
+        self.assertEqual(seen, [False])
+        expect(toggle).not_to_be_checked()
+        expect(toggle).to_be_enabled()
+        self.assertEqual(self.errors, [])
+
+    def test_a_refused_switch_change_shows_the_saved_state_again(self):
+        self.open_skills()
+        reset = self.skill("password-reset")
+        toggle = reset.get_by_role("switch", name="Use password-reset", exact=True)
+        self.reject = {"code": "skill_enable_failed", "message": "The skill could not be changed."}
+        toggle.click()
+        expect(self.page.get_by_role("alert")).to_contain_text("could not be changed")
+        expect(toggle).to_be_checked()
+        expect(toggle).to_be_enabled()
 
     def test_a_refused_skill_shows_the_reason_and_keeps_the_draft(self):
         self.reject = {"code": "skill_sensitive", "message": "A skill cannot contain credentials or personal identifiers."}

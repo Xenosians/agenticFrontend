@@ -712,6 +712,33 @@ class ChatNavigationTests(unittest.TestCase):
         self.assertEqual(decisions, [{"approval_id": "fixture-approval", "confirm_name": "janus-lab"}])
         self.assertEqual(self.errors, [])
 
+    def test_values_janus_wrote_are_marked_generated_on_the_approval_card(self):
+        """Owner decisions 4-5 Dec 2026 (empty values, slice 2): what Janus composed is reviewed before approval."""
+        proposal = {"tool": "ticket_create", "approval_id": "fixture-approval",
+                    "arguments": {"project_key": "SUP", "summary": "Printer on floor 2 is offline"},
+                    "generated_arguments": ["summary"]}
+
+        def submit(route):
+            payload = route.request.post_data_json
+            self.submissions.append(payload)
+            route.fulfill(json={"job_id": "fixture-job", "status": "waiting_approval",
+                                "submission_id": payload["submission_id"]})
+
+        def job(route):
+            route.fulfill(json={"contract_version": 2, "job_id": "fixture-job", "status": "waiting_approval",
+                                "proposed_tool": proposal, "result": {"answer": "Approval required"}})
+
+        self.open_first_chat()
+        self.page.route("**/api/v1/jobs", submit)
+        self.page.route("**/api/v2/jobs/fixture-job**", job)
+        composer = self.page.locator("#messageInput")
+        composer.fill("open a ticket in SUP, the printer upstairs stopped working")
+        composer.press("Enter")
+        note = self.page.locator(".approval-generated")
+        expect(note).to_have_text("GeneratedJanus wrote summary. Check it before approving.")
+        expect(self.page.get_by_role("button", name="Approve action", exact=True)).to_be_enabled()
+        self.assertEqual(self.errors, [])
+
     def test_recovery_keeps_the_exact_saved_operations_instead_of_building_another_request(self):
         first = self.lose_acknowledgement_in_second_chat("Previously reviewed request", self.add_required_identity)
         self.assertIn("workflow_contract", first)
