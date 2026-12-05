@@ -283,6 +283,10 @@ type
     ticketQueue*: TicketQueue
     ticketQueueLoaded*, ticketQueueBusy*: bool
     ticketQueueError*, ticketStatusFilter*, ticketProjectFilter*, openTicketKey*: string
+    ## "Work on it" (owner decision 4 Dec 2026): the plan Janus drafted for one ticket, its editable request
+    workPlan*: WorkPlan
+    workPlanKey*, workPlanError*, workPlanRequest*: string
+    workPlanBusy*: bool
     ## IT assets: the inventory above the server connections (owner decision 4 Dec 2026).
     assetInventory*: AssetInventory
     assetInventoryLoaded*, assetInventoryBusy*: bool

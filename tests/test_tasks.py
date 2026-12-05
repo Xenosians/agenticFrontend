@@ -23,11 +23,21 @@ TICKETS = [
 ]
 
 
+PLAN = {"ok": True, "schema": "ticket-work-plan.v1", "comments_read": True, "comment_count": 1,
+        "ticket": {"key": "SUP-26", "summary": "Matrix request 11042235", "status": "Waiting for support"},
+        "plan": "Check the Matrix account for the requester, then comment the result on SUP-26.",
+        "request": "Check the Matrix account named in SUP-26 and fix its access, then comment the result on SUP-26. "
+                   "Ask me before moving it to Done.",
+        "drafted_by": "model"}
+
+
 class TaskTests(navigation.ChatNavigationTests):
     def setUp(self):
         self.ticket_reads = []
         self.ticket_reply = None
         self.chat_creations = 0
+        self.plan_reads = []
+        self.plan_reply = (200, PLAN)
         super().setUp()
         self.page.set_default_timeout(5000)
 
@@ -42,6 +52,11 @@ class TaskTests(navigation.ChatNavigationTests):
         if path == "/api/v1/chats" and request.method == "POST" and request.url.startswith(self.base + "/api/"):
             self.chat_creations += 1
             route.fulfill(json={"chat": {"chat_id": "fixture-new", "title": "New chat"}})
+            return
+        if path.startswith("/api/v1/tickets/") and path.endswith("/work-plan") \
+                and request.url.startswith(self.base + "/api/"):
+            self.plan_reads.append(path)
+            route.fulfill(status=self.plan_reply[0], json=self.plan_reply[1])
             return
         if path == "/api/v1/tickets/overview" and request.url.startswith(self.base + "/api/"):
             self.ticket_reads.append(urlparse(request.url).query)
@@ -77,21 +92,54 @@ class TaskTests(navigation.ChatNavigationTests):
         expect(self.page.locator(".ticket-row")).to_have_count(2)
         self.assertEqual(self.ticket_reads[-1], "status=Pending&project=SUP")
 
-    def test_work_on_it_opens_a_new_chat_with_the_request_ready_but_not_sent(self):
+    def test_work_on_it_shows_janus_plan_and_the_exact_request_before_anything_is_sent(self):
+        """Owner decision 4 Dec 2026: "Janus shows the plan and the exact request it will run; a 'Do it' button sends
+        that request (editable first), then the usual approvals"."""
         self.open_tasks()
         self.page.locator(".ticket-row").first.get_by_role("button").first.click()
         detail = self.page.get_by_role("region", name="Ticket SUP-26")
-        expect(detail).to_contain_text("Do it?")
         detail.get_by_role("button", name="Work on SUP-26", exact=True).click()
-        composer = self.page.locator("#messageInput")
-        expect(composer).to_have_value(
-            'Work on Jira ticket SUP-26: read the ticket and its comments, tell me in one line what you will do '
-            'and ask me "Do it?" before changing anything. When I say yes, do it with the usual approvals, then '
-            'comment the result on SUP-26. Ask me before moving it to Done.')
-        # A new chat holds the request; nothing is sent until the owner presses Send.
-        self.assertEqual(self.chat_creations, 1)
+        plan = self.page.get_by_role("region", name="Plan for SUP-26")
+        expect(plan).to_contain_text("Check the Matrix account for the requester, then comment the result on SUP-26.")
+        expect(plan).to_contain_text("Read the ticket and 1 comment.")
+        request = plan.get_by_label("Request Janus will run", exact=True)
+        expect(request).to_have_value(PLAN["request"])
+        self.assertEqual(self.plan_reads, ["/api/v1/tickets/SUP-26/work-plan"])
+        # Nothing is sent and no chat is opened until the owner presses Do it.
+        self.assertEqual(self.chat_creations, 0)
         self.assertEqual(self.submissions, [])
+        request.fill("Check the Matrix account named in SUP-26, then comment the result on SUP-26.")
+        plan.get_by_role("button", name="Do it", exact=True).click()
+        expect(self.page.locator(".message-row.user").last).to_contain_text(
+            "Check the Matrix account named in SUP-26, then comment the result on SUP-26.")
+        self.assertEqual(self.chat_creations, 1)
+        self.assertEqual([item["message"] for item in self.submissions],
+                         ["Check the Matrix account named in SUP-26, then comment the result on SUP-26."])
         self.assertEqual(self.errors, [])
+
+    def test_without_a_usable_draft_the_owner_writes_the_request(self):
+        self.plan_reply = (200, {**PLAN, "drafted_by": "janus", "request": "",
+                                 "plan": "Janus could not draft a plan for SUP-26. Write what Janus should do below."})
+        self.open_tasks()
+        self.page.locator(".ticket-row").first.get_by_role("button").first.click()
+        self.page.get_by_role("button", name="Work on SUP-26", exact=True).click()
+        plan = self.page.get_by_role("region", name="Plan for SUP-26")
+        expect(plan).to_contain_text("Janus could not draft a plan for SUP-26. Write what Janus should do below.")
+        expect(plan.get_by_role("button", name="Do it", exact=True)).to_be_disabled()
+        plan.get_by_label("Request Janus will run", exact=True).fill('Comment on SUP-26: "Which Matrix room?"')
+        plan.get_by_role("button", name="Do it", exact=True).click()
+        expect(self.page.locator(".message-row.user").last).to_contain_text('Comment on SUP-26: "Which Matrix room?"')
+        self.assertEqual([item["message"] for item in self.submissions], ['Comment on SUP-26: "Which Matrix room?"'])
+
+    def test_a_plan_that_cannot_be_made_is_one_sentence_and_sends_nothing(self):
+        self.plan_reply = (404, {"error": "ticket_not_found"})
+        self.open_tasks()
+        self.page.locator(".ticket-row").first.get_by_role("button").first.click()
+        self.page.get_by_role("button", name="Work on SUP-26", exact=True).click()
+        expect(self.page.get_by_role("region", name="Plan for SUP-26").get_by_role("alert")).to_have_text(
+            "That ticket was not found in Jira.")
+        expect(self.page.get_by_role("button", name="Do it", exact=True)).to_have_count(0)
+        self.assertEqual(self.submissions, [])
 
     def test_a_missing_jira_is_one_plain_sentence(self):
         self.ticket_reply = (503, {"error": "tickets_not_configured"})

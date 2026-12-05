@@ -1,7 +1,8 @@
 ## The Tasks list and the IT assets inventory (owner decisions 4 Dec 2026), read from Phoenix:
 ##   GET /api/v1/tickets/overview?status=&project=   -> tickets-overview.v1
 ##   GET /api/v1/assets/overview?text=&status=       -> assets-overview.v1
-## Both are read-only. Parsing keeps only the visible fields; a row without its identity is dropped.
+##   GET /api/v1/tickets/<key>/work-plan            -> ticket-work-plan.v1
+## All are read-only. Parsing keeps only the visible fields; a row without its identity is dropped.
 import std/[json, strutils, uri]
 
 type
@@ -18,6 +19,14 @@ type
   AssetInventory* = object
     assets*: seq[AssetRow]
     truncated*: bool
+
+  WorkPlan* = object
+    ## What Janus read and proposes for one ticket (owner decision 4 Dec 2026): a one-line plan and the exact
+    ## request "Do it" sends, which the owner may edit first.
+    key*, summary*, status*, plan*, request*: string
+    commentsRead*: bool
+    commentCount*: int
+    fixed*: bool          ## Janus's fixed request (the model's draft was missing or unusable)
 
 proc field(row: JsonNode, key: string): string =
   if row.kind == JObject and row.hasKey(key) and row[key].kind == JString: row[key].getStr.strip() else: ""
@@ -50,6 +59,27 @@ proc parseAssetInventory*(body: JsonNode): AssetInventory =
     result.assets.add(AssetRow(id: id, name: name, kind: field(row, "asset_type"), status: field(row, "status"),
       owner: field(row, "owner_id"), platform: field(row, "platform"), location: field(row, "location")))
   result.truncated = flag(body, "truncated")
+
+proc parseWorkPlan*(body: JsonNode): WorkPlan =
+  if body.kind != JObject or field(body, "schema") != "ticket-work-plan.v1":
+    raise newException(ValueError, "The server answered with an unexpected plan.")
+  let ticket = if body.hasKey("ticket"): body["ticket"] else: newJObject()
+  result = WorkPlan(key: field(ticket, "key"), summary: field(ticket, "summary"), status: field(ticket, "status"),
+    plan: field(body, "plan"), request: field(body, "request"), commentsRead: flag(body, "comments_read"),
+    fixed: field(body, "drafted_by") != "model")
+  if body.hasKey("comment_count") and body["comment_count"].kind == JInt:
+    result.commentCount = body["comment_count"].getInt
+  # Without a usable draft (drafted_by "janus") the request is empty and the owner writes it.
+  if result.key.len == 0 or result.plan.len == 0 or (result.request.len == 0 and not result.fixed):
+    raise newException(ValueError, "The server answered with an incomplete plan.")
+
+proc workPlanFailure*(code: string): string =
+  case code
+  of "ticket_not_found": "That ticket was not found in Jira."
+  of "ticket_key_invalid": "That is not a Jira ticket key."
+  of "tickets_read_failed": "Jira could not be read just now. Try again in a moment."
+  of "tickets_not_configured": "Jira is not connected to this Janus. Ask the operator to set it up."
+  else: "Janus could not prepare a plan just now. Try again in a moment."
 
 proc query(pairs: openArray[(string, string)]): string =
   var parts: seq[string]

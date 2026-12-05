@@ -1,20 +1,22 @@
 ## Loads the Tasks list (Jira tickets) and the IT asset inventory, and starts "Work on it" for one ticket
 ## (owner decisions 4 Dec 2026). Both reads are read-only; a reply after sign-out or a newer read is dropped.
 ##
-## "Work on it": a new chat opens with the ticket's request in the composer, so the owner sees exactly what Janus
-## is asked and sends it. Janus then reads the ticket and its comments, states in one line what it will do and asks
-## "Do it?"; every change still goes through the usual approval, and moving the ticket to Done needs approval too.
+## "Work on it" (owner decision 4 Dec 2026: "Janus shows the plan and the exact request it will run; a 'Do it'
+## button sends that request (editable first), then the usual approvals"): Janus reads the ticket and its comments
+## in trusted code and drafts a one-line plan and the request. Nothing is sent until the owner presses "Do it"; then
+## a new chat sends the (possibly edited) request, and every change in it still needs the usual approval.
 include karax/prelude
-import std/[asyncjs, jsfetch, json]
+import std/[asyncjs, jsfetch, json, strutils]
 from std/httpcore import HttpGet
 import types
 import state
 import auth_bridge
+import backend_bridge
 import ../api/http_call
 import ../api/work_overview
 import ../config/runtime_config
 
-var ticketEpoch, assetEpoch: int
+var ticketEpoch, assetEpoch, planEpoch: int
 
 proc readOverview(path: string): Future[JsonNode] {.async.} =
   let options = newFetchOptions(metod = HttpGet, mode = fmCors, credentials = fcInclude)
@@ -74,16 +76,61 @@ proc openTasks*(state: AppState) =
   setActiveView(state, viewTasks)
   if not state.ticketQueueBusy: discard refreshTicketQueue(state)
 
-proc workOnTicketPrompt*(key: string): string =
-  ## The request "Work on it" puts in the composer (owner decision 4 Dec 2026, verbatim plan).
-  "Work on Jira ticket " & key & ": read the ticket and its comments, tell me in one line what you will " &
-    "do and ask me \"Do it?\" before changing anything. When I say yes, do it with the usual approvals, " &
-    "then comment the result on " & key & ". Ask me before moving it to Done."
-
 proc workOnTicket*(state: AppState, key: string) {.async.} =
-  ## A new chat with the ticket's request ready to send; nothing is sent until the owner presses Send.
+  ## Ask Janus for its plan for one ticket; nothing is sent or opened until the owner presses "Do it".
   if not state.auth.authenticated or key.len == 0: return
-  await createNewChat(state)
-  if state.activeView == viewChat:
-    state.composerDraft = workOnTicketPrompt(key)
+  inc planEpoch
+  let epoch = planEpoch
+  let session = state.auth.sessionId
+  state.workPlanKey = key
+  state.workPlan = WorkPlan()
+  state.workPlanRequest = ""
+  state.workPlanError = ""
+  state.workPlanBusy = true
+  redraw(kxi)
+  try:
+    let options = newFetchOptions(metod = HttpGet, mode = fmCors, credentials = fcInclude)
+    let response = await sendRequest(frontendConfig.backendBaseUrl & "/api/v1/tickets/" & key & "/work-plan",
+                                     options)
+    if epoch != planEpoch or state.auth.sessionId != session: return
+    if not response.ok:
+      var code = ""
+      try:
+        let body = decodeJson(response.body)
+        if body.kind == JObject and body.hasKey("error") and body["error"].kind == JString:
+          code = body["error"].getStr
+      except CatchableError:
+        discard
+      raise newException(ValueError, workPlanFailure(code))
+    let plan = parseWorkPlan(decodeJson(response.body))
+    if plan.key != key: raise newException(ValueError, workPlanFailure(""))
+    state.workPlan = plan
+    state.workPlanRequest = plan.request
+  except CatchableError as exc:
+    if epoch == planEpoch and state.auth.sessionId == session: state.workPlanError = exc.msg
+  finally:
+    if epoch == planEpoch and state.auth.sessionId == session: state.workPlanBusy = false
     redraw(kxi)
+
+proc closeWorkPlan*(state: AppState) =
+  inc planEpoch
+  state.workPlanKey = ""
+  state.workPlan = WorkPlan()
+  state.workPlanRequest = ""
+  state.workPlanError = ""
+  state.workPlanBusy = false
+
+proc doWorkPlan*(state: AppState) {.async.} =
+  ## "Do it": a new chat sends the request exactly as shown (after the owner's edits); approvals follow as usual.
+  let request = state.workPlanRequest.strip()
+  if not state.auth.authenticated or request.len == 0 or state.workPlanBusy: return
+  # Like the composer: one job at a time; the plan stays open so nothing typed is lost.
+  if state.run.active and state.run.status in ["submitting", "submission_unknown", "restoring", "pending",
+                                               "processing", "waiting_approval", "approving", "rejecting"]:
+    showToast(state, "Finish the current job before starting another.")
+    redraw(kxi)
+    return
+  await createNewChat(state)
+  if state.activeView != viewChat or state.currentChatId.len == 0: return
+  closeWorkPlan(state)
+  await submitBackendJob(state, request)

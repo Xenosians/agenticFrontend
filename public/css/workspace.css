@@ -107,6 +107,22 @@
     display: none; }
 }
 
+/* Work on a ticket (owner decision 4 Dec 2026): Janus's plan and the editable request "Do it" sends. */
+.work-plan { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4);
+  border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-2); }
+.work-plan-read, .work-plan-status { margin: 0; color: var(--text-soft); font-size: var(--text-sm); }
+.work-plan-line { margin: 0; font-size: var(--text-sm); }
+.work-plan .plugin-field { margin: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.work-plan .plugin-field label { color: var(--text); font-weight: 600; }
+/* Same look as the other fields: transparent fill, the strong border, the control padding. */
+.work-plan-request { width: 100%; min-height: 72px; margin: 0; padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: transparent;
+  color: var(--text); font-family: var(--font-ui); font-size: var(--text-sm); line-height: var(--leading-sm);
+  resize: vertical; box-shadow: var(--shadow-xs); }
+.work-plan-request:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+.work-plan .plugin-field-hint { margin: 0; color: var(--text-soft); }
+.work-plan-actions { display: flex; justify-content: flex-end; gap: var(--space-2); }
+
 /* The skill designer (owner decision 4 Dec 2026): fields on the left, the SKILL.md they make on the right. */
 .skill-designer { display: flex; flex-direction: column; gap: var(--space-4); }
 .skill-designer-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-6);
