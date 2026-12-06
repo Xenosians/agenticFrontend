@@ -17,7 +17,8 @@ type
 const
   HarnessExample* = "openrouter/openrouter/free"
   RefusalFallback* = "The server refused this change. Check the fields and try again."
-  KnownFields = ["name", "backend", "model", "url", "api_key", "api_format", "provider_id",
+  KnownFields = ["name", "backend", "model", "url", "api_key", "api_format", "provider_id", "source",
+                 "store_version",
                  "answer_max_tokens", "custom_instructions", "networking_inference", "reasoning_effort",
                  "thinking_mode", "provider_tokens_per_minute", "provider_requests_per_minute",
                  "admission_max_wait_seconds", "request_timeout_seconds", "retry_attempts", "retry_wait_seconds",
@@ -35,10 +36,14 @@ proc harnessIdentifierOk*(model: string): bool =
     if character notin {'a'..'z', '0'..'9', '_', '-'}: return false
   true
 
-proc modelConnectionProblem*(name, backend, model, url: string): FieldProblem =
+proc modelConnectionProblem*(name, backend, model, url: string, source = ""): FieldProblem =
   ## The first field that keeps this connection from saving, with what to write instead.
   if name.strip().len == 0:
     return problem("name", "Give the connection a name.")
+  if backend == "local" and source == "folder" and model.strip().len == 0:
+    return problem("model", "Enter the model folder's path on the AI server.")
+  if backend == "local" and source == "store" and model.strip().len == 0:
+    return problem("model", "Choose a model from the model store.")
   if model.strip().len == 0:
     return problem("model", "Enter the model identifier.")
   if backend in ["pi", "opencode"] and not harnessIdentifierOk(model):

@@ -295,6 +295,9 @@ type
     connectionName*: string
     connectionBackend*: string
     connectionModel*: string
+    ## Where an installed local model's weights come from: profile, store or folder (6 Dec 2026).
+    connectionSource*: string
+    connectionStoreVersion*: int
     connectionUrl*: string
     connectionKey*: string
     connectionOptionsId*: string

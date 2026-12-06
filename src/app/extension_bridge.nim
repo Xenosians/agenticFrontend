@@ -73,7 +73,8 @@ proc saveConnectionOptions*(state: AppState, existing = false) {.async.} =
     else:
       # Name the field to fix before anything is sent; the AI service checks again.
       let problem = modelConnectionProblem(state.connectionName, state.connectionBackend,
-                                           state.connectionModel, state.connectionUrl)
+                                           state.connectionModel, state.connectionUrl,
+                                           source = state.connectionSource)
       if problem.field.len > 0:
         state.extensionError = problem.message
         state.extensionErrorField = problem.field
@@ -81,8 +82,14 @@ proc saveConnectionOptions*(state: AppState, existing = false) {.async.} =
         return
       payload["name"] = %state.connectionName
       payload["backend"] = %state.connectionBackend
-      payload["model"] = %state.connectionModel
+      payload["model"] = %state.connectionModel.strip()
       payload["url"] = %state.connectionUrl
+      # A local model from the model store or an allowed folder names its source (owner direction 6 Dec 2026);
+      # an installed model sends no source, as before.
+      if state.connectionBackend == "local" and state.connectionSource in ["store", "folder"]:
+        payload["source"] = %state.connectionSource
+        if state.connectionSource == "store" and state.connectionStoreVersion > 0:
+          payload["store_version"] = %state.connectionStoreVersion
       if state.connectionBackend == "http" and state.connectionApiFormat.len > 0:
         payload["api_format"] = %state.connectionApiFormat
       if state.connectionBackend == "http" and state.connectionProviderId.strip().len > 0:

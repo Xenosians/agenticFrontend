@@ -1397,6 +1397,89 @@ proc connectionCredentialLabel(
   return "Provider API key"
 
 
+proc localSourceLabel(id: string): string =
+  case id
+  of "store": "Model store"
+  of "folder": "Folder on the AI server"
+  else: "Installed model"
+
+proc offeredLocalSources(catalog: JsonNode): seq[string] =
+  ## The sources this server has (owner direction 6 Dec 2026); an older server lists none, so only installed models.
+  result = @["profile"]
+  if catalog.kind == JObject and catalog.hasKey("local_sources") and catalog["local_sources"].kind == JArray:
+    for row in catalog["local_sources"]:
+      let id = nodeText(row, "id")
+      if id in ["store", "folder"] and nodeBool(row, "available") and id notin result:
+        result.add id
+
+proc fieldClass(state: AppState, field: string, wide = true): cstring =
+  let base = if wide: "plugin-field plugin-field-wide" else: "plugin-field"
+  if state.extensionErrorField == field: cstring(base & " field-invalid") else: cstring(base)
+
+proc clearFieldError(state: AppState, fields: openArray[string]) =
+  if state.extensionErrorField in fields:
+    state.extensionErrorField = ""
+    state.extensionError = ""
+
+proc renderLocalSourceSelect(state: AppState): VNode =
+  let sources = offeredLocalSources(state.extensionCatalog)
+  let current = if state.connectionSource in sources: state.connectionSource else: "profile"
+  result = buildHtml(tdiv(class = fieldClass(state, "source"))):
+    label(`for` = "connectionSource"): text "Model source"
+    select(id = "connectionSource", class = "plugin-select", `aria-label` = "Model source",
+           `aria-invalid` = (if state.extensionErrorField == "source": cstring"true" else: cstring"false"),
+           value = cstring(current)):
+      for id in sources:
+        option(value = cstring(id), selected = id == current): text localSourceLabel(id)
+      proc onchange(event: Event, node: VNode) =
+        state.connectionSource = $node.value
+        state.connectionModel = ""
+        state.connectionStoreVersion = 0
+        clearFieldError(state, ["source", "model", "store_version"])
+        redraw(kxi)
+    tdiv(class = "plugin-field-hint plugin-field-wide"):
+      case current
+      of "store": text "A model from the operator's model store, checked file by file before it loads."
+      of "folder": text "A model folder on the AI server, inside a folder the operator allows. Custom code is refused."
+      else: text "A model the operator installed. For Ollama, LM Studio, vLLM or a model server on a virtual " &
+                 "machine, choose Direct model API."
+
+proc renderStoreModelSelect(state: AppState): VNode =
+  result = buildHtml(tdiv(class = fieldClass(state, "model"))):
+    label(`for` = "connectionStoreModel"): text "Store model"
+    select(id = "connectionStoreModel", class = "plugin-select", `aria-label` = "Store model",
+           `aria-invalid` = (if state.extensionErrorField == "model": cstring"true" else: cstring"false"),
+           value = cstring(state.connectionModel)):
+      option(value = ""): text "Choose a store model"
+      if state.extensionCatalog.kind == JObject and state.extensionCatalog.hasKey("store_models") and
+          state.extensionCatalog["store_models"].kind == JArray:
+        for row in state.extensionCatalog["store_models"]:
+          let name = nodeText(row, "name")
+          if name.len > 0:
+            let version = if row.hasKey("version") and row["version"].kind == JInt: row["version"].getInt else: 0
+            option(value = cstring(name), selected = name == state.connectionModel):
+              text (if version > 0: name & " (version " & $version & ")" else: name)
+      proc onchange(event: Event, node: VNode) =
+        state.connectionModel = $node.value
+        state.connectionStoreVersion = 0
+        for row in state.extensionCatalog{"store_models"}:
+          if nodeText(row, "name") == state.connectionModel and row.hasKey("version") and
+              row["version"].kind == JInt:
+            state.connectionStoreVersion = row["version"].getInt
+        clearFieldError(state, ["model", "store_version"])
+        redraw(kxi)
+
+proc renderModelFolderField(state: AppState): VNode =
+  result = buildHtml(tdiv(class = fieldClass(state, "model"))):
+    label(`for` = "connectionFolder"): text "Model folder on the AI server"
+    input(id = "connectionFolder", `type` = "text", `aria-label` = "Model folder on the AI server",
+          `aria-invalid` = (if state.extensionErrorField == "model": cstring"true" else: cstring"false"),
+          value = cstring(state.connectionModel), placeholder = "Path inside a folder the operator allows"):
+      proc oninput(event: Event, node: VNode) =
+        state.connectionModel = $node.value
+        clearFieldError(state, ["model"])
+        redraw(kxi)
+
 proc renderConnectionForm(
   state: AppState
 ): VNode =
@@ -1604,11 +1687,22 @@ proc renderConnectionForm(
                 $node.value
 
               state.connectionKey = ""
+              state.connectionSource = ""
+              state.connectionStoreVersion = 0
               resetConnectionOptions(state)
 
               redraw(kxi)
 
         if state.connectionBackend == "local":
+          renderLocalSourceSelect(state)
+
+        if state.connectionBackend == "local" and state.connectionSource == "store":
+          renderStoreModelSelect(state)
+
+        elif state.connectionBackend == "local" and state.connectionSource == "folder":
+          renderModelFolderField(state)
+
+        elif state.connectionBackend == "local":
 
           tdiv(class = "plugin-field plugin-field-wide"):
 
