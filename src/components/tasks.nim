@@ -91,43 +91,45 @@ proc renderTicketRow(state: AppState, row: TicketRow): VNode =
 
 proc renderTasksPanel*(state: AppState): VNode =
   result = buildHtml(section(class = "conversation tasks-view", `aria-label` = "Jira tickets")):
-    tdiv(class = "page-header tasks-header"):
-      tdiv:
-        h2(class = "page-title"): text "Tasks"
-        p(class = "page-description tasks-note"):
-          text "Jira tickets assigned to you and unassigned open ones in your service-desk projects, newest first."
-      button(class = "secondary-action", disabled = state.ticketQueueBusy):
-        text (if state.ticketQueueBusy: "Loading…" else: "Refresh")
-        proc onclick(event: Event, node: VNode) = discard refreshTicketQueue(state)
-    form(class = "tasks-filters", role = "search", `aria-label` = "Filter tickets"):
-      tdiv(class = "plugin-field"):
-        label(`for` = "ticketStatusFilter"): text "Status"
-        input(id = "ticketStatusFilter", `type` = "text", placeholder = "Any open status",
-              value = cstring(state.ticketStatusFilter), maxlength = "100"):
-          proc oninput(event: Event, node: VNode) = state.ticketStatusFilter = $node.value
-      tdiv(class = "plugin-field"):
-        label(`for` = "ticketProjectFilter"): text "Project"
-        input(id = "ticketProjectFilter", `type` = "text", placeholder = "Any, or a key like SUP",
-              value = cstring(state.ticketProjectFilter), maxlength = "20"):
-          proc oninput(event: Event, node: VNode) = state.ticketProjectFilter = $node.value
-      button(class = "secondary-action", `type` = "submit", disabled = state.ticketQueueBusy):
-        text "Apply"
-      proc onsubmit(event: Event, node: VNode) =
-        event.preventDefault()
-        discard refreshTicketQueue(state)
-    if state.ticketQueueError.len > 0:
-      p(class = "operation-error", role = "alert"): text state.ticketQueueError
-    elif state.ticketQueueLoaded and state.ticketQueue.tickets.len == 0:
-      p(class = "tasks-empty"): text "No open tickets for you or unassigned in your service-desk projects."
-    if state.ticketQueue.tickets.len > 0:
-      ul(class = "ticket-list", `aria-label` = "Tickets"):
-        li(class = "ticket-list-head", `aria-hidden` = "true"):
-          span: text "Key"
-          span: text "Summary"
-          span: text "Status"
-          span: text "Assignee"
-          span: text ""
-        for row in state.ticketQueue.tickets:
-          renderTicketRow(state, row)
-    if state.ticketQueue.truncated:
-      p(class = "tasks-note"): text "Showing the newest 25. Filter by status or project to see others."
+    # The shared page column (as Search, Store and the dashboards): the same inset, top and width.
+    tdiv(class = "developer-view tasks-page"):
+      tdiv(class = "page-header tasks-header"):
+        tdiv:
+          h2(class = "page-title"): text "Tasks"
+          p(class = "page-description tasks-note"):
+            text "Jira tickets assigned to you and unassigned open ones in your service-desk projects, newest first."
+        button(class = "secondary-action", disabled = state.ticketQueueBusy):
+          text (if state.ticketQueueBusy: "Loading…" else: "Refresh")
+          proc onclick(event: Event, node: VNode) = discard refreshTicketQueue(state)
+      form(class = "tasks-filters", role = "search", `aria-label` = "Filter tickets"):
+        tdiv(class = "plugin-field"):
+          label(`for` = "ticketStatusFilter"): text "Status"
+          input(id = "ticketStatusFilter", `type` = "text", placeholder = "Any open status",
+                value = cstring(state.ticketStatusFilter), maxlength = "100"):
+            proc oninput(event: Event, node: VNode) = state.ticketStatusFilter = $node.value
+        tdiv(class = "plugin-field"):
+          label(`for` = "ticketProjectFilter"): text "Project"
+          input(id = "ticketProjectFilter", `type` = "text", placeholder = "Any, or a key like SUP",
+                value = cstring(state.ticketProjectFilter), maxlength = "20"):
+            proc oninput(event: Event, node: VNode) = state.ticketProjectFilter = $node.value
+        button(class = "secondary-action", `type` = "submit", disabled = state.ticketQueueBusy):
+          text "Apply"
+        proc onsubmit(event: Event, node: VNode) =
+          event.preventDefault()
+          discard refreshTicketQueue(state)
+      if state.ticketQueueError.len > 0:
+        p(class = "operation-error", role = "alert"): text state.ticketQueueError
+      elif state.ticketQueueLoaded and state.ticketQueue.tickets.len == 0:
+        p(class = "tasks-empty"): text "No open tickets for you or unassigned in your service-desk projects."
+      if state.ticketQueue.tickets.len > 0:
+        ul(class = "ticket-list", `aria-label` = "Tickets"):
+          li(class = "ticket-list-head", `aria-hidden` = "true"):
+            span: text "Key"
+            span: text "Summary"
+            span: text "Status"
+            span: text "Assignee"
+            span: text ""
+          for row in state.ticketQueue.tickets:
+            renderTicketRow(state, row)
+      if state.ticketQueue.truncated:
+        p(class = "tasks-note"): text "Showing the newest 25. Filter by status or project to see others."

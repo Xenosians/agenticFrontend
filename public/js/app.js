@@ -2,11 +2,11 @@
 var framePtr = null;
 var excHandler = 0;
 var lastJSError = null;
-var NTI603986063 = {size: 0, kind: 17, base: null, node: null, finalizer: null};
+var NTI603986064 = {size: 0, kind: 17, base: null, node: null, finalizer: null};
 var NTI2248147198 = {size: 0, kind: 18, base: null, node: null, finalizer: null};
-var NTI603986041 = {size: 0, kind: 17, base: null, node: null, finalizer: null};
+var NTI603986042 = {size: 0, kind: 17, base: null, node: null, finalizer: null};
 var NTI3254779994 = {size: 0, kind: 18, base: null, node: null, finalizer: null};
-var NTI603986011 = {size: 0, kind: 17, base: null, node: null, finalizer: null};
+var NTI603986012 = {size: 0, kind: 17, base: null, node: null, finalizer: null};
 var NTI3238002873 = {size: 0, kind: 18, base: null, node: null, finalizer: null};
 var NTI2617245703 = {size: 0, kind: 18, base: null, node: null, finalizer: null};
 var NTI3321888814 = {size: 0, kind: 18, base: null, node: null, finalizer: null};
@@ -21,11 +21,11 @@ var NTI3271557430 = {size: 0, kind: 24, base: null, node: null, finalizer: null}
 var NTI3271557282 = {size: 0, kind: 18, base: null, node: null, finalizer: null};
 var NTI3271557279 = {size: 0, kind: 24, base: null, node: null, finalizer: null};
 var NTI3271557276 = {size: 0, kind: 18, base: null, node: null, finalizer: null};
-var NTI603985929 = {size: 0, kind: 17, base: null, node: null, finalizer: null};
+var NTI603985930 = {size: 0, kind: 17, base: null, node: null, finalizer: null};
 var NTI2617245701 = {size: 0, kind: 14, base: null, node: null, finalizer: null};
 var NTI2617245700 = {size: 0, kind: 14, base: null, node: null, finalizer: null};
 var NTI2617245702 = {size: 0, kind: 18, base: null, node: null, finalizer: null};
-var NTI603985901 = {size: 0, kind: 17, base: null, node: null, finalizer: null};
+var NTI603985902 = {size: 0, kind: 17, base: null, node: null, finalizer: null};
 var NTI3238003219 = {size: 0, kind: 24, base: null, node: null, finalizer: null};
 var NTI3271557250 = {size: 0, kind: 24, base: null, node: null, finalizer: null};
 var NTI3271558548 = {size: 0, kind: 24, base: null, node: null, finalizer: null};
@@ -36,22 +36,22 @@ var NTI3271557128 = {size: 0, kind: 24, base: null, node: null, finalizer: null}
 var NTI3271557126 = {size: 0, kind: 18, base: null, node: null, finalizer: null};
 var NTI3506438153 = {size: 0,kind: 25,base: null,node: null,finalizer: null};
 var NTI3506438154 = {size: 0,kind: 25,base: null,node: null,finalizer: null};
-var NTI603985866 = {size: 0, kind: 17, base: null, node: null, finalizer: null};
-var NTI603985796 = {size: 0, kind: 17, base: null, node: null, finalizer: null};
+var NTI603985867 = {size: 0, kind: 17, base: null, node: null, finalizer: null};
+var NTI603985797 = {size: 0, kind: 17, base: null, node: null, finalizer: null};
 var NTI1677721710 = {size: 0, kind: 24, base: null, node: null, finalizer: null};
-var NTI603985772 = {size: 0, kind: 17, base: null, node: null, finalizer: null};
+var NTI603985773 = {size: 0, kind: 17, base: null, node: null, finalizer: null};
 var NTI1677721796 = {size: 0, kind: 24, base: null, node: null, finalizer: null};
-var NTI603985746 = {size: 0, kind: 17, base: null, node: null, finalizer: null};
-var NTI603985702 = {size: 0, kind: 17, base: null, node: null, finalizer: null};
-var NTI603985674 = {size: 0, kind: 17, base: null, node: null, finalizer: null};
+var NTI603985747 = {size: 0, kind: 17, base: null, node: null, finalizer: null};
+var NTI603985703 = {size: 0, kind: 17, base: null, node: null, finalizer: null};
+var NTI603985675 = {size: 0, kind: 17, base: null, node: null, finalizer: null};
 var NTI2483027971 = {size: 0, kind: 17, base: null, node: null, finalizer: null};
 var NTI2483028487 = {size: 0, kind: 18, base: null, node: null, finalizer: null};
 var NTI2399141965 = {size: 0, kind: 18, base: null, node: null, finalizer: null};
-var NTI603985631 = {size: 0, kind: 17, base: null, node: null, finalizer: null};
-var NTI603985596 = {size: 0, kind: 17, base: null, node: null, finalizer: null};
+var NTI603985632 = {size: 0, kind: 17, base: null, node: null, finalizer: null};
+var NTI603985597 = {size: 0, kind: 17, base: null, node: null, finalizer: null};
 var NTI3590324309 = {size: 0, kind: 18, base: null, node: null, finalizer: null};
-var NTI603985569 = {size: 0, kind: 17, base: null, node: null, finalizer: null};
-var NTI603985541 = {size: 0, kind: 17, base: null, node: null, finalizer: null};
+var NTI603985570 = {size: 0, kind: 17, base: null, node: null, finalizer: null};
+var NTI603985542 = {size: 0, kind: 17, base: null, node: null, finalizer: null};
 var NTI603985497 = {size: 0, kind: 17, base: null, node: null, finalizer: null};
 var NTI603985461 = {size: 0, kind: 17, base: null, node: null, finalizer: null};
 var NTI603985426 = {size: 0, kind: 17, base: null, node: null, finalizer: null};
@@ -4289,27 +4289,27 @@ NTI603985461.base = NTI33555179;
 var NNI603985497 = {kind: 1, offset: "state0", len: 0, typ: NTI1476395030, name: "state0", sons: null};
 NTI603985497.node = NNI603985497;
 NTI603985497.base = NTI33555179;
-var NNI603985541 = {kind: 2, len: 3, offset: 0, typ: null, name: null, sons: [{kind: 1, offset: "state0", len: 0, typ: NTI1476395030, name: "state0", sons: null}, 
+var NNI603985542 = {kind: 2, len: 3, offset: 0, typ: null, name: null, sons: [{kind: 1, offset: "state0", len: 0, typ: NTI1476395030, name: "state0", sons: null}, 
 {kind: 1, offset: "open1", len: 0, typ: NTI33554466, name: "open1", sons: null}, 
 {kind: 1, offset: "row2", len: 0, typ: NTI1761607683, name: "row2", sons: null}]};
-NTI603985541.node = NNI603985541;
-NTI603985541.base = NTI33555179;
-var NNI603985569 = {kind: 2, len: 2, offset: 0, typ: null, name: null, sons: [{kind: 1, offset: "state0", len: 0, typ: NTI1476395030, name: "state0", sons: null}, 
+NTI603985542.node = NNI603985542;
+NTI603985542.base = NTI33555179;
+var NNI603985570 = {kind: 2, len: 2, offset: 0, typ: null, name: null, sons: [{kind: 1, offset: "state0", len: 0, typ: NTI1476395030, name: "state0", sons: null}, 
 {kind: 1, offset: "row1", len: 0, typ: NTI1761607683, name: "row1", sons: null}]};
-NTI603985569.node = NNI603985569;
-NTI603985569.base = NTI33555179;
+NTI603985570.node = NNI603985570;
+NTI603985570.base = NTI33555179;
 var NNI3590324309 = {kind: 2, len: 2, offset: 0, typ: null, name: null, sons: [{kind: 1, offset: "Field0", len: 0, typ: NTI33554449, name: "Field0", sons: null}, 
 {kind: 1, offset: "Field1", len: 0, typ: NTI33554449, name: "Field1", sons: null}]};
 NTI3590324309.node = NNI3590324309;
-var NNI603985596 = {kind: 1, offset: "state0", len: 0, typ: NTI1476395030, name: "state0", sons: null};
-NTI603985596.node = NNI603985596;
-NTI603985596.base = NTI33555179;
-var NNI603985631 = {kind: 2, len: 4, offset: 0, typ: null, name: null, sons: [{kind: 1, offset: "state0", len: 0, typ: NTI1476395030, name: "state0", sons: null}, 
+var NNI603985597 = {kind: 1, offset: "state0", len: 0, typ: NTI1476395030, name: "state0", sons: null};
+NTI603985597.node = NNI603985597;
+NTI603985597.base = NTI33555179;
+var NNI603985632 = {kind: 2, len: 4, offset: 0, typ: null, name: null, sons: [{kind: 1, offset: "state0", len: 0, typ: NTI1476395030, name: "state0", sons: null}, 
 {kind: 1, offset: "submissionSession1", len: 0, typ: NTI33554449, name: "submissionSession1", sons: null}, 
 {kind: 1, offset: "submissionChat2", len: 0, typ: NTI33554449, name: "submissionChat2", sons: null}, 
 {kind: 1, offset: "submissionEpoch3", len: 0, typ: NTI33554435, name: "submissionEpoch3", sons: null}]};
-NTI603985631.node = NNI603985631;
-NTI603985631.base = NTI33555179;
+NTI603985632.node = NNI603985632;
+NTI603985632.base = NTI33555179;
 var NNI2399141965 = {kind: 2, len: 2, offset: 0, typ: null, name: null, sons: [{kind: 1, offset: "Field0", len: 0, typ: NTI33554449, name: "Field0", sons: null}, 
 {kind: 1, offset: "Field1", len: 0, typ: NTI1493172228, name: "Field1", sons: null}]};
 NTI2399141965.node = NNI2399141965;
@@ -4319,29 +4319,29 @@ NTI2483028487.node = NNI2483028487;
 var NNI2483027971 = {kind: 2, len: 0, offset: 0, typ: null, name: null, sons: []};
 NTI2483027971.node = NNI2483027971;
 NTI2483027971.base = NTI134217746;
-var NNI603985674 = {kind: 1, offset: "state0", len: 0, typ: NTI1476395030, name: "state0", sons: null};
-NTI603985674.node = NNI603985674;
-NTI603985674.base = NTI33555179;
-var NNI603985702 = {kind: 1, offset: "state0", len: 0, typ: NTI1476395030, name: "state0", sons: null};
-NTI603985702.node = NNI603985702;
-NTI603985702.base = NTI33555179;
-var NNI603985746 = {kind: 2, len: 2, offset: 0, typ: null, name: null, sons: [{kind: 1, offset: "state0", len: 0, typ: NTI1476395030, name: "state0", sons: null}, 
+var NNI603985675 = {kind: 1, offset: "state0", len: 0, typ: NTI1476395030, name: "state0", sons: null};
+NTI603985675.node = NNI603985675;
+NTI603985675.base = NTI33555179;
+var NNI603985703 = {kind: 1, offset: "state0", len: 0, typ: NTI1476395030, name: "state0", sons: null};
+NTI603985703.node = NNI603985703;
+NTI603985703.base = NTI33555179;
+var NNI603985747 = {kind: 2, len: 2, offset: 0, typ: null, name: null, sons: [{kind: 1, offset: "state0", len: 0, typ: NTI1476395030, name: "state0", sons: null}, 
 {kind: 1, offset: "step1", len: 0, typ: NTI1677721603, name: "step1", sons: null}]};
-NTI603985746.node = NNI603985746;
-NTI603985746.base = NTI33555179;
+NTI603985747.node = NNI603985747;
+NTI603985747.base = NTI33555179;
 NTI1677721796.base = NTI1677721603;
-var NNI603985772 = {kind: 2, len: 2, offset: 0, typ: null, name: null, sons: [{kind: 1, offset: "state0", len: 0, typ: NTI1476395030, name: "state0", sons: null}, 
+var NNI603985773 = {kind: 2, len: 2, offset: 0, typ: null, name: null, sons: [{kind: 1, offset: "state0", len: 0, typ: NTI1476395030, name: "state0", sons: null}, 
 {kind: 1, offset: "fieldName1", len: 0, typ: NTI33554449, name: "fieldName1", sons: null}]};
-NTI603985772.node = NNI603985772;
-NTI603985772.base = NTI33555179;
+NTI603985773.node = NNI603985773;
+NTI603985773.base = NTI33555179;
 NTI1677721710.base = NTI1677721603;
-var NNI603985796 = {kind: 1, offset: "state0", len: 0, typ: NTI1476395030, name: "state0", sons: null};
-NTI603985796.node = NNI603985796;
-NTI603985796.base = NTI33555179;
-var NNI603985866 = {kind: 2, len: 2, offset: 0, typ: null, name: null, sons: [{kind: 1, offset: "openServices0", len: 0, typ: NTI3506438154, name: "openServices0", sons: null}, 
+var NNI603985797 = {kind: 1, offset: "state0", len: 0, typ: NTI1476395030, name: "state0", sons: null};
+NTI603985797.node = NNI603985797;
+NTI603985797.base = NTI33555179;
+var NNI603985867 = {kind: 2, len: 2, offset: 0, typ: null, name: null, sons: [{kind: 1, offset: "openServices0", len: 0, typ: NTI3506438154, name: "openServices0", sons: null}, 
 {kind: 1, offset: "openView1", len: 0, typ: NTI3506438153, name: "openView1", sons: null}]};
-NTI603985866.node = NNI603985866;
-NTI603985866.base = NTI33555179;
+NTI603985867.node = NNI603985867;
+NTI603985867.base = NTI33555179;
 var NNI3271557123 = {kind: 2, len: 2, offset: 0, typ: null, name: null, sons: [{kind: 1, offset: "Field0", len: 0, typ: NTI33554435, name: "Field0", sons: null}, 
 {kind: 1, offset: "Field1", len: 0, typ: NTI33554435, name: "Field1", sons: null}]};
 NTI3271557123.node = NNI3271557123;
@@ -4361,9 +4361,9 @@ var NNI3271558547 = {kind: 2, len: 4, offset: 0, typ: null, name: null, sons: [{
 NTI3271558547.node = NNI3271558547;
 NTI3271557250.base = NTI3271557123;
 NTI3238003219.base = NTI33554449;
-var NNI603985901 = {kind: 1, offset: "drawn3d0", len: 0, typ: NTI33554466, name: "drawn3d0", sons: null};
-NTI603985901.node = NNI603985901;
-NTI603985901.base = NTI33555179;
+var NNI603985902 = {kind: 1, offset: "drawn3d0", len: 0, typ: NTI33554466, name: "drawn3d0", sons: null};
+NTI603985902.node = NNI603985902;
+NTI603985902.base = NTI33555179;
 var NNI2617245700 = {kind: 2, offset: 0, typ: null, name: null, len: 8, sons: {"0": {kind: 1, offset: 0, typ: NTI2617245700, name: "rpIdle", len: 0, sons: null}, 
 "1": {kind: 1, offset: 1, typ: NTI2617245700, name: "rpTyping", len: 0, sons: null}, 
 "2": {kind: 1, offset: 2, typ: NTI2617245700, name: "rpPondering", len: 0, sons: null}, 
@@ -4386,11 +4386,11 @@ var NNI2617245702 = {kind: 2, len: 5, offset: 0, typ: null, name: null, sons: [{
 {kind: 1, offset: "screen", len: 0, typ: NTI2617245701, name: "screen", sons: null}, 
 {kind: 1, offset: "visiting", len: 0, typ: NTI33554449, name: "visiting", sons: null}]};
 NTI2617245702.node = NNI2617245702;
-var NNI603985929 = {kind: 2, len: 3, offset: 0, typ: null, name: null, sons: [{kind: 1, offset: "stationAgent0", len: 0, typ: NTI33554449, name: "stationAgent0", sons: null}, 
+var NNI603985930 = {kind: 2, len: 3, offset: 0, typ: null, name: null, sons: [{kind: 1, offset: "stationAgent0", len: 0, typ: NTI33554449, name: "stationAgent0", sons: null}, 
 {kind: 1, offset: "floor1", len: 0, typ: NTI3271557126, name: "floor1", sons: null}, 
 {kind: 1, offset: "goal2", len: 0, typ: NTI3271557123, name: "goal2", sons: null}]};
-NTI603985929.node = NNI603985929;
-NTI603985929.base = NTI33555179;
+NTI603985930.node = NNI603985930;
+NTI603985930.base = NTI33555179;
 var NNI3271557282 = {kind: 2, len: 3, offset: 0, typ: null, name: null, sons: [{kind: 1, offset: "Field0", len: 0, typ: NTI1325400067, name: "Field0", sons: null}, 
 {kind: 1, offset: "Field1", len: 0, typ: NTI3271557123, name: "Field1", sons: null}, 
 {kind: 1, offset: "Field2", len: 0, typ: NTI3271557123, name: "Field2", sons: null}]};
@@ -4433,21 +4433,21 @@ var NNI3238002873 = {kind: 2, len: 3, offset: 0, typ: null, name: null, sons: [{
 {kind: 1, offset: "Field1", len: 0, typ: NTI33554449, name: "Field1", sons: null}, 
 {kind: 1, offset: "Field2", len: 0, typ: NTI33554435, name: "Field2", sons: null}]};
 NTI3238002873.node = NNI3238002873;
-var NNI603986011 = {kind: 1, offset: "state0", len: 0, typ: NTI1476395030, name: "state0", sons: null};
-NTI603986011.node = NNI603986011;
-NTI603986011.base = NTI33555179;
+var NNI603986012 = {kind: 1, offset: "state0", len: 0, typ: NTI1476395030, name: "state0", sons: null};
+NTI603986012.node = NNI603986012;
+NTI603986012.base = NTI33555179;
 var NNI3254779994 = {kind: 2, len: 2, offset: 0, typ: null, name: null, sons: [{kind: 1, offset: "Field0", len: 0, typ: NTI33554449, name: "Field0", sons: null}, 
 {kind: 1, offset: "Field1", len: 0, typ: NTI1493172228, name: "Field1", sons: null}]};
 NTI3254779994.node = NNI3254779994;
-var NNI603986041 = {kind: 1, offset: "state0", len: 0, typ: NTI1476395030, name: "state0", sons: null};
-NTI603986041.node = NNI603986041;
-NTI603986041.base = NTI33555179;
+var NNI603986042 = {kind: 1, offset: "state0", len: 0, typ: NTI1476395030, name: "state0", sons: null};
+NTI603986042.node = NNI603986042;
+NTI603986042.base = NTI33555179;
 var NNI2248147198 = {kind: 2, len: 2, offset: 0, typ: null, name: null, sons: [{kind: 1, offset: "Field0", len: 0, typ: NTI33554449, name: "Field0", sons: null}, 
 {kind: 1, offset: "Field1", len: 0, typ: NTI1493172228, name: "Field1", sons: null}]};
 NTI2248147198.node = NNI2248147198;
-var NNI603986063 = {kind: 1, offset: "state0", len: 0, typ: NTI1476395030, name: "state0", sons: null};
-NTI603986063.node = NNI603986063;
-NTI603986063.base = NTI33555179;
+var NNI603986064 = {kind: 1, offset: "state0", len: 0, typ: NTI1476395030, name: "state0", sons: null};
+NTI603986064.node = NNI603986064;
+NTI603986064.base = NTI33555179;
 
 function makeNimstrLit(c_p0) {
       var result = [];
@@ -61490,25 +61490,25 @@ function renderLearningPanel__componentsZlearning_u293(state_p0) {
 
 }
 
-function HEX3Aanonymous__componentsZtasks_u109(event_p0, node_p1) {
+function HEX3Aanonymous__componentsZtasks_u110(event_p0, node_p1) {
     (refreshTicketQueue__appZwork95bridge_u59(this.state0));
 
   
 }
 
-function HEX3Aanonymous__componentsZtasks_u112(event_p0, node_p1) {
+function HEX3Aanonymous__componentsZtasks_u113(event_p0, node_p1) {
     this.state0.ticketStatusFilter = nimCopy(null, cstrToNimstr(value__pkgZkaraxZvdom_u474(node_p1)), NTI33554449);
 
   
 }
 
-function HEX3Aanonymous__componentsZtasks_u115(event_p0, node_p1) {
+function HEX3Aanonymous__componentsZtasks_u116(event_p0, node_p1) {
     this.state0.ticketProjectFilter = nimCopy(null, cstrToNimstr(value__pkgZkaraxZvdom_u474(node_p1)), NTI33554449);
 
   
 }
 
-function HEX3Aanonymous__componentsZtasks_u118(event_p0, node_p1) {
+function HEX3Aanonymous__componentsZtasks_u119(event_p0, node_p1) {
     event_p0.preventDefault();
     (refreshTicketQueue__appZwork95bridge_u59(this.state0));
 
@@ -61728,7 +61728,7 @@ async function submitBackendJob__appZbackend95bridge_u211(state_p0, message_p1, 
 
   BeforeRet: {
     var HEX3Aenv_603988588 = null;
-    HEX3Aenv_603988588 = {m_type: NTI603985631, state0: null, submissionSession1: [], submissionChat2: [], submissionEpoch3: 0};
+    HEX3Aenv_603988588 = {m_type: NTI603985632, state0: null, submissionSession1: [], submissionChat2: [], submissionEpoch3: 0};
     HEX3Aenv_603988588.state0 = state_p0;
     if (!(HEX3Aenv_603988588.state0.auth.authenticated)) {
     showToast__appZstate_u770(HEX3Aenv_603988588.state0, [83,105,103,110,32,105,110,32,98,101,102,111,114,101,32,115,117,98,109,105,116,116,105,110,103,32,97,32,114,101,113,117,101,115,116,46]);
@@ -61975,7 +61975,7 @@ function renderWorkPlan__componentsZtasks_u15(state_p0, key_p1) {
   var result_3590324242 = null;
 
     var HEX3Aenv_603988549 = null;
-    HEX3Aenv_603988549 = {m_type: NTI603985596, state0: null};
+    HEX3Aenv_603988549 = {m_type: NTI603985597, state0: null};
     HEX3Aenv_603988549.state0 = state_p0;
     var tmp_3590324243 = tree__pkgZkaraxZvdom_u969(44, []);
     tmp_3590324243.class = "work-plan";
@@ -62242,7 +62242,7 @@ function renderTicketDetail__componentsZtasks_u46(state_p0, row_p1) {
   var result_3590324273 = null;
 
     var HEX3Aenv_603988497 = null;
-    HEX3Aenv_603988497 = {m_type: NTI603985569, state0: null, row1: ({key: [], summary: [], status: [], kind: [], priority: [], assignee: [], project: [], created: []})};
+    HEX3Aenv_603988497 = {m_type: NTI603985570, state0: null, row1: ({key: [], summary: [], status: [], kind: [], priority: [], assignee: [], project: [], created: []})};
     HEX3Aenv_603988497.state0 = state_p0;
     HEX3Aenv_603988497.row1 = nimCopy(HEX3Aenv_603988497.row1, row_p1, NTI1761607683);
     var tmp_3590324274 = tree__pkgZkaraxZvdom_u969(44, []);
@@ -62316,7 +62316,7 @@ function renderTicketRow__componentsZtasks_u66(state_p0, row_p1) {
   var result_3590324293 = null;
 
     var HEX3Aenv_603988451 = null;
-    HEX3Aenv_603988451 = {m_type: NTI603985541, state0: null, open1: false, row2: ({key: [], summary: [], status: [], kind: [], priority: [], assignee: [], project: [], created: []})};
+    HEX3Aenv_603988451 = {m_type: NTI603985542, state0: null, open1: false, row2: ({key: [], summary: [], status: [], kind: [], priority: [], assignee: [], project: [], created: []})};
     HEX3Aenv_603988451.state0 = state_p0;
     HEX3Aenv_603988451.row2 = nimCopy(HEX3Aenv_603988451.row2, row_p1, NTI1761607683);
     HEX3Aenv_603988451.open1 = eqStrings(HEX3Aenv_603988451.state0.openTicketKey, HEX3Aenv_603988451.row2.key);
@@ -62407,20 +62407,22 @@ function renderTasksPanel__componentsZtasks_u82(state_p0) {
     tmp_3590324309.class = "conversation tasks-view";
     setAttr__pkgZkaraxZvdom_u772(tmp_3590324309, "aria-label", "Jira tickets");
     var tmp_3590324310 = tree__pkgZkaraxZvdom_u969(44, []);
-    tmp_3590324310.class = "page-header tasks-header";
+    tmp_3590324310.class = "developer-view tasks-page";
     var tmp_3590324311 = tree__pkgZkaraxZvdom_u969(44, []);
-    var tmp_3590324312 = tree__pkgZkaraxZvdom_u969(22, []);
-    tmp_3590324312.class = "page-title";
-    add__pkgZkaraxZvdom_u857(tmp_3590324312, text__pkgZkaraxZvdom_u1037([84,97,115,107,115]));
+    tmp_3590324311.class = "page-header tasks-header";
+    var tmp_3590324312 = tree__pkgZkaraxZvdom_u969(44, []);
+    var tmp_3590324313 = tree__pkgZkaraxZvdom_u969(22, []);
+    tmp_3590324313.class = "page-title";
+    add__pkgZkaraxZvdom_u857(tmp_3590324313, text__pkgZkaraxZvdom_u1037([84,97,115,107,115]));
+    add__pkgZkaraxZvdom_u857(tmp_3590324312, tmp_3590324313);
+    var tmp_3590324314 = tree__pkgZkaraxZvdom_u969(32, []);
+    tmp_3590324314.class = "page-description tasks-note";
+    add__pkgZkaraxZvdom_u857(tmp_3590324314, text__pkgZkaraxZvdom_u1037(makeNimstrLit("Jira tickets assigned to you and unassigned open ones in your service-desk projects, newest first.")));
+    add__pkgZkaraxZvdom_u857(tmp_3590324312, tmp_3590324314);
     add__pkgZkaraxZvdom_u857(tmp_3590324311, tmp_3590324312);
-    var tmp_3590324313 = tree__pkgZkaraxZvdom_u969(32, []);
-    tmp_3590324313.class = "page-description tasks-note";
-    add__pkgZkaraxZvdom_u857(tmp_3590324313, text__pkgZkaraxZvdom_u1037(makeNimstrLit("Jira tickets assigned to you and unassigned open ones in your service-desk projects, newest first.")));
-    add__pkgZkaraxZvdom_u857(tmp_3590324311, tmp_3590324313);
-    add__pkgZkaraxZvdom_u857(tmp_3590324310, tmp_3590324311);
-    var tmp_3590324314 = tree__pkgZkaraxZvdom_u969(195, []);
-    tmp_3590324314.class = "secondary-action";
-    setAttr__pkgZkaraxZvdom_u817(tmp_3590324314, "disabled", HEX3Aenv_603988408.state0.ticketQueueBusy);
+    var tmp_3590324315 = tree__pkgZkaraxZvdom_u969(195, []);
+    tmp_3590324315.class = "secondary-action";
+    setAttr__pkgZkaraxZvdom_u817(tmp_3590324315, "disabled", HEX3Aenv_603988408.state0.ticketQueueBusy);
     if (HEX3Aenv_603988408.state0.ticketQueueBusy) {
     Temporary1 = [76,111,97,100,105,110,103,226,128,166];
     }
@@ -62428,105 +62430,105 @@ function renderTasksPanel__componentsZtasks_u82(state_p0) {
     Temporary1 = [82,101,102,114,101,115,104];
     }
     
-    add__pkgZkaraxZvdom_u857(tmp_3590324314, text__pkgZkaraxZvdom_u1037(Temporary1));
-    Temporary2 = HEX3Aanonymous__componentsZtasks_u109.bind(HEX3Aenv_603988408); Temporary2.ClP_0 = HEX3Aanonymous__componentsZtasks_u109; Temporary2.ClE_0 = HEX3Aenv_603988408;
-    addEventHandler__pkgZkaraxZkarax_u1975(tmp_3590324314, 0, Temporary2, kxi__);
-    add__pkgZkaraxZvdom_u857(tmp_3590324310, tmp_3590324314);
-    add__pkgZkaraxZvdom_u857(tmp_3590324309, tmp_3590324310);
-    var tmp_3590324315 = tree__pkgZkaraxZvdom_u969(190, []);
-    tmp_3590324315.class = "tasks-filters";
-    setAttr__pkgZkaraxZvdom_u772(tmp_3590324315, "role", "search");
-    setAttr__pkgZkaraxZvdom_u772(tmp_3590324315, "aria-label", "Filter tickets");
-    var tmp_3590324316 = tree__pkgZkaraxZvdom_u969(44, []);
-    tmp_3590324316.class = "plugin-field";
-    var tmp_3590324317 = tree__pkgZkaraxZvdom_u969(193, []);
-    setAttr__pkgZkaraxZvdom_u772(tmp_3590324317, "for", "ticketStatusFilter");
-    add__pkgZkaraxZvdom_u857(tmp_3590324317, text__pkgZkaraxZvdom_u1037([83,116,97,116,117,115]));
+    add__pkgZkaraxZvdom_u857(tmp_3590324315, text__pkgZkaraxZvdom_u1037(Temporary1));
+    Temporary2 = HEX3Aanonymous__componentsZtasks_u110.bind(HEX3Aenv_603988408); Temporary2.ClP_0 = HEX3Aanonymous__componentsZtasks_u110; Temporary2.ClE_0 = HEX3Aenv_603988408;
+    addEventHandler__pkgZkaraxZkarax_u1975(tmp_3590324315, 0, Temporary2, kxi__);
+    add__pkgZkaraxZvdom_u857(tmp_3590324311, tmp_3590324315);
+    add__pkgZkaraxZvdom_u857(tmp_3590324310, tmp_3590324311);
+    var tmp_3590324316 = tree__pkgZkaraxZvdom_u969(190, []);
+    tmp_3590324316.class = "tasks-filters";
+    setAttr__pkgZkaraxZvdom_u772(tmp_3590324316, "role", "search");
+    setAttr__pkgZkaraxZvdom_u772(tmp_3590324316, "aria-label", "Filter tickets");
+    var tmp_3590324317 = tree__pkgZkaraxZvdom_u969(44, []);
+    tmp_3590324317.class = "plugin-field";
+    var tmp_3590324318 = tree__pkgZkaraxZvdom_u969(193, []);
+    setAttr__pkgZkaraxZvdom_u772(tmp_3590324318, "for", "ticketStatusFilter");
+    add__pkgZkaraxZvdom_u857(tmp_3590324318, text__pkgZkaraxZvdom_u1037([83,116,97,116,117,115]));
+    add__pkgZkaraxZvdom_u857(tmp_3590324317, tmp_3590324318);
+    var tmp_3590324319 = tree__pkgZkaraxZvdom_u969(194, []);
+    tmp_3590324319.id = "ticketStatusFilter";
+    setAttr__pkgZkaraxZvdom_u772(tmp_3590324319, "type", "text");
+    setAttr__pkgZkaraxZvdom_u772(tmp_3590324319, "placeholder", "Any open status");
+    valueHEX3D__pkgZkaraxZvdom_u477(tmp_3590324319, toJSStr(HEX3Aenv_603988408.state0.ticketStatusFilter));
+    setAttr__pkgZkaraxZvdom_u772(tmp_3590324319, "value", toJSStr(HEX3Aenv_603988408.state0.ticketStatusFilter));
+    setAttr__pkgZkaraxZvdom_u772(tmp_3590324319, "maxlength", "100");
+    Temporary3 = HEX3Aanonymous__componentsZtasks_u113.bind(HEX3Aenv_603988408); Temporary3.ClP_0 = HEX3Aanonymous__componentsZtasks_u113; Temporary3.ClE_0 = HEX3Aenv_603988408;
+    addEventHandler__pkgZkaraxZkarax_u1975(tmp_3590324319, 25, Temporary3, kxi__);
+    add__pkgZkaraxZvdom_u857(tmp_3590324317, tmp_3590324319);
     add__pkgZkaraxZvdom_u857(tmp_3590324316, tmp_3590324317);
-    var tmp_3590324318 = tree__pkgZkaraxZvdom_u969(194, []);
-    tmp_3590324318.id = "ticketStatusFilter";
-    setAttr__pkgZkaraxZvdom_u772(tmp_3590324318, "type", "text");
-    setAttr__pkgZkaraxZvdom_u772(tmp_3590324318, "placeholder", "Any open status");
-    valueHEX3D__pkgZkaraxZvdom_u477(tmp_3590324318, toJSStr(HEX3Aenv_603988408.state0.ticketStatusFilter));
-    setAttr__pkgZkaraxZvdom_u772(tmp_3590324318, "value", toJSStr(HEX3Aenv_603988408.state0.ticketStatusFilter));
-    setAttr__pkgZkaraxZvdom_u772(tmp_3590324318, "maxlength", "100");
-    Temporary3 = HEX3Aanonymous__componentsZtasks_u112.bind(HEX3Aenv_603988408); Temporary3.ClP_0 = HEX3Aanonymous__componentsZtasks_u112; Temporary3.ClE_0 = HEX3Aenv_603988408;
-    addEventHandler__pkgZkaraxZkarax_u1975(tmp_3590324318, 25, Temporary3, kxi__);
-    add__pkgZkaraxZvdom_u857(tmp_3590324316, tmp_3590324318);
-    add__pkgZkaraxZvdom_u857(tmp_3590324315, tmp_3590324316);
-    var tmp_3590324319 = tree__pkgZkaraxZvdom_u969(44, []);
-    tmp_3590324319.class = "plugin-field";
-    var tmp_3590324320 = tree__pkgZkaraxZvdom_u969(193, []);
-    setAttr__pkgZkaraxZvdom_u772(tmp_3590324320, "for", "ticketProjectFilter");
-    add__pkgZkaraxZvdom_u857(tmp_3590324320, text__pkgZkaraxZvdom_u1037([80,114,111,106,101,99,116]));
-    add__pkgZkaraxZvdom_u857(tmp_3590324319, tmp_3590324320);
-    var tmp_3590324321 = tree__pkgZkaraxZvdom_u969(194, []);
-    tmp_3590324321.id = "ticketProjectFilter";
-    setAttr__pkgZkaraxZvdom_u772(tmp_3590324321, "type", "text");
-    setAttr__pkgZkaraxZvdom_u772(tmp_3590324321, "placeholder", "Any, or a key like SUP");
-    valueHEX3D__pkgZkaraxZvdom_u477(tmp_3590324321, toJSStr(HEX3Aenv_603988408.state0.ticketProjectFilter));
-    setAttr__pkgZkaraxZvdom_u772(tmp_3590324321, "value", toJSStr(HEX3Aenv_603988408.state0.ticketProjectFilter));
-    setAttr__pkgZkaraxZvdom_u772(tmp_3590324321, "maxlength", "20");
-    Temporary4 = HEX3Aanonymous__componentsZtasks_u115.bind(HEX3Aenv_603988408); Temporary4.ClP_0 = HEX3Aanonymous__componentsZtasks_u115; Temporary4.ClE_0 = HEX3Aenv_603988408;
-    addEventHandler__pkgZkaraxZkarax_u1975(tmp_3590324321, 25, Temporary4, kxi__);
-    add__pkgZkaraxZvdom_u857(tmp_3590324319, tmp_3590324321);
-    add__pkgZkaraxZvdom_u857(tmp_3590324315, tmp_3590324319);
-    var tmp_3590324322 = tree__pkgZkaraxZvdom_u969(195, []);
-    tmp_3590324322.class = "secondary-action";
-    setAttr__pkgZkaraxZvdom_u772(tmp_3590324322, "type", "submit");
-    setAttr__pkgZkaraxZvdom_u817(tmp_3590324322, "disabled", HEX3Aenv_603988408.state0.ticketQueueBusy);
-    add__pkgZkaraxZvdom_u857(tmp_3590324322, text__pkgZkaraxZvdom_u1037([65,112,112,108,121]));
-    add__pkgZkaraxZvdom_u857(tmp_3590324315, tmp_3590324322);
-    Temporary5 = HEX3Aanonymous__componentsZtasks_u118.bind(HEX3Aenv_603988408); Temporary5.ClP_0 = HEX3Aanonymous__componentsZtasks_u118; Temporary5.ClE_0 = HEX3Aenv_603988408;
-    addEventHandler__pkgZkaraxZkarax_u1975(tmp_3590324315, 24, Temporary5, kxi__);
-    add__pkgZkaraxZvdom_u857(tmp_3590324309, tmp_3590324315);
+    var tmp_3590324320 = tree__pkgZkaraxZvdom_u969(44, []);
+    tmp_3590324320.class = "plugin-field";
+    var tmp_3590324321 = tree__pkgZkaraxZvdom_u969(193, []);
+    setAttr__pkgZkaraxZvdom_u772(tmp_3590324321, "for", "ticketProjectFilter");
+    add__pkgZkaraxZvdom_u857(tmp_3590324321, text__pkgZkaraxZvdom_u1037([80,114,111,106,101,99,116]));
+    add__pkgZkaraxZvdom_u857(tmp_3590324320, tmp_3590324321);
+    var tmp_3590324322 = tree__pkgZkaraxZvdom_u969(194, []);
+    tmp_3590324322.id = "ticketProjectFilter";
+    setAttr__pkgZkaraxZvdom_u772(tmp_3590324322, "type", "text");
+    setAttr__pkgZkaraxZvdom_u772(tmp_3590324322, "placeholder", "Any, or a key like SUP");
+    valueHEX3D__pkgZkaraxZvdom_u477(tmp_3590324322, toJSStr(HEX3Aenv_603988408.state0.ticketProjectFilter));
+    setAttr__pkgZkaraxZvdom_u772(tmp_3590324322, "value", toJSStr(HEX3Aenv_603988408.state0.ticketProjectFilter));
+    setAttr__pkgZkaraxZvdom_u772(tmp_3590324322, "maxlength", "20");
+    Temporary4 = HEX3Aanonymous__componentsZtasks_u116.bind(HEX3Aenv_603988408); Temporary4.ClP_0 = HEX3Aanonymous__componentsZtasks_u116; Temporary4.ClE_0 = HEX3Aenv_603988408;
+    addEventHandler__pkgZkaraxZkarax_u1975(tmp_3590324322, 25, Temporary4, kxi__);
+    add__pkgZkaraxZvdom_u857(tmp_3590324320, tmp_3590324322);
+    add__pkgZkaraxZvdom_u857(tmp_3590324316, tmp_3590324320);
+    var tmp_3590324323 = tree__pkgZkaraxZvdom_u969(195, []);
+    tmp_3590324323.class = "secondary-action";
+    setAttr__pkgZkaraxZvdom_u772(tmp_3590324323, "type", "submit");
+    setAttr__pkgZkaraxZvdom_u817(tmp_3590324323, "disabled", HEX3Aenv_603988408.state0.ticketQueueBusy);
+    add__pkgZkaraxZvdom_u857(tmp_3590324323, text__pkgZkaraxZvdom_u1037([65,112,112,108,121]));
+    add__pkgZkaraxZvdom_u857(tmp_3590324316, tmp_3590324323);
+    Temporary5 = HEX3Aanonymous__componentsZtasks_u119.bind(HEX3Aenv_603988408); Temporary5.ClP_0 = HEX3Aanonymous__componentsZtasks_u119; Temporary5.ClE_0 = HEX3Aenv_603988408;
+    addEventHandler__pkgZkaraxZkarax_u1975(tmp_3590324316, 24, Temporary5, kxi__);
+    add__pkgZkaraxZvdom_u857(tmp_3590324310, tmp_3590324316);
     if ((0 < (HEX3Aenv_603988408.state0.ticketQueueError).length)) {
-    var tmp_3590324323 = tree__pkgZkaraxZvdom_u969(32, []);
-    tmp_3590324323.class = "operation-error";
-    setAttr__pkgZkaraxZvdom_u772(tmp_3590324323, "role", "alert");
-    add__pkgZkaraxZvdom_u857(tmp_3590324323, text__pkgZkaraxZvdom_u1037(HEX3Aenv_603988408.state0.ticketQueueError));
-    add__pkgZkaraxZvdom_u857(tmp_3590324309, tmp_3590324323);
+    var tmp_3590324324 = tree__pkgZkaraxZvdom_u969(32, []);
+    tmp_3590324324.class = "operation-error";
+    setAttr__pkgZkaraxZvdom_u772(tmp_3590324324, "role", "alert");
+    add__pkgZkaraxZvdom_u857(tmp_3590324324, text__pkgZkaraxZvdom_u1037(HEX3Aenv_603988408.state0.ticketQueueError));
+    add__pkgZkaraxZvdom_u857(tmp_3590324310, tmp_3590324324);
     }
     else {
     if ((HEX3Aenv_603988408.state0.ticketQueueLoaded && ((HEX3Aenv_603988408.state0.ticketQueue.tickets).length == 0))) {
-    var tmp_3590324324 = tree__pkgZkaraxZvdom_u969(32, []);
-    tmp_3590324324.class = "tasks-empty";
-    add__pkgZkaraxZvdom_u857(tmp_3590324324, text__pkgZkaraxZvdom_u1037(makeNimstrLit("No open tickets for you or unassigned in your service-desk projects.")));
-    add__pkgZkaraxZvdom_u857(tmp_3590324309, tmp_3590324324);
+    var tmp_3590324325 = tree__pkgZkaraxZvdom_u969(32, []);
+    tmp_3590324325.class = "tasks-empty";
+    add__pkgZkaraxZvdom_u857(tmp_3590324325, text__pkgZkaraxZvdom_u1037(makeNimstrLit("No open tickets for you or unassigned in your service-desk projects.")));
+    add__pkgZkaraxZvdom_u857(tmp_3590324310, tmp_3590324325);
     }
     }
     if ((0 < (HEX3Aenv_603988408.state0.ticketQueue.tickets).length)) {
-    var tmp_3590324325 = tree__pkgZkaraxZvdom_u969(37, []);
-    tmp_3590324325.class = "ticket-list";
-    setAttr__pkgZkaraxZvdom_u772(tmp_3590324325, "aria-label", "Tickets");
-    var tmp_3590324326 = tree__pkgZkaraxZvdom_u969(38, []);
-    tmp_3590324326.class = "ticket-list-head";
-    setAttr__pkgZkaraxZvdom_u772(tmp_3590324326, "aria-hidden", "true");
-    var tmp_3590324327 = tree__pkgZkaraxZvdom_u969(71, []);
-    add__pkgZkaraxZvdom_u857(tmp_3590324327, text__pkgZkaraxZvdom_u1037([75,101,121]));
-    add__pkgZkaraxZvdom_u857(tmp_3590324326, tmp_3590324327);
+    var tmp_3590324326 = tree__pkgZkaraxZvdom_u969(37, []);
+    tmp_3590324326.class = "ticket-list";
+    setAttr__pkgZkaraxZvdom_u772(tmp_3590324326, "aria-label", "Tickets");
+    var tmp_3590324327 = tree__pkgZkaraxZvdom_u969(38, []);
+    tmp_3590324327.class = "ticket-list-head";
+    setAttr__pkgZkaraxZvdom_u772(tmp_3590324327, "aria-hidden", "true");
     var tmp_3590324328 = tree__pkgZkaraxZvdom_u969(71, []);
-    add__pkgZkaraxZvdom_u857(tmp_3590324328, text__pkgZkaraxZvdom_u1037([83,117,109,109,97,114,121]));
-    add__pkgZkaraxZvdom_u857(tmp_3590324326, tmp_3590324328);
+    add__pkgZkaraxZvdom_u857(tmp_3590324328, text__pkgZkaraxZvdom_u1037([75,101,121]));
+    add__pkgZkaraxZvdom_u857(tmp_3590324327, tmp_3590324328);
     var tmp_3590324329 = tree__pkgZkaraxZvdom_u969(71, []);
-    add__pkgZkaraxZvdom_u857(tmp_3590324329, text__pkgZkaraxZvdom_u1037([83,116,97,116,117,115]));
-    add__pkgZkaraxZvdom_u857(tmp_3590324326, tmp_3590324329);
+    add__pkgZkaraxZvdom_u857(tmp_3590324329, text__pkgZkaraxZvdom_u1037([83,117,109,109,97,114,121]));
+    add__pkgZkaraxZvdom_u857(tmp_3590324327, tmp_3590324329);
     var tmp_3590324330 = tree__pkgZkaraxZvdom_u969(71, []);
-    add__pkgZkaraxZvdom_u857(tmp_3590324330, text__pkgZkaraxZvdom_u1037([65,115,115,105,103,110,101,101]));
-    add__pkgZkaraxZvdom_u857(tmp_3590324326, tmp_3590324330);
+    add__pkgZkaraxZvdom_u857(tmp_3590324330, text__pkgZkaraxZvdom_u1037([83,116,97,116,117,115]));
+    add__pkgZkaraxZvdom_u857(tmp_3590324327, tmp_3590324330);
     var tmp_3590324331 = tree__pkgZkaraxZvdom_u969(71, []);
-    add__pkgZkaraxZvdom_u857(tmp_3590324331, text__pkgZkaraxZvdom_u1037([]));
-    add__pkgZkaraxZvdom_u857(tmp_3590324326, tmp_3590324331);
-    add__pkgZkaraxZvdom_u857(tmp_3590324325, tmp_3590324326);
+    add__pkgZkaraxZvdom_u857(tmp_3590324331, text__pkgZkaraxZvdom_u1037([65,115,115,105,103,110,101,101]));
+    add__pkgZkaraxZvdom_u857(tmp_3590324327, tmp_3590324331);
+    var tmp_3590324332 = tree__pkgZkaraxZvdom_u969(71, []);
+    add__pkgZkaraxZvdom_u857(tmp_3590324332, text__pkgZkaraxZvdom_u1037([]));
+    add__pkgZkaraxZvdom_u857(tmp_3590324327, tmp_3590324332);
+    add__pkgZkaraxZvdom_u857(tmp_3590324326, tmp_3590324327);
     Label6: {
-      var row_3590324373 = ({key: [], summary: [], status: [], kind: [], priority: [], assignee: [], project: [], created: []});
+      var row_3590324374 = ({key: [], summary: [], status: [], kind: [], priority: [], assignee: [], project: [], created: []});
       var i_603988443 = 0;
       var L_603988444 = (HEX3Aenv_603988408.state0.ticketQueue.tickets).length;
       Label7: {
           Label8: while (true) {
           if (!(i_603988443 < L_603988444)) break Label8;
-            row_3590324373 = HEX3Aenv_603988408.state0.ticketQueue.tickets[chckIndx(i_603988443, 0, (HEX3Aenv_603988408.state0.ticketQueue.tickets).length - 1)];
-            add__pkgZkaraxZvdom_u857(tmp_3590324325, renderTicketRow__componentsZtasks_u66(HEX3Aenv_603988408.state0, row_3590324373));
+            row_3590324374 = HEX3Aenv_603988408.state0.ticketQueue.tickets[chckIndx(i_603988443, 0, (HEX3Aenv_603988408.state0.ticketQueue.tickets).length - 1)];
+            add__pkgZkaraxZvdom_u857(tmp_3590324326, renderTicketRow__componentsZtasks_u66(HEX3Aenv_603988408.state0, row_3590324374));
             i_603988443 += 1;
             if (!(((HEX3Aenv_603988408.state0.ticketQueue.tickets).length == L_603988444))) {
             failedAssertImpl__stdZassertions_u86(makeNimstrLit("iterators.nim(254, 11) `len(a) == L` the length of the seq changed while iterating over it"));
@@ -62535,16 +62537,17 @@ function renderTasksPanel__componentsZtasks_u82(state_p0) {
           }
       };
     };
-    add__pkgZkaraxZvdom_u857(tmp_3590324309, tmp_3590324325);
+    add__pkgZkaraxZvdom_u857(tmp_3590324310, tmp_3590324326);
     }
     
     if (HEX3Aenv_603988408.state0.ticketQueue.truncated) {
-    var tmp_3590324332 = tree__pkgZkaraxZvdom_u969(32, []);
-    tmp_3590324332.class = "tasks-note";
-    add__pkgZkaraxZvdom_u857(tmp_3590324332, text__pkgZkaraxZvdom_u1037(makeNimstrLit("Showing the newest 25. Filter by status or project to see others.")));
-    add__pkgZkaraxZvdom_u857(tmp_3590324309, tmp_3590324332);
+    var tmp_3590324333 = tree__pkgZkaraxZvdom_u969(32, []);
+    tmp_3590324333.class = "tasks-note";
+    add__pkgZkaraxZvdom_u857(tmp_3590324333, text__pkgZkaraxZvdom_u1037(makeNimstrLit("Showing the newest 25. Filter by status or project to see others.")));
+    add__pkgZkaraxZvdom_u857(tmp_3590324310, tmp_3590324333);
     }
     
+    add__pkgZkaraxZvdom_u857(tmp_3590324309, tmp_3590324310);
     result_3590324308 = tmp_3590324309;
 
   return result_3590324308;
@@ -62753,7 +62756,7 @@ function renderDraftStep__componentsZrequired95operations_u20(state_p0, step_p1,
   var result_3355443224 = null;
 
     var HEX3Aenv_603988735 = null;
-    HEX3Aenv_603988735 = {m_type: NTI603985746, state0: null, step1: ({id: [], capability: [], afterSuccessOf: [], groundedArguments: null})};
+    HEX3Aenv_603988735 = {m_type: NTI603985747, state0: null, step1: ({id: [], capability: [], afterSuccessOf: [], groundedArguments: null})};
     HEX3Aenv_603988735.state0 = state_p0;
     HEX3Aenv_603988735.step1 = nimCopy(HEX3Aenv_603988735.step1, step_p1, NTI1677721603);
     var tmp_3355443225 = tree__pkgZkaraxZvdom_u969(44, []);
@@ -62901,7 +62904,7 @@ function renderTargetInput__componentsZrequired95operations_u37(state_p0, fieldN
   var result_3355443241 = null;
 
     var HEX3Aenv_603988792 = null;
-    HEX3Aenv_603988792 = {m_type: NTI603985772, state0: null, fieldName1: []};
+    HEX3Aenv_603988792 = {m_type: NTI603985773, state0: null, fieldName1: []};
     HEX3Aenv_603988792.state0 = state_p0;
     HEX3Aenv_603988792.fieldName1 = nimCopy(null, fieldName_p1, NTI33554449);
     var tmp_3355443242 = tree__pkgZkaraxZvdom_u969(193, []);
@@ -62970,7 +62973,7 @@ function renderRequiredOperations__componentsZrequired95operations_u84(state_p0,
   var result_3355443287 = null;
 
     var HEX3Aenv_603988677 = null;
-    HEX3Aenv_603988677 = {m_type: NTI603985702, state0: null};
+    HEX3Aenv_603988677 = {m_type: NTI603985703, state0: null};
     HEX3Aenv_603988677.state0 = state_p0;
     var tmp_3355443288 = tree__pkgZkaraxZvdom_u969(44, []);
     tmp_3355443288.class = "required-operations";
@@ -63419,7 +63422,7 @@ function renderComposer__componentsZcomposer_u28(state_p0) {
   var result_3338666014 = null;
 
     var HEX3Aenv_603988637 = null;
-    HEX3Aenv_603988637 = {m_type: NTI603985674, state0: null};
+    HEX3Aenv_603988637 = {m_type: NTI603985675, state0: null};
     HEX3Aenv_603988637.state0 = state_p0;
     var jobBusy_3338666015 = backendJobBusy__componentsZcomposer_u19(HEX3Aenv_603988637.state0);
     var sendDisabled_3338666016 = (((((nsuStrip(HEX3Aenv_603988637.state0.composerDraft, true, true, ConstSet365)).length == 0) || HEX3Aenv_603988637.state0.auth.loading) || ((HEX3Aenv_603988637.state0.currentChatId).length == 0)) || jobBusy_3338666015);
@@ -64079,7 +64082,7 @@ function renderInspector__componentsZinspector_u128(state_p0) {
   var result_3523215490 = null;
 
     var HEX3Aenv_603988832 = null;
-    HEX3Aenv_603988832 = {m_type: NTI603985796, state0: null};
+    HEX3Aenv_603988832 = {m_type: NTI603985797, state0: null};
     HEX3Aenv_603988832.state0 = state_p0;
     var tmp_3523215491 = tree__pkgZkaraxZvdom_u969(20, []);
     tmp_3523215491.class = "inspector";
@@ -64231,7 +64234,7 @@ function renderStatusbar__componentsZstatusbar_u20(state_p0, openView_p1, openSe
   var result_3506438171 = null;
 
     var HEX3Aenv_603988878 = null;
-    HEX3Aenv_603988878 = {m_type: NTI603985866, openServices0: null, openView1: null};
+    HEX3Aenv_603988878 = {m_type: NTI603985867, openServices0: null, openView1: null};
     HEX3Aenv_603988878.openView1 = openView_p1;
     HEX3Aenv_603988878.openServices0 = openServices_p2;
     var tmp_3506438172 = tree__pkgZkaraxZvdom_u969(29, []);
@@ -65174,7 +65177,7 @@ function walkTo__appZworld_u248(floor_p0, start_p1, goal_p2) {
 
   BeforeRet: {
     var HEX3Aenv_603988994 = null;
-    HEX3Aenv_603988994 = {m_type: NTI603985929, stationAgent0: [], floor1: ({width: 0, height: 0, stations: []}), goal2: {Field0: 0, Field1: 0}};
+    HEX3Aenv_603988994 = {m_type: NTI603985930, stationAgent0: [], floor1: ({width: 0, height: 0, stations: []}), goal2: {Field0: 0, Field1: 0}};
     HEX3Aenv_603988994.floor1 = nimCopy(HEX3Aenv_603988994.floor1, floor_p0, NTI3271557126);
     HEX3Aenv_603988994.goal2 = nimCopy(HEX3Aenv_603988994.goal2, goal_p2, NTI3271557123);
     if ((!(inside__appZworld_u94(HEX3Aenv_603988994.floor1, HEX3Aenv_603988994.goal2)) || blocked__appZworld_u167(HEX3Aenv_603988994.floor1, start_p1))) {
@@ -65610,7 +65613,7 @@ function renderFloor__componentsZgladiators_u416(state_p0, scene_p1, drawn3d_p2)
   var result_3238003108 = null;
 
     var HEX3Aenv_603988935 = null;
-    HEX3Aenv_603988935 = {m_type: NTI603985901, drawn3d0: false};
+    HEX3Aenv_603988935 = {m_type: NTI603985902, drawn3d0: false};
     HEX3Aenv_603988935.drawn3d0 = drawn3d_p2;
     var seats_3238003109 = roomSeats__appZludus_u495(scene_p1);
     var floor_3238003110 = nimCopy(null, worldWalk_3238002719[0].floor, NTI3271557126);
@@ -66324,7 +66327,7 @@ function renderDockedChat__componentsZgladiators_u346(state_p0) {
 
   BeforeRet: {
     var HEX3Aenv_603989118 = null;
-    HEX3Aenv_603989118 = {m_type: NTI603986011, state0: null};
+    HEX3Aenv_603989118 = {m_type: NTI603986012, state0: null};
     HEX3Aenv_603989118.state0 = state_p0;
     if (!(worldChatOpen_3238002721[0])) {
     var tmp_3238003037 = tree__pkgZkaraxZvdom_u969(195, []);
@@ -66882,7 +66885,7 @@ function followSystemTheme__appZaccount95bridge_u23(state_p0) {
     var Temporary1;
 
     var HEX3Aenv_603989176 = null;
-    HEX3Aenv_603989176 = {m_type: NTI603986041, state0: null};
+    HEX3Aenv_603989176 = {m_type: NTI603986042, state0: null};
     HEX3Aenv_603989176.state0 = state_p0;
     Temporary1 = HEX3Aanonymous__appZaccount95bridge_u25.bind(HEX3Aenv_603989176); Temporary1.ClP_0 = HEX3Aanonymous__appZaccount95bridge_u25; Temporary1.ClE_0 = HEX3Aenv_603989176;
     (cb => window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => cb()))(Temporary1);
@@ -67129,7 +67132,7 @@ function installDashboardMenu__componentsZsidebar_u188(state_p0) {
 
   BeforeRet: {
     var HEX3Aenv_603989212 = null;
-    HEX3Aenv_603989212 = {m_type: NTI603986063, state0: null};
+    HEX3Aenv_603989212 = {m_type: NTI603986064, state0: null};
     HEX3Aenv_603989212.state0 = state_p0;
     if (dashboardDismissInstalled_3221225659[0]) {
     break BeforeRet;

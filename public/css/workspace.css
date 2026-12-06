@@ -67,15 +67,17 @@
 
 /* Tasks: the Jira ticket queue (owner decision 4 Dec 2026). One row per ticket; its detail opens beneath it. */
 .tasks-view { overflow-y: auto; }
-.tasks-view > * { width: min(100%, var(--page-width)); margin-left: auto; margin-right: auto; }
 .tasks-header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between;
-  gap: var(--space-3); padding-top: var(--space-6); }
+  gap: var(--space-3); }
 .tasks-filters, .asset-filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-3);
   margin: 0 auto var(--space-6); }
 .tasks-filters .plugin-field, .asset-filters .plugin-field { flex: 1 1 200px; margin: 0; }
 .tasks-note, .tasks-empty { color: var(--text-soft); font-size: var(--text-sm); }
 .ticket-list { list-style: none; margin: 0 auto var(--space-8); padding: 0; display: flex; flex-direction: column;
   border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; }
+/* The page scrolls, so the list and its rows keep their full height: as a shrinkable item of the page's flex
+   column, the clipped list was cut to the window (hiding later tickets) and its header squeezed onto row one. */
+.ticket-list, .ticket-list > li { flex: none; }
 .ticket-row + .ticket-row { border-top: 1px solid var(--border); }
 .ticket-row-button, .ticket-list-head { display: grid;
   grid-template-columns: 88px minmax(0, 1fr) 160px 140px 16px; align-items: center;
@@ -166,6 +168,13 @@
   text-align: left; }
 .asset-table th, .asset-table td { padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--border); }
 .asset-table .asset-id { font-family: var(--font-mono); font-size: var(--text-xs); }
+
+/* A connection form spaces its rows on the 12px grid: the fields stacked flush (each input on the next label)
+   and the certificate check sat 3px from its neighbours. */
+.server-link { display: flex; flex-direction: column; gap: var(--space-3); }
+.server-link + .server-link { margin-top: var(--space-8); }
+.server-link > h4, .server-link > .server-link-status { margin: 0; }
+.server-link .server-link-check { display: flex; align-items: center; gap: var(--space-2); }
 
 /* Tool packages: one row per service; its tools open beneath it. */
 .tool-packages { display: flex; flex-direction: column; gap: 10px; }

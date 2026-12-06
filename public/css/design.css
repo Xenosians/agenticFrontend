@@ -1212,6 +1212,27 @@ input[type="radio"] {
   line-height: var(--leading-sm);
 }
 
+/* A note placed by its own rule keeps that rule's margins: this generic margin loads after polish.css and,
+   at equal specificity, used to replace them (a note under a card list touched the cards; a note in a centred
+   row was lifted off its centre line by a bottom margin). */
+.operation-note:is(.tailnet-dns, .backup-storages, .database-storage, .proxmox-health-unavailable) {
+  margin: var(--space-3) 0 0;
+}
+.operation-note:is(.backup-coverage-note, .backup-incomplete, .database-coverage-note) { margin: var(--space-1) 0 0; }
+.operation-note:is(.netlist-selected, .topology-difference, .proxmox-change-lead) { margin: 0; }
+.physical-disk-list + .operation-note,
+.backup-guest-list + .operation-note,
+.tailnet-device-list + .operation-note,
+.database-host-list + .operation-note { margin-top: var(--space-3); }
+/* The last note of a bordered panel leaves the panel's padding as the only space below it. */
+.tailnet-dashboard > .operation-note:last-child { margin-bottom: 0; }
+/* A stacked editor form spaces its rows with its own gap; a note in it adds no margin (the last one left a
+   16px tail under the Run form, the step inspector and the topology forms). */
+.workflow-run-form > .operation-note,
+.workflow-inspector > .operation-note,
+.topology-add > .operation-note,
+.topology-inspector > .operation-note { margin: 0; }
+
 /* A saved-setting confirmation is a quiet bordered line, not an alert. */
 .settings-notice {
   margin: 0;

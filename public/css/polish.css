@@ -858,6 +858,10 @@ body {
   color: var(--text);
   font: inherit;
 }
+/* design.css's shared field rule resets every field's margin to 0, so the space under the search field is set
+   where the field meets the list it filters (it touched the first package or plugin card). */
+.store-search + .tool-packages,
+.store-search + .store-grid { margin-top: var(--space-4); }
 .store-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 12px; }
 .store-card {
   min-width: 0;
@@ -2631,6 +2635,8 @@ body {
 .learning-result .learning-actions { margin-top: 12px; flex-wrap: wrap; gap: 8px; }
 /* Accepted corrections: saved as training data only on request. */
 .learning-corrections { padding: 14px 0; border-top: 1px solid var(--border); min-width: 0; }
+/* An empty state above the corrections keeps a gap before their rule (the dashed card sat on it). */
+.learning-panel > .empty-card + .learning-corrections { margin-top: var(--space-4); }
 .learning-corrections .learning-actions { margin-top: 12px; }
 /* Candidate runs: progress, losses and outcome; state is shown in text, not colour. */
 .learning-runs { padding: 14px 0; border-top: 1px solid var(--border); min-width: 0; }
@@ -2736,6 +2742,8 @@ body {
   justify-content: space-between;
   gap: 16px;
   min-height: 58px;
+  /* The page column's inset (.developer-view's side padding), so the heading lines up with the page below it. */
+  margin: 0 var(--space-6);
   padding: 10px 16px;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
@@ -2746,6 +2754,10 @@ body {
 .workspace-panel-copy strong { font-size: var(--text-sm); font-weight: 600; }
 .workspace-panel-copy small { color: var(--text-soft); font-size: var(--header-control-size); }
 .workspace-panel > .workflow-panel { padding-top: 16px; }
+/* A phone page insets its column by --space-4 (design.css), so the heading follows it there. */
+@media (max-width: 720px) {
+  .workspace-panel-heading { margin: 0 var(--space-4); }
+}
 .netlist-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 20px 0 0; }
 .netlist-file { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .netlist-choose { display: inline-flex; align-items: center; cursor: pointer; }
