@@ -118,6 +118,24 @@ class LocalModelSourceTests(navigation.ChatNavigationTests):
         self.assertNotIn("store_version", payload)
         self.assertEqual(self.errors, [])
 
+    def test_an_unreachable_store_says_so_instead_of_an_empty_list(self):
+        """Live 8 Dec 2026: the store's VM was off, the catalog said state "unavailable" with no models, and the
+        form showed an empty "Store model" list with no reason."""
+        self.catalog["local_sources"][1]["state"] = "unavailable"
+        self.catalog["store_models"] = []
+        self.open_local_form()
+        self.page.get_by_label("Model source", exact=True).select_option("store")
+        expect(self.page.get_by_text("The model store is not reachable right now, so no store models are listed. "
+                                     "Try again when it is back.", exact=True)).to_be_visible()
+        self.assertEqual(self.errors, [])
+
+    def test_a_reachable_store_with_models_shows_no_notice(self):
+        self.open_local_form()
+        self.page.get_by_label("Model source", exact=True).select_option("store")
+        expect(self.page.get_by_label("Store model", exact=True)).to_be_visible()
+        expect(self.page.get_by_text("The model store is not reachable right now", exact=False)).to_have_count(0)
+        self.assertEqual(self.errors, [])
+
     def test_a_refused_source_is_shown_at_the_source_field(self):
         def refuse(route):
             if urlparse(route.request.url).path == "/api/v1/extensions" and route.request.method == "POST":
@@ -145,6 +163,8 @@ def load_tests(loader, _tests, _pattern):
         "test_a_store_model_saves_its_name_and_version",
         "test_a_folder_model_saves_its_path_and_a_missing_path_is_named_first",
         "test_a_refused_source_is_shown_at_the_source_field",
+        "test_an_unreachable_store_says_so_instead_of_an_empty_list",
+        "test_a_reachable_store_with_models_shows_no_notice",
     ))
 
 

@@ -1444,6 +1444,14 @@ proc renderLocalSourceSelect(state: AppState): VNode =
       else: text "A model the operator installed. For Ollama, LM Studio, vLLM or a model server on a virtual " &
                  "machine, choose Direct model API."
 
+proc storeUnavailable(catalog: JsonNode): bool =
+  ## The server has a model store but could not reach it (live 8 Dec 2026: its VM was off and the form showed an
+  ## empty list with no reason).
+  if catalog.kind == JObject and catalog.hasKey("local_sources") and catalog["local_sources"].kind == JArray:
+    for row in catalog["local_sources"]:
+      if nodeText(row, "id") == "store" and nodeText(row, "state") == "unavailable":
+        return true
+
 proc renderStoreModelSelect(state: AppState): VNode =
   result = buildHtml(tdiv(class = fieldClass(state, "model"))):
     label(`for` = "connectionStoreModel"): text "Store model"
@@ -1468,6 +1476,9 @@ proc renderStoreModelSelect(state: AppState): VNode =
             state.connectionStoreVersion = row["version"].getInt
         clearFieldError(state, ["model", "store_version"])
         redraw(kxi)
+    if storeUnavailable(state.extensionCatalog):
+      tdiv(class = "plugin-field-hint plugin-field-warning", role = "status"):
+        text "The model store is not reachable right now, so no store models are listed. Try again when it is back."
 
 proc renderModelFolderField(state: AppState): VNode =
   result = buildHtml(tdiv(class = fieldClass(state, "model"))):
