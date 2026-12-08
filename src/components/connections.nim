@@ -13,6 +13,8 @@ import ../api/connection_options
 import brand
 import server_links_view
 import icons
+import store_picker_view
+import ../app/store_picker
 
 
 proc updateDatasetFilePicker(accepted, sameAccepted: cstring) {.importjs: """
@@ -729,6 +731,19 @@ proc renderRoleRow(
             "model_id": $node.value
           }
         )
+
+    if storeIndexOffered(state.extensionCatalog) and storeEntries(state.extensionCatalog).len > 0:
+      # Any model in the store, chosen for this area (owner direction 8 Dec 2026): saved as a connection and
+      # assigned in one step by the server (only a server that sends the store index offers that step).
+      let openerId = "rolePick-" & roleId
+      button(id = cstring(openerId), class = "secondary-action plugin-role-pick", disabled = state.extensionBusy,
+             `aria-haspopup` = "dialog", `aria-label` = cstring("Choose a store model for " & roleLabel(roleId))):
+        icon("model-store", 14)
+        span: text "Store"
+        proc onclick(event: Event, node: VNode) =
+          openStorePicker("Model for " & roleLabel(roleId), openerId, "", "Use for " & roleLabel(roleId),
+            proc(entry: StoreEntry) =
+              discard changeExtension(state, "assign_role", %*{"role": roleId, "store_model": entry.name}))
 
 
 proc renderSpecialistModels(
@@ -1453,29 +1468,30 @@ proc storeUnavailable(catalog: JsonNode): bool =
         return true
 
 proc renderStoreModelSelect(state: AppState): VNode =
+  ## The store model of a new connection: a button naming the choice; it opens the searchable picker (owner
+  ## direction 8 Dec 2026: a pop-up and searchable table instead of a dropdown, for the store's many models).
+  let entries = storeEntries(state.extensionCatalog)
+  let chosen = findEntry(entries, state.connectionModel)
   result = buildHtml(tdiv(class = fieldClass(state, "model"))):
     label(`for` = "connectionStoreModel"): text "Store model"
-    select(id = "connectionStoreModel", class = "plugin-select", `aria-label` = "Store model",
+    button(id = "connectionStoreModel", class = "plugin-select store-picker-field", `aria-haspopup` = "dialog",
+           `aria-label` = "Store model",
            `aria-invalid` = (if state.extensionErrorField == "model": cstring"true" else: cstring"false"),
-           value = cstring(state.connectionModel)):
-      option(value = ""): text "Choose a store model"
-      if state.extensionCatalog.kind == JObject and state.extensionCatalog.hasKey("store_models") and
-          state.extensionCatalog["store_models"].kind == JArray:
-        for row in state.extensionCatalog["store_models"]:
-          let name = nodeText(row, "name")
-          if name.len > 0:
-            let version = if row.hasKey("version") and row["version"].kind == JInt: row["version"].getInt else: 0
-            option(value = cstring(name), selected = name == state.connectionModel):
-              text (if version > 0: name & " (version " & $version & ")" else: name)
-      proc onchange(event: Event, node: VNode) =
-        state.connectionModel = $node.value
-        state.connectionStoreVersion = 0
-        for row in state.extensionCatalog{"store_models"}:
-          if nodeText(row, "name") == state.connectionModel and row.hasKey("version") and
-              row["version"].kind == JInt:
-            state.connectionStoreVersion = row["version"].getInt
-        clearFieldError(state, ["model", "store_version"])
-        redraw(kxi)
+           disabled = entries.len == 0):
+      if chosen >= 0:
+        span(class = "store-picker-field-name"): text entries[chosen].name
+        span(class = "store-picker-field-meta"):
+          text kindLabel(entries[chosen]) & " · v" & $entries[chosen].version
+      else:
+        span(class = "store-picker-field-placeholder"): text "Choose a store model"
+      icon("search", 14)
+      proc onclick(event: Event, node: VNode) =
+        openStorePicker("Choose a store model", "connectionStoreModel", state.connectionModel, "Choose",
+          proc(entry: StoreEntry) =
+            state.connectionModel = entry.name
+            state.connectionStoreVersion = entry.version
+            clearFieldError(state, ["model", "store_version"])
+            redraw(kxi))
     if storeUnavailable(state.extensionCatalog):
       tdiv(class = "plugin-field-hint plugin-field-warning", role = "status"):
         text "The model store is not reachable right now, so no store models are listed. Try again when it is back."
@@ -2551,6 +2567,10 @@ proc renderConnections*(
         "conversation plugin-conversation"
     )
   ):
+
+    renderStorePicker(
+      state
+    )
 
     tdiv(class = "plugin-library-page"):
 

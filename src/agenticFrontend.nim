@@ -20,6 +20,7 @@ import app/engineering_bridge
 import app/request_context
 
 import components/connections
+import components/store_picker_view
 import components/stores
 import app/extension_bridge
 import components/auth
@@ -103,6 +104,7 @@ proc focusWorkspaceAfterRender() =
     focusElement(cstring(proxmoxFocus))
   afterSidebarRender(appState)
   afterStoreRender()
+  afterStorePickerRender()
   syncDatasetFilePicker(appState)
 
 proc activateFirstSearchResult() =

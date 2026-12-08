@@ -25,6 +25,19 @@ CATALOG.update({
                       {"id": "store", "available": True, "state": "ready"},
                       {"id": "folder", "available": True}],
     "store_models": [{"name": "Fixture-0.6B", "version": 3}, {"name": "profiles/fixture-trained", "version": 1}],
+    "store_index": [
+        {"name": "Fixture-0.6B", "kind": "model", "version": 3, "bytes": 1513975296, "base": None, "group": "",
+         "loadable": True, "reason": None, "shared_with": None},
+        {"name": "profiles/fixture-trained", "kind": "model", "version": 1, "bytes": 998244352, "base": None,
+         "group": "profiles", "loadable": True, "reason": None, "shared_with": None},
+        {"name": "runs/networking/networking-20261207T134240Z", "kind": "adapter", "version": 1, "bytes": 96468992,
+         "base": "Fixture-Hub-3B", "group": "runs", "loadable": True, "reason": None, "shared_with": "hub-main"},
+        {"name": "runs/access/access-1", "kind": "adapter", "version": 1, "bytes": 42000000, "base": None,
+         "group": "runs", "loadable": False, "reason": "base_not_in_store", "shared_with": None},
+        {"name": "probes/fixture-transfer", "kind": "other", "version": 1, "bytes": 12, "base": None,
+         "group": "probes", "loadable": False, "reason": "not_a_model", "shared_with": None},
+    ],
+    "specialist_roles": [{"id": "networking-specialist", "description": "", "local_model": "fixture-local"}],
 })
 
 
@@ -60,6 +73,15 @@ class LocalModelSourceTests(navigation.ChatNavigationTests):
         self.page.get_by_placeholder("Connection name", exact=True).fill("Fixture local")
         self.page.get_by_label("Connection type", exact=True).select_option("local")
 
+    def choose_store_model(self, name):
+        self.page.get_by_label("Store model", exact=True).click()
+        dialog = self.page.get_by_role("dialog", name="Choose a store model")
+        expect(dialog).to_be_visible()
+        dialog.get_by_label("Search the model store", exact=True).fill(name)
+        dialog.locator(".store-picker-row", has_text=name).first.click()
+        dialog.get_by_role("button", name="Choose", exact=True).click()
+        expect(dialog).to_have_count(0)
+
     def save(self):
         with self.page.expect_response(lambda response: urlparse(response.url).path == "/api/v1/extensions"
                                        and response.request.method == "POST"):
@@ -93,10 +115,11 @@ class LocalModelSourceTests(navigation.ChatNavigationTests):
     def test_a_store_model_saves_its_name_and_version(self):
         self.open_local_form()
         self.page.get_by_label("Model source", exact=True).select_option("store")
-        store_select = self.page.get_by_label("Store model", exact=True)
-        expect(store_select).to_be_visible()
+        store_field = self.page.get_by_label("Store model", exact=True)
+        expect(store_field).to_be_visible()
         expect(self.page.get_by_label("Installed model", exact=True)).to_have_count(0)
-        store_select.select_option("Fixture-0.6B")
+        self.choose_store_model("Fixture-0.6B")
+        expect(store_field).to_contain_text("Fixture-0.6B")
         payload = self.save()
         self.assertEqual((payload["backend"], payload["source"], payload["model"], payload["store_version"]),
                          ("local", "store", "Fixture-0.6B", 3))
@@ -123,6 +146,7 @@ class LocalModelSourceTests(navigation.ChatNavigationTests):
         form showed an empty "Store model" list with no reason."""
         self.catalog["local_sources"][1]["state"] = "unavailable"
         self.catalog["store_models"] = []
+        self.catalog["store_index"] = []
         self.open_local_form()
         self.page.get_by_label("Model source", exact=True).select_option("store")
         expect(self.page.get_by_text("The model store is not reachable right now, so no store models are listed. "
@@ -149,10 +173,90 @@ class LocalModelSourceTests(navigation.ChatNavigationTests):
         self.page.route("**/*", refuse)
         self.open_local_form()
         self.page.get_by_label("Model source", exact=True).select_option("store")
-        self.page.get_by_label("Store model", exact=True).select_option("Fixture-0.6B")
+        self.choose_store_model("Fixture-0.6B")
         self.page.get_by_role("button", name="Save connection", exact=True).click()
         expect(self.page.get_by_text("This server has no model store.", exact=True)).to_be_visible()
         expect(self.page.get_by_label("Model source", exact=True)).to_have_attribute("aria-invalid", "true")
+        self.assertEqual(self.errors, [])
+
+
+    def test_the_store_picker_searches_every_entry_and_closes_without_choosing(self):
+        """Owner direction 8 Dec 2026: the store's many models in a searchable table in a dialog, not a dropdown,
+        with the action at the top right and a close button."""
+        self.open_local_form()
+        self.page.get_by_label("Model source", exact=True).select_option("store")
+        opener = self.page.get_by_label("Store model", exact=True)
+        opener.click()
+        dialog = self.page.get_by_role("dialog", name="Choose a store model")
+        expect(dialog).to_be_visible()
+        search = dialog.get_by_label("Search the model store", exact=True)
+        expect(search).to_be_focused()
+        rows = dialog.locator(".store-picker-row")
+        expect(rows).to_have_count(5)
+        # What loads comes first; what cannot load says why and cannot be chosen.
+        expect(rows.first).to_contain_text("Fixture-0.6B")
+        blocked = dialog.locator(".store-picker-row", has_text="runs/access/access-1")
+        expect(blocked).to_have_attribute("aria-disabled", "true")
+        expect(blocked).to_contain_text("Its base model is not in the store")
+        # Names in the description keep their hyphens together (U+2011, a non-breaking hyphen).
+        expect(dialog.locator(".store-picker-row", has_text="networking-20261207T134240Z")).to_contain_text(
+            "Adapter on Fixture\u2011Hub\u20113B · shares the loaded hub\u2011main")
+        search.fill("networking adapter")
+        expect(rows).to_have_count(1)
+        search.fill("no such model")
+        expect(dialog.get_by_text('Nothing in the store matches "no such model".', exact=True)).to_be_visible()
+        search.fill("")
+        dialog.get_by_label("Only what loads here", exact=True).check()
+        expect(rows).to_have_count(3)
+        # The top-right action waits for a choice; Close and Escape leave the field as it was.
+        expect(dialog.get_by_role("button", name="Choose", exact=True)).to_be_disabled()
+        dialog.get_by_role("button", name="Close", exact=True).click()
+        expect(dialog).to_have_count(0)
+        expect(opener).to_be_focused()
+        expect(opener).to_contain_text("Choose a store model")
+        opener.click()
+        expect(dialog).to_be_visible()
+        self.page.keyboard.press("Escape")
+        expect(dialog).to_have_count(0)
+        # Escape closed only the dialog, not the settings page behind it.
+        expect(self.page.get_by_label("Store model", exact=True)).to_be_visible()
+        self.assertEqual(self.mutations, [])
+        self.assertEqual(self.errors, [])
+
+    def test_a_store_adapter_saves_its_name_and_version_like_a_model(self):
+        self.open_local_form()
+        self.page.get_by_label("Model source", exact=True).select_option("store")
+        self.choose_store_model("networking-20261207T134240Z")
+        payload = self.save()
+        self.assertEqual((payload["source"], payload["model"], payload["store_version"]),
+                         ("store", "runs/networking/networking-20261207T134240Z", 1))
+        self.assertEqual(self.errors, [])
+
+    def test_a_specialist_gets_a_store_model_from_the_picker(self):
+        """Per-agent choice from the whole store (owner, 8 Dec 2026)."""
+        self.open_first_chat()
+        self.page.keyboard.press("Control+,")
+        self.page.locator(".plugin-tabs").get_by_role("button", name="Personal", exact=True).click()
+        self.page.get_by_role("button", name="Choose a store model for Networking", exact=True).click()
+        dialog = self.page.get_by_role("dialog", name="Model for Networking")
+        expect(dialog).to_be_visible()
+        dialog.get_by_label("Search the model store", exact=True).fill("networking")
+        row = dialog.locator(".store-picker-row", has_text="networking-20261207T134240Z")
+        row.click()
+        with self.page.expect_response(lambda response: urlparse(response.url).path == "/api/v1/extensions"
+                                       and response.request.method == "POST"):
+            dialog.get_by_role("button", name="Use for Networking", exact=True).click()
+        self.assertEqual(self.mutations[-1], {"action": "assign_role", "payload": {
+            "role": "networking-specialist", "store_model": "runs/networking/networking-20261207T134240Z"}})
+        expect(dialog).to_have_count(0)
+        # A server without the store index cannot assign a store model in one step: no button is offered.
+        del self.catalog["store_index"]
+        self.page.reload()
+        self.open_first_chat()
+        self.page.keyboard.press("Control+,")
+        self.page.locator(".plugin-tabs").get_by_role("button", name="Personal", exact=True).click()
+        expect(self.page.locator(".plugin-role-row")).to_have_count(1)
+        expect(self.page.get_by_role("button", name="Choose a store model for Networking", exact=True)).to_have_count(0)
         self.assertEqual(self.errors, [])
 
 
@@ -165,6 +269,9 @@ def load_tests(loader, _tests, _pattern):
         "test_a_refused_source_is_shown_at_the_source_field",
         "test_an_unreachable_store_says_so_instead_of_an_empty_list",
         "test_a_reachable_store_with_models_shows_no_notice",
+        "test_the_store_picker_searches_every_entry_and_closes_without_choosing",
+        "test_a_store_adapter_saves_its_name_and_version_like_a_model",
+        "test_a_specialist_gets_a_store_model_from_the_picker",
     ))
 
 
