@@ -2754,6 +2754,8 @@ body {
 .workspace-panel-copy strong { font-size: var(--text-sm); font-weight: 600; }
 .workspace-panel-copy small { color: var(--text-soft); font-size: var(--header-control-size); }
 .workspace-panel > .workflow-panel { padding-top: 16px; }
+.workspace-panel > .automation-board-panel { padding-top: 16px; }
+.workspace-panel > .automation-board-panel + .workflow-panel { padding-top: 0; }
 /* A phone page insets its column by --space-4 (design.css), so the heading follows it there. */
 @media (max-width: 720px) {
   .workspace-panel-heading { margin: 0 var(--space-4); }
@@ -2836,4 +2838,30 @@ body {
   .store-picker-row td.store-picker-kind, .store-picker-row td.store-picker-version, .store-picker-row td.store-picker-size { display: none; }
   .store-picker-meta { display: block; margin-top: 4px; font-variant-numeric: tabular-nums; }
   .store-picker-table thead { display: none; }
+}
+
+/* The owner's Automation board (SRS 2.0 FR-141): ledger, what runs next, pause/resume/undo. Monochrome. */
+.automation-board { display: flex; flex-direction: column; gap: 12px; margin: 0 0 20px; padding: 0 0 18px; border-bottom: 1px solid var(--border); }
+.automation-board-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.automation-board-title { margin: 0; font-size: var(--text-md); font-weight: 600; color: var(--text); }
+.automation-board-pause { display: flex; flex-direction: column; gap: 6px; }
+.automation-board-pause-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.automation-board-pause-row .workflow-name { flex: 1 1 260px; min-width: 0; }
+.automation-board-section { display: flex; flex-direction: column; gap: 6px; }
+.automation-board-heading { margin: 4px 0 0; font-size: var(--text-sm); font-weight: 600; color: var(--text); }
+.automation-board-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.automation-board-table th { padding: 6px 10px; color: var(--text-soft); font-size: var(--text-xs); font-weight: 600; text-align: left; border-bottom: 1px solid var(--border); }
+.automation-board-table td { padding: 7px 10px; color: var(--text); border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+.automation-board-table tr:last-child td { border-bottom: 0; }
+.automation-board-ledger { margin: 0; padding: 0; list-style: none; max-height: 360px; overflow-y: auto; border: 1px solid var(--border); border-radius: var(--radius-md); }
+.automation-board-entry { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 8px 12px; border-bottom: 1px solid var(--border); font-size: var(--text-sm); }
+.automation-board-entry:last-child { border-bottom: 0; }
+.automation-board-entry-text { min-width: 0; overflow-wrap: anywhere; color: var(--text); }
+.automation-board-entry-text span { color: var(--text-mid); }
+.automation-board-reason { display: block; margin-top: 2px; color: var(--text-soft); font-size: var(--text-xs); }
+.automation-board-entry-side { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.automation-board-at { color: var(--text-soft); font-size: var(--text-xs); white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) {
+  .automation-board-entry { flex-direction: column; }
+  .automation-board-entry-side { justify-content: space-between; width: 100%; }
 }

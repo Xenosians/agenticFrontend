@@ -6,6 +6,7 @@ import operations_snapshot
 import feedback_review
 import learning
 import workflows
+import automation_board
 import engineering
 
 type
@@ -196,6 +197,15 @@ proc clearOperations*(state: AppState) =
   state.automationRunConfirmed = false
   state.automationAddCapability = ""
   state.automationAddAfter = ""
+  # The automation board belongs to the machine owner: nothing of it survives an account change.
+  inc state.automationBoardEpoch
+  state.automationBoard = AutomationBoard()
+  state.automationBoardBusy = false
+  state.automationBoardSending = false
+  state.automationBoardError = ""
+  state.automationBoardNotice = ""
+  state.automationPauseReason = ""
+  state.automationBoardOwnerOnly = false
   # Topologies, drift reports and netlist reports belong to the signed-in owner.
   inc state.engineeringEpoch
   state.engineeringTopologies = @[]
@@ -299,6 +309,13 @@ proc beginWorkflowRequest*(state: AppState): OperationsRequestContext =
 
 proc matchesWorkflowRequest*(state: AppState, request: OperationsRequestContext): bool =
   matchesAccount(state, request.account) and state.automationEpoch == request.epoch
+
+proc beginAutomationBoardRequest*(state: AppState): OperationsRequestContext =
+  inc state.automationBoardEpoch
+  OperationsRequestContext(account: accountContext(state), epoch: state.automationBoardEpoch)
+
+proc matchesAutomationBoardRequest*(state: AppState, request: OperationsRequestContext): bool =
+  matchesAccount(state, request.account) and state.automationBoardEpoch == request.epoch
 
 proc beginEngineeringRequest*(state: AppState): OperationsRequestContext =
   inc state.engineeringEpoch

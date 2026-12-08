@@ -12,6 +12,7 @@ import request_context
 import extension_bridge
 import auth_bridge
 import chat_bridge
+import automation_board_bridge
 
 proc workflowBusy*(state: AppState): bool =
   state.automationBusy or state.automationSaving or state.automationRunning
@@ -273,3 +274,4 @@ proc openRunChat*(state: AppState, chatId: string) =
 proc openWorkflows*(state: AppState) =
   setActiveView(state, viewNodeBuilder)
   discard refreshWorkflows(state)
+  discard refreshAutomationBoard(state)

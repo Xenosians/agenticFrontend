@@ -10,6 +10,7 @@ import feedback_review
 import knowledge
 import learning
 import workflows
+import automation_board
 import engineering
 import answer_references
 import skills
@@ -258,6 +259,12 @@ type
     automationRunConfirmed*: bool
     automationAddCapability*, automationAddAfter*: string
     automationEpoch*: int
+    ## The owner's Automation board (FR-141): the ledger, what runs next, pause/resume/undo in flight.
+    automationBoard*: AutomationBoard
+    automationBoardBusy*, automationBoardSending*: bool
+    automationBoardError*, automationBoardNotice*, automationPauseReason*: string
+    automationBoardOwnerOnly*: bool
+    automationBoardEpoch*: int
     engineeringTopologies*: seq[TopologySummary]
     engineeringDraft*: TopologyDraft
     engineeringDrift*: DriftReport

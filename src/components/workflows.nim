@@ -8,6 +8,7 @@ import ../app/types
 import ../app/workflow_request
 import ../app/workflows
 import ../app/workflow_bridge
+import automation_board_view
 
 const nodeWidth = 200
 const nodeHeight = 96
@@ -182,6 +183,8 @@ proc renderWorkflowPanel*(state: AppState): VNode =
         tdiv(class = "workspace-panel-copy"):
           strong: text "Automation workflows"
           small: text "Owner-managed governed workflows · n8n runtime is not connected"
+      tdiv(class = "developer-view automation-board-panel"):
+        renderAutomationBoard(state)
       tdiv(class = "developer-view workflow-panel"):
         tdiv(class = "page-header developer-view-header"):
           tdiv:
