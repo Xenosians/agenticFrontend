@@ -100,6 +100,7 @@ proc actionLabel*(action: string): string =
   of "lab_scan_waiting": "Lab scan waiting"
   of "lab_scan_error": "Lab scan failed"
   of "lab_scan_skipped": "Lab scan skipped"
+  of "lab_scan_deferred": "Lab scan moved to the next CI run"
   of "ci_passed": "CI passed"
   of "ci_failed": "CI failed"
   of "ci_error": "CI could not run"

@@ -54147,6 +54147,9 @@ function actionLabel__appZautomation95board_u174(action_p0) {
     case "lab_scan_skipped":
       Temporary1 = [76,97,98,32,115,99,97,110,32,115,107,105,112,112,101,100];
       break;
+    case "lab_scan_deferred":
+      Temporary1 = [76,97,98,32,115,99,97,110,32,109,111,118,101,100,32,116,111,32,116,104,101,32,110,101,120,116,32,67,73,32,114,117,110];
+      break;
     case "ci_passed":
       Temporary1 = [67,73,32,112,97,115,115,101,100];
       break;

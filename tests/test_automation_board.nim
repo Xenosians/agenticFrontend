@@ -57,6 +57,7 @@ suite "automation board":
     check kindLabel("model_store_sync") == "Model store sync"
     check kindLabel("something_new") == "Something new"
     check actionLabel("specialist_promoted") == "Specialist promoted"
+    check actionLabel("lab_scan_deferred") == "Lab scan moved to the next CI run"
     check actionLabel("brand_new_action") == "Brand new action"
     check undoRefusalLabel("already_undone") == "That action was already undone."
     check undoRefusalLabel("other") == "The undo was refused."
