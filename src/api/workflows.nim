@@ -2,26 +2,13 @@ import std/[asyncjs, jsfetch, jsheaders, json, uri]
 from std/httpcore import HttpMethod, HttpGet, HttpPost, HttpPut, HttpDelete
 import ../config/runtime_config
 import http_call
+import workflow_errors
+
+export workflowError
 
 type WorkflowReply* = object
   status*: int
   data*: JsonNode
-
-proc errorCode(body: string): string =
-  try:
-    let data = decodeJson(body)
-    if data.kind == JObject and data.hasKey("error") and data["error"].kind == JString:
-      return data["error"].getStr
-  except CatchableError: discard
-
-proc workflowError*(status: int, body: string): string =
-  case errorCode(body)
-  of "workflow_version_conflict": "This workflow changed since you opened it. Reload it, then save or run again."
-  of "invalid_workflow": "The servers refused this workflow. Check each step's targets and its dependency."
-  of "workflow_not_found": "This workflow no longer exists."
-  of "submission_conflict": "This run identity already belongs to a different request. Start a new run."
-  of "csrf_failed": "Your session check expired. Reload the page and try again."
-  else: "The workflow could not be confirmed (HTTP " & $status & "). Reload before trying again."
 
 proc workflowPath(id = "", suffix = ""): string =
   result = frontendConfig.backendBaseUrl & "/api/v1/workflows"

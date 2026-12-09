@@ -32,6 +32,7 @@ class WorkflowTests(navigation.ChatNavigationTests):
         self.pending_lists, self.pending_runs = [], []
         self.hold_list = self.hold_run = False
         self.save_override = self.archive_override = self.run_override = None
+        self.save_refusal = None
         self.run_http_status = 200
         super().setUp()
         self.page.set_default_timeout(5000)
@@ -122,6 +123,10 @@ class WorkflowTests(navigation.ChatNavigationTests):
                            "csrf": route.request.headers.get("x-csrf-token")})
         row = {**saved(identity, version, body["name"]), "definition": copy.deepcopy(body["definition"]),
                "layout": copy.deepcopy(body["layout"])}
+        if self.save_refusal is not None:
+            status, refusal = self.save_refusal
+            route.fulfill(status=status, json=refusal)
+            return
         self.records[identity] = row
         route.fulfill(json=self.save_override if self.save_override is not None else {"workflow": row})
 
@@ -221,6 +226,27 @@ class WorkflowTests(navigation.ChatNavigationTests):
         expect(self.page.locator(".workflow-panel [role=alert]")).to_contain_text("did not confirm this workflow")
         expect(self.page.locator("#workflowName")).to_have_value("Reviewed identity workflow")
         expect(self.page.get_by_text("Workflow archived. Its past runs and chats are kept.", exact=True)).to_have_count(0)
+        self.assert_clean()
+
+    def test_a_workflow_janus_cannot_run_is_not_saved_and_says_why(self):
+        # Owner decision 8 Dec 2026: Phoenix saves only workflows Janus can run; the refusal's own sentence shows.
+        sentence = "This step can't wait for that one: Janus runs it only after a step it is declared to follow."
+        self.save_refusal = (422, {"error": "workflow_not_runnable", "reason": "workflow_dependency_not_supported",
+                                   "message": sentence, "retryable": False})
+        self.open_workflow()
+        self.page.locator("#workflowName").fill("Reviewed identity workflow")
+        self.page.get_by_role("button", name="Save version", exact=True).click()
+        expect(self.page.locator(".workflow-panel [role=alert]")).to_contain_text(sentence)
+        expect(self.page.get_by_text("Saved version 3.", exact=True)).to_have_count(0)
+        expect(self.page.locator("#workflowName")).to_be_enabled()
+        expect(self.page.locator("#workflowName")).to_have_value("Reviewed identity workflow")
+        self.assertEqual(self.records[WORKFLOW]["version"], 2)
+        # An unavailable check is a retry, never a claimed save.
+        self.save_refusal = (503, {"error": "workflow_check_unavailable", "retryable": True})
+        self.page.get_by_role("button", name="Save version", exact=True).click()
+        expect(self.page.locator(".workflow-panel [role=alert]")).to_contain_text(
+            "Janus could not check that this workflow can run, so it was not saved.")
+        expect(self.page.get_by_text("Saved version 3.", exact=True)).to_have_count(0)
         self.assert_clean()
 
     def test_a_run_refused_before_admission_unlocks_the_editor(self):
