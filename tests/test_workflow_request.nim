@@ -26,7 +26,7 @@ suite "explicit required operations":
     check contract["steps"][0]["grounded_arguments"] == %*{"login": [" Exact Value "]}
     check contract["steps"][0]["after_success_of"].kind == JNull
     check contract["steps"][1]["after_success_of"].getStr == first[0].id
-    check not workflowCapabilityAvailable(catalog, first, "identity_read")
+    check workflowCapabilityAvailable(catalog, first, "identity_read")
     check not workflowCapabilityAvailable(catalog, first, "identity_create")
 
   test "optional targets remain absent and multiline values retain individual identity":
@@ -35,15 +35,24 @@ suite "explicit required operations":
     let empty = addWorkflowStep(catalog, @[], "issue_create", %*{"project": ""}, "")
     check workflowContract(empty)["steps"][0]["grounded_arguments"] == newJObject()
 
-  test "unknown specialist, duplicate owner and unsupported dependencies fail before send":
+  test "unknown specialist, duplicate capability and unsupported dependencies fail before send":
     expect ValueError: discard addWorkflowStep(catalog, @[], "not_owned", nil, "")
     expect ValueError: discard addWorkflowStep(catalog, @[], "missing", nil, "")
     let first = addWorkflowStep(catalog, @[], "identity_create", nil, "")
-    expect ValueError: discard addWorkflowStep(catalog, first, "identity_read", nil, "")
+    expect ValueError: discard addWorkflowStep(catalog, first, "identity_create", nil, "")
     expect ValueError: discard addWorkflowStep(catalog, first, "read_files", nil, first[0].id)
     expect ValueError: discard addWorkflowStep(catalog, first, "issue_create", nil, "missing")
     let independent = addWorkflowStep(catalog, first, "read_files", nil, "")
     expect ValueError: discard addWorkflowStep(catalog, independent, "issue_create", nil, first[0].id)
+
+  test "independent steps may share a specialist in any reviewed order":
+    let first = addWorkflowStep(catalog, @[], "identity_create", nil, "")
+    let steps = addWorkflowStep(catalog, first, "identity_read", nil, "")
+    check steps.len == 2
+    let reordered = addWorkflowStep(catalog, @[], "identity_read", nil, "")
+    let both = addWorkflowStep(catalog, reordered, "identity_create", nil, "")
+    check both.len == 2
+    check workflowContract(steps)["steps"][1]["after_success_of"].kind == JNull
 
   test "dependent operations cannot be silently detached when removing a predecessor":
     let first = addWorkflowStep(catalog, @[], "identity_create", nil, "")
@@ -54,13 +63,13 @@ suite "explicit required operations":
     check removeWorkflowStep(steps, steps[1].id).len == 1
     check removeWorkflowStep(first, first[0].id).len == 0
 
-  test "a capability shared by several specialists stays selectable without a shared owner":
+  test "a capability shared by several specialists stays selectable for independent steps":
     check capabilityOwners(catalog, "issue_create") == @["issues", "provider-issues"]
     check workflowCapabilityAvailable(catalog, @[], "issue_create")
     let first = addWorkflowStep(catalog, @[], "issue_create", nil, "")
-    check not workflowCapabilityAvailable(catalog, first, "issue_read")
-    expect ValueError: discard addWorkflowStep(catalog, first, "issue_read", nil, "")
+    check workflowCapabilityAvailable(catalog, first, "issue_read")
     check workflowCapabilityAvailable(catalog, first, "read_files")
+    expect ValueError: discard addWorkflowStep(catalog, first, "issue_create", nil, "")
 
   test "a catalog row without an owner list offers no workflow choice":
     let legacy = %*{"capabilities": [{"id": "legacy", "agent_name": "identity", "grounded_arguments": []}]}

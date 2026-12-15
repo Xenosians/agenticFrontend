@@ -78,7 +78,7 @@ test("every pose has its own silhouette, and the lively poses move between frame
     assert.equal(shapes.size, room.POSES.length, type);
   }
   for (const pose of room.POSES) assert.ok(Number.isInteger(room.FRAMES[pose]) && room.FRAMES[pose] >= 1, pose);
-  for (const pose of ["stride", "think", "strike", "spar", "drink", "sleep", "cheer", "work-scribe", "work-forge",
+  for (const pose of ["stride", "think", "talk", "strike", "spar", "drink", "sleep", "cheer", "work-scribe", "work-forge",
                       "work-brazier", "work-gate", "work-tribunal"]) {
     assert.ok(room.FRAMES[pose] >= 2, `${pose} must animate`);
     for (const type of TYPES) {
@@ -106,6 +106,8 @@ test("a sleeper lies on his back, the hurt kneel, and each work pose holds its s
   }
   assert.ok(room.gladiator("secutor", "drink", 0).parts.includes("cup"));
   assert.ok(room.gladiator("thraex", "think", 1).parts.includes("thought"));
+  assert.ok(room.gladiator("murmillo", "talk", 0).parts.includes("speech"));
+  assert.ok(room.gladiator("murmillo", "talk", 1).parts.includes("speech"));
 });
 
 test("the owner is the lanista: tunic and staff, bare-headed, no armour, unlike every agent", () => {

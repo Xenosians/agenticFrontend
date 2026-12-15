@@ -92,6 +92,23 @@ class TaskTests(navigation.ChatNavigationTests):
         expect(self.page.locator(".ticket-row")).to_have_count(2)
         self.assertEqual(self.ticket_reads[-1], "status=Pending&project=SUP")
 
+    def test_create_ticket_opens_chat_with_unsent_starter_request(self):
+        self.open_tasks()
+        self.page.get_by_role("button", name="Create Jira ticket", exact=True).click()
+        expect(self.page.locator("#messageInput")).to_have_value("Create a Jira ticket")
+        self.assertEqual(self.chat_creations, 1)
+        self.assertEqual(self.submissions, [])
+        self.assertEqual(self.errors, [])
+
+    def test_create_ticket_does_not_discard_an_existing_composer_draft(self):
+        self.open_first_chat()
+        self.page.locator("#messageInput").fill("Keep this request")
+        self.page.locator(".sidebar-nav").get_by_role("button", name="Tasks", exact=True).click()
+        self.page.get_by_role("button", name="Create Jira ticket", exact=True).click()
+        expect(self.page.locator("#messageInput")).to_have_value("Keep this request")
+        self.assertEqual(self.chat_creations, 0)
+        self.assertEqual(self.submissions, [])
+
     def test_work_on_it_shows_janus_plan_and_the_exact_request_before_anything_is_sent(self):
         """Owner decision 4 Dec 2026: "Janus shows the plan and the exact request it will run; a 'Do it' button sends
         that request (editable first), then the usual approvals"."""

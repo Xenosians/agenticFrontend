@@ -48,6 +48,8 @@ type
     skills*: JsonNode
     ## A temporary password the approved action saved for one-time hand-over.
     handoverCredentialId*: string
+    ## Only an allow-listed provider with an explicit not_configured receipt can open a typed connection prompt.
+    providerAuthPrompt*: string
 
     presentations*: seq[
       ResultCard
@@ -581,6 +583,29 @@ proc extractPresentations(
       )
 
 
+proc findProviderAuthPrompt(data: JsonNode, depth = 0): string =
+  ## Never inspect answer prose or model-chosen tool arguments. Only typed provider receipts can request setup.
+  if depth > 8 or data.isNil:
+    return ""
+  if data.kind == JObject:
+    let provider = jsonValueText(data, "provider")
+    let errorCode = jsonValueText(data, "error_code")
+    if errorCode == "not_configured" and provider in ["jira", "proxmox", "tailscale"]:
+      return provider
+    for key, value in data.pairs:
+      result = findProviderAuthPrompt(value, depth + 1)
+      if result.len > 0:
+        return
+  elif data.kind == JArray:
+    var checked = 0
+    for value in data.items:
+      if checked >= 32: break
+      inc checked
+      result = findProviderAuthPrompt(value, depth + 1)
+      if result.len > 0:
+        return
+
+
 proc extractAnswer(
   data: JsonNode
 ): string =
@@ -678,6 +703,8 @@ proc parseJobResponse(
             data["result"].hasKey("skills"): data["result"]["skills"] else: nil),
 
       handoverCredentialId: handoverCredential(data),
+
+      providerAuthPrompt: findProviderAuthPrompt(data),
 
       presentations:
         extractPresentations(

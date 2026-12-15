@@ -44,8 +44,8 @@ suite "workflow canvas":
     var draft = addNode(catalog(), WorkflowDraft(name: "x"), "account_create")
     expect ValueError: discard addNode(catalog(), draft, "unowned")
     expect ValueError: discard addNode(catalog(), draft, "account_create")
-    # Another capability of the same specialist cannot join the same workflow.
-    expect ValueError: discard addNode(catalog(), draft, "account_get")
+    # Another capability of the same specialist may join as an independent step (they run in the reviewed order).
+    check addNode(catalog(), draft, "account_get").nodes.len == 2
     # A dependency the capability catalog does not declare is refused.
     let ticketFirst = addNode(catalog(), WorkflowDraft(name: "x"), "ticket_create")
     expect ValueError: discard addNode(catalog(), ticketFirst, "account_create", "step_1")

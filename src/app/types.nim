@@ -276,6 +276,8 @@ type
     engineeringHasDrift*, engineeringHasNetlist*: bool
     engineeringEpoch*: int
     extensionCatalog*: JsonNode
+    ## A provider returned a typed not_configured receipt; this opens the matching safe connection form.
+    providerAuthPrompt*: string
     commandPaletteOpen*: bool
     commandQuery*: string
     pluginSection*: string
@@ -338,9 +340,10 @@ type
     datasetCrawlOpen*: bool
     datasetCrawlUrl*: string
     datasetCrawlNewSite*: string
-    # The account's own Proxmox and Tailscale link drafts (Plugins > Servers);
+    # The account's own Jira, Proxmox and Tailscale link drafts (Model Store > IT assets);
     # secrets are typed here only and cleared once saved.
-    proxmoxLinkUrl*, proxmoxLinkTokenId*, proxmoxLinkSecret*, proxmoxLinkServerName*: string
+    jiraLinkBaseUrl*, jiraLinkEmail*, jiraLinkApiToken*: string
+    proxmoxLinkUrl*, proxmoxLinkTokenId*, proxmoxLinkSecret*, proxmoxLinkServerName*, proxmoxLinkCa*: string
     proxmoxLinkVerifyTls*: bool
     tailscaleLinkClientId*, tailscaleLinkSecret*: string
     activeView*: AppView

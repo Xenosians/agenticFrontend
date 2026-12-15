@@ -20,6 +20,7 @@ import app/engineering_bridge
 import app/request_context
 
 import components/connections
+import components/server_links_view
 import components/store_picker_view
 import components/stores
 import app/extension_bridge
@@ -887,6 +888,9 @@ proc renderApp(): VNode =
     )
 
     renderWorkspace()
+
+    if appState.providerAuthPrompt in ["jira", "proxmox", "tailscale"]:
+      renderProviderAuthPrompt(appState)
 
     if appState.inspectorOpen:
       renderInspector(

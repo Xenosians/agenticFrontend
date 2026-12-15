@@ -1,5 +1,5 @@
 import std/[json, unittest]
-import ../src/app/[types, learning, agent_presence, ludus]
+import ../src/app/[types, learning, agent_presence, ludus, room3d]
 
 proc catalog(owners: varargs[seq[string]]): JsonNode =
   result = %*{"capabilities": []}
@@ -344,3 +344,21 @@ suite "each agent's recent steps (world decision 3: a card shows what he did)":
     log.note(step("thinking-hard", "hub"))
     check log.recent("hub").len == 0
     check log.recent("Not A Name").len == 0
+
+suite "the 3D room animation follows the observed answer-writing stage":
+  let roster = @["hub", "networking-specialist", "proxmox-specialist"]
+
+  test "only the agent named during active synthesis receives the speaking pose":
+    let synthesizing = running("processing", "synthesizing", "hub")
+    let scene = ludusScene(roster, synthesizing, ready(), @[], idleSeconds = 0)
+    let seats = room3dSeats(roomSeats(scene), synthesizing)
+    check seats[0].state == "speaking"
+    check seats[1].state == "sleeping"
+
+    let executing = running("processing", "executing", "hub")
+    check room3dSeats(roomSeats(ludusScene(roster, executing, ready(), @[], idleSeconds = 0)), executing)[0].state ==
+      "working"
+
+    let finished = running("completed", "synthesizing", "hub")
+    check room3dSeats(roomSeats(ludusScene(roster, finished, ready(), @[], idleSeconds = 0)), finished)[0].state !=
+      "speaking"

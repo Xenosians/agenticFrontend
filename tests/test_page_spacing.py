@@ -56,6 +56,21 @@ INSET = """(selector) => {
 
 
 class TaskSpacingTests(tasks.TaskTests):
+    def test_page_gutters_step_down_on_the_spacing_grid_and_stay_symmetric(self):
+        for width, expected in ((360, 16), (768, 20), (1440, 24)):
+            with self.subTest(width=width):
+                self.page.set_viewport_size({"width": width, "height": 900})
+                self.open_tasks()
+                inset = self.page.evaluate("""() => {
+                  const page = document.querySelector('.tasks-page');
+                  const style = getComputedStyle(page);
+                  return {left: parseFloat(style.paddingLeft), right: parseFloat(style.paddingRight),
+                          overflow: page.scrollWidth - page.clientWidth}; }""")
+                self.assertEqual(inset["left"], expected, inset)
+                self.assertEqual(inset["right"], expected, inset)
+                self.assertLessEqual(inset["overflow"], 1, inset)
+        self.assertEqual(self.errors, [])
+
     def test_the_ticket_list_shows_every_ticket_and_its_header_on_its_own_line(self):
         self.page.set_viewport_size({"width": 1440, "height": 520})
         tickets = [dict(tasks.TICKETS[index % 2], key=f"SUP-{40 - index}") for index in range(12)]

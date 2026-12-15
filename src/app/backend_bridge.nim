@@ -8,6 +8,7 @@ import ../api/chat_history
 import ../api/job_socket
 import ../api/job_submission
 import ../api/submission_intents
+import ../api/extensions
 import workflow_request
 import ../config/runtime_config
 
@@ -19,6 +20,7 @@ import extension_bridge
 import chat_bridge
 import answer_references
 import skills
+import server_links
 
 
 proc applyJobState(
@@ -57,6 +59,9 @@ proc finishCompletedJob(
   restoreHistory: bool = false
 ) =
 
+  if job.providerAuthPrompt.len > 0:
+    state.providerAuthPrompt = job.providerAuthPrompt
+
   let answer =
     if job.answer.len > 0:
       job.answer
@@ -94,6 +99,9 @@ proc finishFailedJob(
   job: JobResponse,
   restoreHistory: bool = false
 ) =
+
+  if job.providerAuthPrompt.len > 0:
+    state.providerAuthPrompt = job.providerAuthPrompt
 
   let failureMessage =
     jobFailureMessage(
@@ -443,7 +451,8 @@ proc clearComposerInput(sent: cstring) {.importjs: """
 proc submitBackendJob*(
   state: AppState,
   message: string,
-  recovering: bool = false
+  recovering: bool = false,
+  credentialOnce: JsonNode = nil
 ) {.async.} =
 
   if not state.auth.authenticated:
@@ -482,7 +491,20 @@ proc submitBackendJob*(
       submission = await reserveServerSubmission(submissionOwner, submissionChat, message,
         state.auth.csrfToken, workflowContract(state.workflowSteps))
       if not matchesNavigation(state, reservationContext) or state.currentChatId != submissionChat: return
+      if credentialOnce != nil:
+        var lease = credentialOnce.copy
+        lease["submission_id"] = %submission.identity
+        discard await extensionRequest("credential_once", lease, state.auth.csrfToken)
+        # The saved lease is encrypted and scoped to this newly reserved request.
+        # Remove the typed value from browser state before the job is submitted.
+        state.jiraLinkApiToken = ""
+        state.proxmoxLinkSecret = ""
+        state.proxmoxLinkCa = ""
+        state.tailscaleLinkSecret = ""
+        state.providerAuthPrompt = ""
   except CatchableError as exc:
+    if credentialOnce != nil:
+      state.extensionError = exc.msg
     showToast(state, "No new request was sent. " & exc.msg)
     redraw(kxi)
     return
@@ -624,6 +646,60 @@ proc submitBackendJob*(
       "Submission not confirmed. Check the saved submission."
     )
 
+    redraw(kxi)
+
+
+proc submitProviderCredentialOnce*(state: AppState) {.async.} =
+  ## An explicit user action resubmits the exact previous request with a
+  ## short-lived credential lease, never placing the secret in chat text.
+  let provider = state.providerAuthPrompt
+  if provider notin ["jira", "proxmox", "tailscale"] or not state.auth.authenticated:
+    return
+  if state.run.request.len == 0 or state.currentChatId.len == 0:
+    state.extensionError = "The original request is no longer available. Reopen it and try again."
+    redraw(kxi)
+    return
+  if state.run.status in ["submitting", "submission_unknown", "restoring", "pending", "processing",
+                          "waiting_approval", "approving", "rejecting"]:
+    state.extensionError = "Wait for the current request to finish before trying credentials."
+    redraw(kxi)
+    return
+
+  var input: JsonNode
+  if provider == "jira":
+    if not jiraLinkReady(state.jiraLinkBaseUrl, state.jiraLinkEmail, state.jiraLinkApiToken, false):
+      state.extensionError = "Enter the Jira HTTPS address, account email and API token."
+      redraw(kxi)
+      return
+    let link = jiraLinkPayload(state.jiraLinkBaseUrl, state.jiraLinkEmail, state.jiraLinkApiToken)
+    input = %*{"kind": "jira", "credential": link["link"]}
+  elif provider == "proxmox":
+    if not proxmoxLinkReady(state.proxmoxLinkUrl, state.proxmoxLinkTokenId, state.proxmoxLinkSecret, false):
+      state.extensionError = "Enter the Proxmox HTTPS address, API token ID and token secret."
+      redraw(kxi)
+      return
+    let link = proxmoxLinkPayload(state.proxmoxLinkUrl, state.proxmoxLinkTokenId,
+      state.proxmoxLinkSecret, state.proxmoxLinkVerifyTls, state.proxmoxLinkServerName, state.proxmoxLinkCa)
+    input = %*{"kind": "proxmox", "credential": link["link"]}
+  else:
+    if not tailscaleLinkReady(state.tailscaleLinkClientId, state.tailscaleLinkSecret, false):
+      state.extensionError = "Enter the Tailscale OAuth client ID and client secret."
+      redraw(kxi)
+      return
+    let link = tailscaleLinkPayload(state.tailscaleLinkClientId, state.tailscaleLinkSecret)
+    input = %*{"kind": "tailscale", "credential": link["link"]}
+
+  state.extensionBusy = true
+  state.extensionError = ""
+  redraw(kxi)
+  try:
+    await submitBackendJob(state, state.run.request, credentialOnce = input)
+  finally:
+    state.jiraLinkApiToken = ""
+    state.proxmoxLinkSecret = ""
+    state.proxmoxLinkCa = ""
+    state.tailscaleLinkSecret = ""
+    state.extensionBusy = false
     redraw(kxi)
 
 

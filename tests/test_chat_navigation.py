@@ -414,7 +414,9 @@ class ChatNavigationTests(unittest.TestCase):
         self.open_first_chat()
         self.add_required_identity()
         operation = self.page.get_by_role("combobox", name="Required operation", exact=True)
-        self.assertEqual(operation.locator('option[value="fixture_identity_read"]').count(), 0)
+        # Independent steps may share a specialist (15 Dec 2026); a repeated or unowned capability is not offered.
+        self.assertEqual(operation.locator('option[value="fixture_identity_read"]').count(), 1)
+        self.assertEqual(operation.locator('option[value="fixture_identity_create"]').count(), 0)
         self.assertEqual(operation.locator('option[value="fixture_unowned"]').count(), 0)
         operation.select_option("fixture_issue_create")
         self.page.get_by_role("textbox", name="Exact project", exact=True).fill("ALPHA")

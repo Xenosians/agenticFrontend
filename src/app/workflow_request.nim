@@ -48,10 +48,6 @@ proc workflowCapabilityAvailable*(catalog: JsonNode, steps: seq[WorkflowStep], c
   for step in steps:
     if step.afterSuccessOf.len > 0: return false
     if step.capability == capability: return false
-    # Steps may not share a possible specialist: a dependency names the
-    # specialist that carried its source step.
-    for owner in capabilityOwners(catalog, step.capability):
-      if owner in owners: return false
   true
 
 proc supportsSuccessDependency*(catalog: JsonNode, previous, following: string): bool =
@@ -68,7 +64,7 @@ proc addWorkflowStep*(catalog: JsonNode, steps: seq[WorkflowStep], capability: s
   if steps.len >= maxWorkflowSteps:
     raise newException(ValueError, "A request can include at most eight required operations.")
   if not workflowCapabilityAvailable(catalog, steps, capability):
-    raise newException(ValueError, "Choose a registered capability whose specialists are not already used by another step.")
+    raise newException(ValueError, "Choose a registered capability that is not already selected.")
   if afterSuccessOf.len > 0:
     if steps.len != 1:
       raise newException(ValueError, "Success-dependent requests currently support exactly two operations.")

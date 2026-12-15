@@ -213,9 +213,13 @@ proc saveProxmoxLink*(state: AppState) {.async.} =
   if not proxmoxLinkReady(state.proxmoxLinkUrl, state.proxmoxLinkTokenId, state.proxmoxLinkSecret, existing):
     return
   await changeExtension(state, "link_save", proxmoxLinkPayload(state.proxmoxLinkUrl, state.proxmoxLinkTokenId,
-    state.proxmoxLinkSecret, state.proxmoxLinkVerifyTls, state.proxmoxLinkServerName))
-  # The typed secret never outlives the request, saved or refused.
+    state.proxmoxLinkSecret, state.proxmoxLinkVerifyTls, state.proxmoxLinkServerName, state.proxmoxLinkCa))
+  # The typed secret and CA text never outlive the request, saved or refused.
   state.proxmoxLinkSecret = ""
+  state.proxmoxLinkCa = ""
+  if state.extensionError.len == 0 and state.providerAuthPrompt == "proxmox":
+    state.providerAuthPrompt = ""
+  redraw(kxi)
 
 proc saveTailscaleLink*(state: AppState) {.async.} =
   ## Saves this account's own Tailscale OAuth client; the AI service keeps the secret encrypted.
@@ -224,6 +228,29 @@ proc saveTailscaleLink*(state: AppState) {.async.} =
     return
   await changeExtension(state, "link_save", tailscaleLinkPayload(state.tailscaleLinkClientId,
     state.tailscaleLinkSecret))
+  state.tailscaleLinkSecret = ""
+  if state.extensionError.len == 0 and state.providerAuthPrompt == "tailscale":
+    state.providerAuthPrompt = ""
+  redraw(kxi)
+
+proc saveJiraLink*(state: AppState) {.async.} =
+  ## Saves this account's own Jira credentials encrypted; never returns the API token.
+  let existing = linkOf(serverLinks(state.extensionCatalog), "jira").kind.len > 0
+  if not jiraLinkReady(state.jiraLinkBaseUrl, state.jiraLinkEmail, state.jiraLinkApiToken, existing):
+    return
+  await changeExtension(state, "link_save", jiraLinkPayload(
+    state.jiraLinkBaseUrl, state.jiraLinkEmail, state.jiraLinkApiToken))
+  state.jiraLinkApiToken = ""
+  if state.extensionError.len == 0 and state.providerAuthPrompt == "jira":
+    state.providerAuthPrompt = ""
+  redraw(kxi)
+
+proc closeProviderAuthPrompt*(state: AppState) =
+  ## Dismiss without retaining a typed secret in client memory.
+  state.providerAuthPrompt = ""
+  state.jiraLinkApiToken = ""
+  state.proxmoxLinkSecret = ""
+  state.proxmoxLinkCa = ""
   state.tailscaleLinkSecret = ""
 
 proc removeServerLink*(state: AppState, kind: string) {.async.} =

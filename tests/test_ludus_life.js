@@ -75,6 +75,12 @@ test("a woken agent walks from his cell to his station and works there with his 
   assert.deepEqual([figure.x, figure.z, figure.facing], [station.spot.x, station.spot.z, station.spot.facing]);
 });
 
+test("answer synthesis gives the named agent a talking pose", () => {
+  const layout = world({hub: "speaking"});
+  const figure = byAgent(run(layout, 10).frames.at(-1), "hub");
+  assert.equal(figure.pose, "talk");
+});
+
 test("each awake state has its own place and pose", () => {
   const layout = world({hub: "working", "access-specialist": "waiting", "jira-specialist": "thinking",
                         "networking-specialist": "hurt", "proxmox-specialist": "celebrating"});

@@ -211,13 +211,17 @@ proc stationLabel(seat: RoomSeat): string =
     (if seat.pose == rpAway: "at the " & gladiatorTitle(seat.visiting).toLowerAscii & "'s station"
      else: presenceWord(seat.presence))
 
-proc drawWorld3d(scene: seq[Gladiator]) =
+proc drawWorld3d(state: AppState, scene: seq[Gladiator]) =
   ## The ludus in 3D: the same seats, on world.nim's floor, and the owner (the lanista).
   let seats = roomSeats(scene)
   var names: seq[string]
   for seat in seats: names.add stationLabel(seat)
-  showWorld3d(worldHost, room3dSeats(seats), worldLabel(names, worldWalk.tile), worldColumns(worldRoster),
-              worldWalk.tile,
+  showWorld3d(
+    worldHost,
+    room3dSeats(seats, state.run),
+    worldLabel(names, worldWalk.tile),
+    worldColumns(worldRoster),
+    worldWalk.tile,
               worldWalk.walking, worldMotion, worldWalk.card, proc() =
                 if not worldLoaded:
                   worldLoaded = true
@@ -419,4 +423,4 @@ proc renderRoomOverlay*(state: AppState): VNode =
       renderCard(state, scene)
     renderDockedChat(state)
   if drawn3d:
-    drawWorld3d(scene)
+    drawWorld3d(state, scene)

@@ -14,15 +14,15 @@
   const TONES = ["#111111", "#3a3a3a", "#6b6b6b", "#a8a8a8", "#e8e8e8"];
   const [INK, DARK, MID, LIGHT, PALE] = TONES;
   // Parts that give light rather than take it: fire, thought dots, sleep marks, floor rings.
-  const UNLIT_PARTS = ["fire", "thought", "zed", "ring"];
+  const UNLIT_PARTS = ["fire", "thought", "zed", "ring", "speech"];
   const TILE = 20;
   const FACINGS = ["south", "east", "north", "west"];
 
   // How many frames each pose has; a frame lasts FRAME_MS[pose] milliseconds in the renderer.
-  const FRAMES = {rest: 1, stride: 4, think: 2, "work-scribe": 2, "work-forge": 2, "work-brazier": 2, "work-gate": 2,
+  const FRAMES = {rest: 1, stride: 4, think: 2, talk: 2, "work-scribe": 2, "work-forge": 2, "work-brazier": 2, "work-gate": 2,
                   "work-tribunal": 2, wait: 1, strike: 2, spar: 2, drink: 2, sleep: 2, cheer: 2, hurt: 1};
   const POSES = Object.keys(FRAMES);
-  const FRAME_MS = {rest: 1000, stride: 150, think: 700, "work-scribe": 420, "work-forge": 260, "work-brazier": 520,
+  const FRAME_MS = {rest: 1000, stride: 150, think: 700, talk: 520, "work-scribe": 420, "work-forge": 260, "work-brazier": 520,
                     "work-gate": 480, "work-tribunal": 640, wait: 1000, strike: 300, spar: 280, drink: 900,
                     sleep: 1100, cheer: 320, hurt: 1000};
 
@@ -70,6 +70,7 @@
     switch (pose) {
       case "stride": return {stride: [1, 0, -1, 0][frame % 4], bob: frame % 2, arms: "swing"};
       case "think": return {arms: "chin", dots: step + 2};
+      case "talk": return {arms: "proclaim", step, speech: step + 1};
       case "work-scribe": return {arms: "write", tool: "tablet", step};
       case "work-forge": return {arms: "hammer", tool: "hammer", step};
       case "work-brazier": return {arms: "stoke", tool: "poker", step};
@@ -117,6 +118,10 @@
     head(b, gear, 3, shoulder + 1, 3 + lean);
     shield(b, gear, hip, shoulder, p);
     arms(b, gear, shoulder, hip, p, lean);
+    if (p.speech) {
+      b.put(7, shoulder + 6, 7, PALE, "speech");
+      if (p.speech > 1) b.put(8, shoulder + 6, 7, PALE, "speech");
+    }
     return finish(b);
   }
 

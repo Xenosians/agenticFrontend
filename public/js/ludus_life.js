@@ -18,7 +18,8 @@
   const STROLL_SPEED = 16;        // an idle stroll
   const RISE_MS = 500;            // getting up from the cot before walking
   const PAUSE_MS = [5000, 12000]; // how long a stroller stays at each place
-  const VISIT_POSE = {thinking: "think", working: "think", waiting: "wait", celebrating: "cheer", hurt: "hurt"};
+  const VISIT_POSE = {thinking: "think", working: "think", speaking: "talk", waiting: "wait",
+                      celebrating: "cheer", hurt: "hurt"};
 
   function random(seed) {
     // mulberry32: small, fast and the same everywhere.
@@ -122,7 +123,8 @@
         // facing him: both stay in view instead of hiding each other.
         goal = {spot: {x: (visited.tile.x - 1) * tile + 8, z: visited.tile.y * tile + 12, y: 0, facing: "east"},
                 pose: VISIT_POSE[seat.state]};
-      } else if (seat.state === "thinking") goal = {spot: station.spot, pose: "think"};
+      } else if (seat.state === "speaking") goal = {spot: station.spot, pose: "talk"};
+      else if (seat.state === "thinking") goal = {spot: station.spot, pose: "think"};
       else if (seat.state === "working") goal = {spot: station.spot, pose: `work-${station.kind}`};
       else if (seat.state === "waiting") goal = {spot: {...station.spot, facing: "south"}, pose: "wait"};
       else if (seat.state === "celebrating") goal = {spot: station.spot, pose: "cheer"};

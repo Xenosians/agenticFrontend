@@ -3,7 +3,7 @@
 ## into the plain data the renderer draws and mounts or removes it; Nim keeps the state.
 
 import std/[json, jsffi, strutils]
-import ludus, agent_presence
+import types, ludus, agent_presence
 
 type Room3dSeat* = object
   agent*, state*, screen*, visiting*: string
@@ -18,11 +18,22 @@ proc screenWord*(screen: RoomScreen): string =
   const words: array[RoomScreen, string] = ["off", "on", "working", "training", "done", "error"]
   words[screen]
 
-proc room3dSeats*(seats: seq[RoomSeat]): seq[Room3dSeat] =
-  ## One drawn seat per room seat, same order and states; nothing is added.
+proc room3dSeats*(seats: seq[RoomSeat], run: RunState): seq[Room3dSeat] =
+  ## One drawn seat per room seat. Only the named agent in an active synthesis stage gets the speaking pose.
+  let speaker =
+    if run.active and run.status == "processing" and run.progressStage == "synthesizing":
+      if run.progressAgent.len > 0: run.progressAgent else: hubAgent
+    else:
+      ""
+
   for seat in seats:
-    result.add Room3dSeat(agent: seat.agent, state: presenceState(seat.presence),
-                          screen: screenWord(seat.screen), visiting: seat.visiting)
+    let state = if seat.agent == speaker: "speaking" else: presenceState(seat.presence)
+    result.add Room3dSeat(
+      agent: seat.agent,
+      state: state,
+      screen: screenWord(seat.screen),
+      visiting: seat.visiting
+    )
 
 proc room3dJson*(seats: seq[Room3dSeat]): string =
   var rows = newJArray()

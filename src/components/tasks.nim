@@ -98,9 +98,13 @@ proc renderTasksPanel*(state: AppState): VNode =
           h2(class = "page-title"): text "Tasks"
           p(class = "page-description tasks-note"):
             text "Jira tickets assigned to you and unassigned open ones in your service-desk projects, newest first."
-        button(class = "secondary-action", disabled = state.ticketQueueBusy):
-          text (if state.ticketQueueBusy: "Loading…" else: "Refresh")
-          proc onclick(event: Event, node: VNode) = discard refreshTicketQueue(state)
+        tdiv(class = "page-actions tasks-header-actions"):
+          button(class = "plugin-primary", `aria-label` = "Create Jira ticket"):
+            text "Create ticket"
+            proc onclick(event: Event, node: VNode) = discard createTicketChat(state)
+          button(class = "secondary-action", disabled = state.ticketQueueBusy):
+            text (if state.ticketQueueBusy: "Loading…" else: "Refresh")
+            proc onclick(event: Event, node: VNode) = discard refreshTicketQueue(state)
       form(class = "tasks-filters", role = "search", `aria-label` = "Filter tickets"):
         tdiv(class = "plugin-field"):
           label(`for` = "ticketStatusFilter"): text "Status"

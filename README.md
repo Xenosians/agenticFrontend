@@ -82,13 +82,21 @@ window.AGENTIC_CONFIG = Object.freeze({
 
 `healthIntervalMs` is optional: it sets how often the status bar re-reads public service health. Without it, health is read at sign-in and on an explicit refresh.
 
-Serve the `public` directory, for example:
+Serve the `public` directory with the hardened development server:
 
 ```bash
-python -m http.server 8080 -d public
+python3 scripts/serve.py
 ```
 
-Open `http://127.0.0.1:8080`. Phoenix must be running with a matching allowed frontend origin and cookie policy. The AI service must be running for chat execution and connection management. Backend registration/verification requires its configured mail transport; the local development mailbox is available at `http://127.0.0.1:4000/dev/mailbox` when enabled.
+It serves only `public`, returns 404 for directories and dot-prefixed paths, and sends the same
+Content-Security-Policy and browser headers as the production nginx container (with the loopback
+API origin added to `connect-src` for plain HTTP development).
+
+Open `http://127.0.0.1:8080`. Phoenix must be running with a matching allowed frontend origin and
+cookie policy. The AI service must be running for chat execution and connection management.
+Backend registration/verification requires its configured mail transport. The Swoosh mailbox
+preview is disabled by default; enable it for one development session with `DEV_ROUTES=true` in the
+backend environment (it is never available in production).
 
 The generated `public/js/app.js` is tracked. Rebuild it when changing Nim source.
 `nimble build` also stamps the JavaScript, runtime configuration and stylesheet URLs with their content hashes, so browsers fetch changed assets. After compiling the bundle directly, run `nim e scripts/stamp_assets.nims` before serving or deploying it.

@@ -72,10 +72,14 @@ proc clearExtensionDrafts*(state: AppState) =
   state.datasetReviewed = false
   state.datasetReplaces = ""
   # Another account never sees this one's server link drafts or a typed secret.
+  state.jiraLinkBaseUrl = ""
+  state.jiraLinkEmail = ""
+  state.jiraLinkApiToken = ""
   state.proxmoxLinkUrl = ""
   state.proxmoxLinkTokenId = ""
   state.proxmoxLinkSecret = ""
   state.proxmoxLinkServerName = ""
+  state.proxmoxLinkCa = ""
   state.proxmoxLinkVerifyTls = true
   state.tailscaleLinkClientId = ""
   state.tailscaleLinkSecret = ""

@@ -134,3 +134,18 @@ proc doWorkPlan*(state: AppState) {.async.} =
   if state.activeView != viewChat or state.currentChatId.len == 0: return
   closeWorkPlan(state)
   await submitBackendJob(state, request)
+
+
+proc createTicketChat*(state: AppState) {.async.} =
+  ## Start the existing chat-based, approval-gated Jira create flow from the ticket dashboard.
+  if not state.auth.authenticated: return
+  let currentDraft = state.composerDraft
+  if currentDraft.strip().len > 0 and state.currentChatId.len > 0:
+    state.activeView = viewChat
+    showToast(state, "Your draft was kept. Send it or clear it before starting another ticket request.")
+    redraw(kxi)
+    return
+  await createNewChat(state)
+  if state.activeView != viewChat or state.currentChatId.len == 0: return
+  state.composerDraft = (if currentDraft.strip().len > 0: currentDraft else: "Create a Jira ticket")
+  redraw(kxi)
