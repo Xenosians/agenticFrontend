@@ -2898,3 +2898,23 @@ body {
   .automation-board-entry { flex-direction: column; }
   .automation-board-entry-side { justify-content: space-between; width: 100%; }
 }
+
+/* The owner's ticket Auto-work queue (owner, 15 Dec 2026): switches, add a ticket, entries with evidence. Monochrome. */
+.ticket-queue { display: flex; flex-direction: column; gap: 12px; margin: 0 0 20px; padding: 0 0 18px; border-bottom: 1px solid var(--border); }
+.ticket-queue-switches { display: flex; flex-direction: column; gap: 6px; }
+.ticket-queue-switch { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; align-items: center; font-size: var(--text-sm); color: var(--text); }
+.ticket-queue-switch input { margin: 0; accent-color: var(--text); }
+.ticket-queue-hint { grid-column: 2; color: var(--text-soft); font-size: var(--text-xs); }
+.ticket-queue-entries { margin: 0; padding: 0; list-style: none; max-height: 420px; overflow-y: auto; border: 1px solid var(--border); border-radius: var(--radius-md); }
+.ticket-queue-entry { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 8px 12px; border-bottom: 1px solid var(--border); font-size: var(--text-sm); }
+.ticket-queue-entry:last-child { border-bottom: 0; }
+.ticket-queue-entry-text { min-width: 0; overflow-wrap: anywhere; color: var(--text); }
+.ticket-queue-entry-text > span { color: var(--text-mid); }
+.ticket-queue-meta, .ticket-queue-reason { display: block; margin-top: 2px; color: var(--text-soft); font-size: var(--text-xs); }
+.ticket-queue-entry[data-state="needs_owner"] .ticket-queue-reason { color: var(--text); font-weight: 600; }
+.ticket-queue-evidence { margin: 6px 0 0; padding: 0 0 0 14px; color: var(--text-mid); font-size: var(--text-xs); }
+.ticket-queue-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+@media (max-width: 640px) {
+  .ticket-queue-entry { flex-direction: column; }
+  .ticket-queue-actions { width: 100%; }
+}

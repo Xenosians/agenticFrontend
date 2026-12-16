@@ -1,0 +1,170 @@
+"""Built ticket Auto-work panel (owner direction, 15 Dec 2026) against isolated APIs: no application or provider effects.
+
+The owner turns the queue and automatic completion on or off, queues a ticket by its key, and retries or cancels an
+entry that needs them. Each change is sent once with the session's CSRF token, then the queue is read back; a lost
+answer is never resent. Evidence of what Janus did is shown per ticket. Another account is told the panel is the
+machine owner's.
+"""
+import copy
+import unittest
+from urllib.parse import urlparse
+
+from playwright.sync_api import expect
+
+import test_workflows as workflows
+
+DONE, STUCK = "0123456789ab", "abcdefabcdef"
+
+
+def queue(state):
+    entries = [
+        {"id": DONE, "ticket_key": "SUP-41", "summary": "VM 105 is down", "state": "completed", "source": "label",
+         "attempts": 1, "max_attempts": 3, "result_commented": True, "auto_completed": True,
+         "completion_note": "auto_complete", "last_error": None, "updated_at": "2026-12-16T08:00:00Z",
+         "evidence": ["proxmox_guest_start: Started QEMU VM 105 (lab-web); it is running."]},
+        {"id": STUCK, "ticket_key": "SUP-42", "summary": "Reset Bob's VPN", "state": state["stuck"],
+         "source": "owner", "attempts": 1, "max_attempts": 3, "result_commented": False, "auto_completed": False,
+         "completion_note": None, "last_error": "no_change_made" if state["stuck"] == "needs_owner" else None,
+         "updated_at": "2026-12-16T08:05:00Z", "evidence": []},
+    ]
+    entries += state["added"]
+    return {"schema": "janus-ticket-queue.v1", "owner_configured": True, "enabled": state["enabled"],
+            "auto_complete": state["auto_complete"], "paused": False,
+            "running": state["enabled"], "max_attempts": 3, "retry_delay_seconds": 30, "done_status": "Done",
+            "counts": {}, "entries": entries}
+
+
+class AutoWorkTests(workflows.WorkflowTests):
+    def setUp(self):
+        self.queue_state = {"enabled": False, "auto_complete": False, "stuck": "needs_owner", "added": []}
+        self.queue_reads, self.queue_writes = 0, []
+        self.queue_owner = "fixture-owner"
+        self.drop_next_change = False
+        super().setUp()
+
+    def route(self, route):
+        request, path = route.request, urlparse(route.request.url).path
+        if request.url.startswith(self.base + "/api/v1/ticket-queue"):
+            if self.owner != self.queue_owner:
+                route.fulfill(status=403, json={"error": "ticket_queue_owner_only",
+                                                "message": "Only the machine owner steers ticket automation."})
+                return
+            if path == "/api/v1/ticket-queue" and request.method == "GET":
+                self.queue_reads += 1
+                route.fulfill(json=queue(self.queue_state))
+                return
+            command = path.removeprefix("/api/v1/ticket-queue/")
+            body = request.post_data_json or {}
+            self.queue_writes.append({"command": command, "body": copy.deepcopy(body),
+                                      "csrf": request.headers.get("x-csrf-token")})
+            if command == "config":
+                self.queue_state.update({key: value for key, value in body.items()
+                                         if key in {"enabled", "auto_complete"}})
+            elif command == "enqueue" and body.get("ticket_key") == "SUP-41":
+                route.fulfill(status=409, json={"error": "ticket_already_queued",
+                                                "message": "SUP-41 is already in the queue."})
+                return
+            elif command == "enqueue":
+                self.queue_state["added"].append({"id": "fedcba987654", "ticket_key": body["ticket_key"],
+                                                  "state": "queued", "source": "owner", "attempts": 0,
+                                                  "max_attempts": 3})
+            elif command == "entries/retry":
+                self.queue_state["stuck"] = "queued"
+            if self.drop_next_change:
+                self.drop_next_change = False
+                route.abort()                       # the change happened; its answer is lost
+                return
+            route.fulfill(json={"ok": True})
+            return
+        super().route(route)
+
+    def open_panel(self):
+        self.open_first_chat()
+        self.open_automation_page()
+        expect(self.page.get_by_role("region", name="Ticket auto-work")).to_be_visible()
+        expect(self.page.locator(".ticket-queue-entry")).to_have_count(2)
+
+    def test_the_owner_sees_each_ticket_with_its_state_and_evidence(self):
+        self.open_panel()
+        region = self.page.get_by_role("region", name="Ticket auto-work")
+        done = region.locator('.ticket-queue-entry[data-ticket="SUP-41"]')
+        expect(done).to_contain_text("Done")
+        expect(done).to_contain_text("from its janus label")
+        expect(done).to_contain_text("result commented")
+        expect(done.get_by_role("list", name="What Janus did on SUP-41")).to_contain_text(
+            "proxmox_guest_start: Started QEMU VM 105 (lab-web); it is running.")
+        stuck = region.locator('.ticket-queue-entry[data-ticket="SUP-42"]')
+        expect(stuck).to_contain_text("Needs you")
+        expect(stuck).to_contain_text("Janus only read; the requested change did not happen.")
+        # A finished ticket offers no action; the stuck one offers Retry and Cancel.
+        expect(done.get_by_role("button")).to_have_count(0)
+        expect(stuck.get_by_role("button", name="Retry SUP-42")).to_be_visible()
+        expect(stuck.get_by_role("button", name="Cancel SUP-42")).to_be_visible()
+        self.assertEqual(self.queue_writes, [])
+        self.assert_clean()
+
+    def test_each_switch_is_sent_once_with_csrf_and_read_back(self):
+        self.open_panel()
+        region = self.page.get_by_role("region", name="Ticket auto-work")
+        region.locator('[data-switch="enabled"] input').click()
+        expect(self.page.get_by_text("Auto-work turned on.", exact=True)).to_be_visible()
+        expect(region.locator('[data-switch="enabled"] input')).to_be_checked()
+        region.locator('[data-switch="auto_complete"] input').click()
+        expect(self.page.get_by_text("Finished tickets now move to Done.", exact=True)).to_be_visible()
+        expect(region.locator('[data-switch="auto_complete"] input')).to_be_checked()
+        self.assertEqual([(w["command"], w["body"], w["csrf"]) for w in self.queue_writes],
+                         [("config", {"enabled": True}, "fixture-csrf"),
+                          ("config", {"auto_complete": True}, "fixture-csrf")])
+        self.assert_clean()
+
+    def test_queue_a_ticket_retry_one_and_a_refusal_keeps_the_ais_sentence(self):
+        self.open_panel()
+        key = self.page.locator("#ticketQueueKey")
+        key.fill("sup-50")
+        self.page.get_by_role("button", name="Queue ticket", exact=True).click()
+        expect(self.page.get_by_text("SUP-50 queued.", exact=True)).to_be_visible()
+        expect(self.page.locator('.ticket-queue-entry[data-ticket="SUP-50"]')).to_contain_text("Waiting")
+        key.fill("SUP-41")
+        self.page.get_by_role("button", name="Queue ticket", exact=True).click()
+        expect(self.page.get_by_text("SUP-41 is already in the queue.", exact=True)).to_be_visible()
+        self.page.get_by_role("button", name="Retry SUP-42", exact=True).click()
+        expect(self.page.get_by_text("SUP-42 queued again.", exact=True)).to_be_visible()
+        expect(self.page.locator('.ticket-queue-entry[data-ticket="SUP-42"]')).to_contain_text("Waiting")
+        self.assertEqual([(w["command"], w["body"]) for w in self.queue_writes],
+                         [("enqueue", {"ticket_key": "SUP-50"}), ("enqueue", {"ticket_key": "SUP-41"}),
+                          ("entries/retry", {"entry_id": STUCK})])
+        self.errors = [error for error in self.errors if "409" not in error]
+        self.assert_clean()
+
+    def test_a_lost_answer_is_never_resent_and_the_panel_shows_what_the_server_holds(self):
+        self.open_panel()
+        self.drop_next_change = True
+        self.page.get_by_role("region", name="Ticket auto-work").locator('[data-switch="enabled"] input').click()
+        expect(self.page.get_by_text("Auto-work turned on is unconfirmed: the server did not answer.",
+                                     exact=False)).to_be_visible()
+        # The change did happen: the read-back shows it; it was sent exactly once.
+        expect(self.page.locator('[data-switch="enabled"] input')).to_be_checked()
+        self.assertEqual([w["command"] for w in self.queue_writes], ["config"])
+        self.errors = [error for error in self.errors if "ERR_FAILED" not in error and "Failed to load" not in error]
+        self.assert_clean()
+
+    def test_another_account_is_told_the_panel_belongs_to_the_owner(self):
+        self.queue_owner = "someone-else"
+        self.open_first_chat()
+        self.open_automation_page()
+        expect(self.page.get_by_text("Ticket auto-work belongs to this machine's owner account.",
+                                     exact=True)).to_be_visible()
+        expect(self.page.locator(".ticket-queue-entry")).to_have_count(0)
+        expect(self.page.locator("#ticketQueueKey")).to_have_count(0)
+        self.assertEqual(self.queue_writes, [])
+        self.errors = [error for error in self.errors if "403" not in error]
+        self.assert_clean()
+
+
+def load_tests(loader, _tests, _pattern):
+    return unittest.TestSuite(AutoWorkTests(name) for name in loader.getTestCaseNames(AutoWorkTests)
+                             if name in AutoWorkTests.__dict__)
+
+
+if __name__ == "__main__":
+    unittest.main()

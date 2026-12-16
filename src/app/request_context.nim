@@ -7,6 +7,7 @@ import feedback_review
 import learning
 import workflows
 import automation_board
+import auto_work
 import engineering
 
 type
@@ -206,6 +207,15 @@ proc clearOperations*(state: AppState) =
   state.automationBoardNotice = ""
   state.automationPauseReason = ""
   state.automationBoardOwnerOnly = false
+  # Ticket auto-work belongs to the machine owner: nothing of it survives an account change.
+  inc state.autoWorkEpoch
+  state.autoWork = AutoWorkPanel()
+  state.autoWorkLoading = false
+  state.autoWorkSending = false
+  state.autoWorkOwnerOnly = false
+  state.autoWorkErrorText = ""
+  state.autoWorkNotice = ""
+  state.autoWorkKey = ""
   # Topologies, drift reports and netlist reports belong to the signed-in owner.
   inc state.engineeringEpoch
   state.engineeringTopologies = @[]
@@ -316,6 +326,13 @@ proc beginAutomationBoardRequest*(state: AppState): OperationsRequestContext =
 
 proc matchesAutomationBoardRequest*(state: AppState, request: OperationsRequestContext): bool =
   matchesAccount(state, request.account) and state.automationBoardEpoch == request.epoch
+
+proc beginAutoWorkRequest*(state: AppState): OperationsRequestContext =
+  inc state.autoWorkEpoch
+  OperationsRequestContext(account: accountContext(state), epoch: state.autoWorkEpoch)
+
+proc matchesAutoWorkRequest*(state: AppState, request: OperationsRequestContext): bool =
+  matchesAccount(state, request.account) and state.autoWorkEpoch == request.epoch
 
 proc beginEngineeringRequest*(state: AppState): OperationsRequestContext =
   inc state.engineeringEpoch

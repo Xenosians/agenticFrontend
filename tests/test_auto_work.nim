@@ -1,0 +1,48 @@
+import std/[json, strutils, unittest]
+import ../src/app/auto_work
+
+# The queue as the AI sends it through Phoenix (services/ticket_queue.py status()).
+let answer = %*{
+  "schema": "janus-ticket-queue.v1",
+  "owner_configured": true, "enabled": true, "auto_complete": true, "paused": false, "running": true,
+  "max_attempts": 3, "retry_delay_seconds": 30, "done_status": "Done", "counts": {"queued": 1},
+  "entries": [
+    {"id": "0123456789ab", "ticket_key": "SUP-41", "summary": "VM 105 is down", "state": "completed",
+     "source": "label", "attempts": 1, "max_attempts": 3, "result_commented": true, "auto_completed": true,
+     "completion_note": "auto_complete", "last_error": nil, "updated_at": "2026-12-16T08:00:00Z",
+     "evidence": ["proxmox_guest_start: Started VM 105.", 42]},
+    {"id": "abcdefabcdef", "ticket_key": "SUP-42", "state": "needs_owner", "source": "owner",
+     "last_error": "no_change_made", "attempts": 1, "max_attempts": 3},
+    {"id": "", "ticket_key": "SUP-43"},
+    "not a row"]}
+
+suite "ticket auto-work queue":
+  test "the queue's switches and rows are read; rows in an unknown shape are left out":
+    let panel = parseAutoWork(answer)
+    check panel.loaded and panel.enabled and panel.autoComplete and panel.running and not panel.paused
+    check panel.maxAttempts == 3 and panel.doneStatus == "Done"
+    check panel.entries.len == 2
+    check panel.entries[0].ticketKey == "SUP-41" and panel.entries[0].resultCommented
+    check panel.entries[0].evidence == @["proxmox_guest_start: Started VM 105."]
+    check panel.entries[1].lastError == "no_change_made"
+
+  test "an answer without the queue's schema is refused, not shown as an empty queue":
+    expect ValueError: discard parseAutoWork(%*{"enabled": true, "entries": []})
+    expect ValueError: discard parseAutoWork(newJArray())
+    expect ValueError: discard parseAutoWork(nil)
+
+  test "states and reasons read as plain words":
+    check stateLabel("needs_owner") == "Needs you"
+    check stateLabel("awaiting_approval") == "Waiting for your approval"
+    check stateLabel("something_new") == "Something new"
+    check reasonLabel("no_change_made") == "Janus only read; the requested change did not happen."
+    check reasonLabel("ticket_comment_outcome_unknown").startsWith("The outcome could not be confirmed")
+    check reasonLabel("") == ""
+
+  test "each row offers only the actions its state allows":
+    let panel = parseAutoWork(answer)
+    check not canRetry(panel.entries[0]) and not canCancel(panel.entries[0]) and not canComplete(panel.entries[0])
+    check canRetry(panel.entries[1]) and canCancel(panel.entries[1])
+    let open = AutoWorkEntry(state: "completed", completionNote: "auto_complete_off")
+    check canComplete(open)
+    check sourceLabel("label") == "from its janus label" and sourceLabel("owner") == "added by you"

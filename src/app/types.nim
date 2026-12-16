@@ -11,6 +11,7 @@ import knowledge
 import learning
 import workflows
 import automation_board
+import auto_work
 import engineering
 import answer_references
 import skills
@@ -265,6 +266,11 @@ type
     automationBoardError*, automationBoardNotice*, automationPauseReason*: string
     automationBoardOwnerOnly*: bool
     automationBoardEpoch*: int
+    ## The owner's ticket Auto-work queue (owner, 15 Dec 2026): its switches and entries, a change in flight.
+    autoWork*: AutoWorkPanel
+    autoWorkLoading*, autoWorkSending*, autoWorkOwnerOnly*: bool
+    autoWorkErrorText*, autoWorkNotice*, autoWorkKey*: string
+    autoWorkEpoch*: int
     engineeringTopologies*: seq[TopologySummary]
     engineeringDraft*: TopologyDraft
     engineeringDrift*: DriftReport
