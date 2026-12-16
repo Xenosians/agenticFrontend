@@ -14,6 +14,7 @@ from playwright.sync_api import expect
 import test_workflows as workflows
 
 DONE, STUCK = "0123456789ab", "abcdefabcdef"
+APPROVAL_CHAT = "0123456789abcdef" * 2   # a ticket's own auto-work chat, as Phoenix names it (32 lowercase hex)
 
 
 def queue(state):
@@ -44,6 +45,9 @@ class AutoWorkTests(workflows.WorkflowTests):
 
     def route(self, route):
         request, path = route.request, urlparse(route.request.url).path
+        if path == f"/api/v2/chats/{APPROVAL_CHAT}/history":
+            route.fulfill(json={"messages": [{"role": "user", "content": "Ticket SUP-44 approval chat"}]})
+            return
         if request.url.startswith(self.base + "/api/v1/ticket-queue"):
             if self.owner != self.queue_owner:
                 route.fulfill(status=403, json={"error": "ticket_queue_owner_only",
@@ -146,6 +150,27 @@ class AutoWorkTests(workflows.WorkflowTests):
         expect(self.page.locator('[data-switch="enabled"] input')).to_be_checked()
         self.assertEqual([w["command"] for w in self.queue_writes], ["config"])
         self.errors = [error for error in self.errors if "ERR_FAILED" not in error and "Failed to load" not in error]
+        self.assert_clean()
+
+    def test_an_entry_waiting_for_approval_opens_its_own_chat(self):
+        """The approval card lives in the ticket's own auto-work chat; the panel takes the owner straight there."""
+        self.queue_state["added"].append({"id": "fedcba987654", "ticket_key": "SUP-44", "summary": "Start VM 103",
+                                          "state": "awaiting_approval", "source": "label", "attempts": 1,
+                                          "max_attempts": 3, "chat_id": APPROVAL_CHAT})
+        self.open_first_chat()
+        self.open_automation_page()
+        region = self.page.get_by_role("region", name="Ticket auto-work")
+        waiting = region.locator('.ticket-queue-entry[data-ticket="SUP-44"]')
+        expect(waiting).to_contain_text("Waiting for your approval")
+        # Only the waiting entry offers it: a finished one and one without its chat do not.
+        expect(region.locator('.ticket-queue-entry[data-ticket="SUP-41"]').get_by_role(
+            "button", name="Open the chat of SUP-41")).to_have_count(0)
+        expect(region.locator('.ticket-queue-entry[data-ticket="SUP-42"]').get_by_role(
+            "button", name="Open the chat of SUP-42")).to_have_count(0)
+        waiting.get_by_role("button", name="Open the chat of SUP-44", exact=True).click()
+        expect(self.page.get_by_text("Ticket SUP-44 approval chat", exact=True)).to_be_visible()
+        expect(self.page.get_by_role("region", name="Ticket auto-work")).to_have_count(0)
+        self.assertEqual(self.queue_writes, [])
         self.assert_clean()
 
     def test_another_account_is_told_the_panel_belongs_to_the_owner(self):

@@ -6,6 +6,7 @@ type
   AutoWorkEntry* = object
     ## One ticket in the queue, newest last as the server sends them.
     id*, ticketKey*, summary*, state*, source*, lastError*, completionNote*, updatedAt*: string
+    chatId*: string  ## The ticket's own auto-work chat (where its approval card waits), or "".
     attempts*, maxAttempts*: int
     resultCommented*, autoCompleted*: bool
     evidence*: seq[string]
@@ -30,6 +31,11 @@ proc int0(node: JsonNode, key: string): int =
 proc flag(node: JsonNode, key: string): bool =
   node != nil and node.kind == JObject and node.hasKey(key) and node[key].kind == JBool and node[key].getBool
 
+proc chatIdOf(row: JsonNode): string =
+  ## Phoenix's chat ids are 32 lowercase hex characters; anything else is never used to open a chat.
+  let value = str(row, "chat_id")
+  if value.len == 32 and value.allCharsInSet({'0'..'9', 'a'..'f'}): value else: ""
+
 proc parseAutoWork*(data: JsonNode): AutoWorkPanel =
   ## An answer without the queue's schema is an error; rows in an unknown shape are left out.
   if data == nil or data.kind != JObject or str(data, "schema") != autoWorkSchema:
@@ -49,7 +55,7 @@ proc parseAutoWork*(data: JsonNode): AutoWorkPanel =
                              state: str(row, "state"), source: str(row, "source"),
                              lastError: str(row, "last_error"), completionNote: str(row, "completion_note"),
                              updatedAt: str(row, "updated_at"), attempts: int0(row, "attempts"),
-                             maxAttempts: int0(row, "max_attempts"),
+                             maxAttempts: int0(row, "max_attempts"), chatId: chatIdOf(row),
                              resultCommented: flag(row, "result_commented"),
                              autoCompleted: flag(row, "auto_completed"))
       if row.hasKey("evidence") and row["evidence"].kind == JArray:
@@ -91,6 +97,9 @@ proc canRetry*(entry: AutoWorkEntry): bool = entry.state in ["needs_owner", "fai
 proc canCancel*(entry: AutoWorkEntry): bool = entry.state in ["queued", "retry_wait", "needs_owner", "awaiting_approval"]
 proc canComplete*(entry: AutoWorkEntry): bool =
   entry.state == "completed" and not entry.autoCompleted and entry.completionNote == "auto_complete_off"
+proc canOpenChat*(entry: AutoWorkEntry): bool =
+  ## The ticket's chat holds what the owner must act on: an approval card, or the reason it needs them.
+  entry.chatId.len > 0 and entry.state in ["awaiting_approval", "needs_owner"]
 
 proc sourceLabel*(source: string): string =
   if source == "label": "from its janus label" else: "added by you"

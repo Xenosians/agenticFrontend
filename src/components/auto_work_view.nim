@@ -5,6 +5,7 @@ import std/[strutils]
 import ../app/types
 import ../app/auto_work
 import ../app/auto_work_bridge
+import ../app/auth_bridge
 
 proc renderSwitch(state: AppState, key, label, hint: string, value: bool): VNode =
   result = buildHtml(label(class = "ticket-queue-switch", `data-switch` = cstring(key))):
@@ -18,7 +19,13 @@ proc renderEntryActions(state: AppState, entry: AutoWorkEntry): VNode =
   ## Its own proc so each row's buttons close over that row's id (a loop variable would be the last row's).
   let id = entry.id
   let key = entry.ticketKey
+  let chatId = entry.chatId
   result = buildHtml(tdiv(class = "ticket-queue-actions")):
+    if canOpenChat(entry):
+      # The approval card (or why the ticket needs the owner) is in the ticket's own auto-work chat.
+      button(class = "secondary-action", `aria-label` = cstring("Open the chat of " & key)):
+        text "Open chat"
+        proc onclick(event: Event, n: VNode) = discard selectChat(state, chatId)
     if canRetry(entry):
       button(class = "secondary-action", disabled = autoWorkBusy(state), `aria-label` = cstring("Retry " & key)):
         text "Retry"

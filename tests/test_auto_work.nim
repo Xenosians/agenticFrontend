@@ -13,6 +13,8 @@ let answer = %*{
      "evidence": ["proxmox_guest_start: Started VM 105.", 42]},
     {"id": "abcdefabcdef", "ticket_key": "SUP-42", "state": "needs_owner", "source": "owner",
      "last_error": "no_change_made", "attempts": 1, "max_attempts": 3},
+    {"id": "fedcba987654", "ticket_key": "SUP-44", "state": "awaiting_approval", "source": "label",
+     "chat_id": "0123456789abcdef0123456789abcdef", "attempts": 1, "max_attempts": 3},
     {"id": "", "ticket_key": "SUP-43"},
     "not a row"]}
 
@@ -21,10 +23,28 @@ suite "ticket auto-work queue":
     let panel = parseAutoWork(answer)
     check panel.loaded and panel.enabled and panel.autoComplete and panel.running and not panel.paused
     check panel.maxAttempts == 3 and panel.doneStatus == "Done"
-    check panel.entries.len == 2
+    check panel.entries.len == 3
     check panel.entries[0].ticketKey == "SUP-41" and panel.entries[0].resultCommented
     check panel.entries[0].evidence == @["proxmox_guest_start: Started VM 105."]
     check panel.entries[1].lastError == "no_change_made"
+
+  test "an entry's own chat is kept only when it is a chat id":
+    let panel = parseAutoWork(answer)
+    check panel.entries[2].chatId == "0123456789abcdef0123456789abcdef"
+    check panel.entries[0].chatId == "" and panel.entries[1].chatId == ""
+    for odd in [%*"../chats", %*"0123456789ABCDEF0123456789ABCDEF", %*"0123", %*42]:
+      let row = %*{"schema": "janus-ticket-queue.v1", "entries": [{"id": "0123456789ab", "ticket_key": "SUP-45",
+                                                                    "state": "awaiting_approval"}]}
+      row["entries"][0]["chat_id"] = odd
+      check parseAutoWork(row).entries[0].chatId == ""
+
+  test "the chat opens from an entry only while it waits for the owner and has its chat":
+    let panel = parseAutoWork(answer)
+    check canOpenChat(panel.entries[2])
+    check not canOpenChat(panel.entries[0]) and not canOpenChat(panel.entries[1])
+    check not canOpenChat(AutoWorkEntry(state: "awaiting_approval"))
+    check canOpenChat(AutoWorkEntry(state: "needs_owner", chatId: "0123456789abcdef0123456789abcdef"))
+    check not canOpenChat(AutoWorkEntry(state: "completed", chatId: "0123456789abcdef0123456789abcdef"))
 
   test "an answer without the queue's schema is refused, not shown as an empty queue":
     expect ValueError: discard parseAutoWork(%*{"enabled": true, "entries": []})
