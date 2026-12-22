@@ -15,6 +15,7 @@ import backend_bridge
 import ../api/http_call
 import ../api/work_overview
 import ../config/runtime_config
+import run_graph
 
 var ticketEpoch, assetEpoch, planEpoch: int
 
@@ -75,6 +76,41 @@ proc refreshAssetInventory*(state: AppState) {.async.} =
 proc openTasks*(state: AppState) =
   setActiveView(state, viewTasks)
   if not state.ticketQueueBusy: discard refreshTicketQueue(state)
+
+var runGraphEpoch: int
+
+proc toggleRunGraph*(state: AppState, jobId: string) {.async.} =
+  ## Show (or hide) the recorded steps of one job: which node ran, what it decided and why, its tokens and time.
+  ## Read-only; a reply after sign-out, another job's toggle or a newer read is dropped.
+  if not state.auth.authenticated or not isJobId(jobId): return
+  inc runGraphEpoch
+  if state.runGraphJob == jobId:
+    state.runGraphJob = ""
+    state.runGraph = RunGraphRead()
+    state.runGraphError = ""
+    state.runGraphBusy = false
+    redraw(kxi)
+    return
+  let epoch = runGraphEpoch
+  let session = state.auth.sessionId
+  state.runGraphJob = jobId
+  state.runGraph = RunGraphRead()
+  state.runGraphError = ""
+  state.runGraphBusy = true
+  redraw(kxi)
+  try:
+    let options = newFetchOptions(metod = HttpGet, mode = fmCors, credentials = fcInclude)
+    let response = await sendRequest(frontendConfig.backendBaseUrl & "/api/v1/run-graph/traces?job_id=" & jobId,
+                                     options)
+    if epoch != runGraphEpoch or state.auth.sessionId != session: return
+    if not response.ok:
+      raise newException(ValueError, "The recorded steps are not available right now.")
+    state.runGraph = parseRunGraph(decodeJson(response.body))
+  except CatchableError as exc:
+    if epoch == runGraphEpoch and state.auth.sessionId == session: state.runGraphError = exc.msg
+  finally:
+    if epoch == runGraphEpoch and state.auth.sessionId == session: state.runGraphBusy = false
+    redraw(kxi)
 
 proc workOnTicket*(state: AppState, key: string) {.async.} =
   ## Ask Janus for its plan for one ticket; nothing is sent or opened until the owner presses "Do it".

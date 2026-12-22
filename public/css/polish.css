@@ -2918,3 +2918,9 @@ body {
   .ticket-queue-entry { flex-direction: column; }
   .ticket-queue-actions { width: 100%; }
 }
+.run-steps { list-style: none; margin: 8px 0 0; padding: 0; counter-reset: run-step; }
+.run-step { position: relative; padding: 10px 0 10px 26px; border-top: 1px solid var(--border); counter-increment: run-step; }
+.run-step::before { content: counter(run-step); position: absolute; left: 0; top: 11px; width: 18px; font-size: var(--header-control-size); color: var(--text-soft); text-align: right; font-variant-numeric: tabular-nums; }
+.run-step-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.run-step-heading strong { font-size: var(--text-sm); }
+.run-step .operation-note { margin: 4px 0 0; overflow-wrap: anywhere; }

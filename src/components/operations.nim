@@ -8,6 +8,8 @@ import ../app/proxmox_health
 import ../app/tailnet_snapshot
 import ../app/operations_bridge
 import ../app/auth_bridge
+import ../app/run_graph
+import ../app/work_bridge
 
 proc eventKey(event: Event): cstring {.importjs: "#.key".}
 proc stopEvent(event: Event) {.importjs: "((e) => { e.preventDefault(); e.stopPropagation(); })(#)".}
@@ -62,6 +64,43 @@ proc renderMetric(metric: OperationMetric): VNode =
         measurement("Output token cap", tokenLabel(metric.outputTokenCap))
         measurement("Dropped context messages", tokenLabel(metric.droppedMessages))
 
+proc renderRunStep(step: RunStep): VNode =
+  result = buildHtml(li(class = "run-step", `data-node` = cstring(step.node))):
+    tdiv(class = "run-step-heading"):
+      strong: text runNodeLabel(step.node)
+      if step.durationMs.isSome:
+        span(class = "operation-call-outcome"): text durationLabel(step.durationMs)
+    let why = runStepWhy(step)
+    if why.len > 0:
+      p(class = "operation-note"): text why
+    if step.model.len > 0 or step.inputTokens.isSome or step.outputTokens.isSome:
+      p(class = "operation-note mono"):
+        text (if step.model.len > 0: step.model & " · " else: "") &
+          "in " & tokenLabel(step.inputTokens) & " · out " & tokenLabel(step.outputTokens)
+
+proc renderRunGraph(state: AppState, job: OperationJob): VNode =
+  result = buildHtml(section(class = "operation-calls run-graph", `aria-live` = "polite")):
+    h4: text "Steps"
+    if state.runGraphBusy:
+      p(class = "operation-note", role = "status"): text "Reading the recorded steps…"
+    elif state.runGraphError.len > 0:
+      p(class = "operation-note", role = "alert"): text state.runGraphError
+    elif not state.runGraph.enabled:
+      p(class = "operation-note"): text "Step recording is off on this Janus."
+    elif state.runGraph.traces.len == 0:
+      p(class = "operation-note"): text "No steps were recorded for this job (it ran before recording started)."
+    else:
+      for trace in state.runGraph.traces:
+        let (inputTokens, outputTokens) = runTraceTokens(trace)
+        p(class = "operation-note"):
+          text "Attempt " & $trace.attempt & " · " & $trace.steps.len & " steps · " &
+            durationLabel(some(trace.durationMs)) & " · tokens in " & $inputTokens & ", out " & $outputTokens
+        if trace.truncated:
+          p(class = "operation-note", role = "status"): text "Only the first steps were recorded."
+        ol(class = "run-steps"):
+          for step in trace.steps:
+            renderRunStep(step)
+
 proc renderOperationJob(state: AppState, job: OperationJob): VNode =
   # One invocation owns each immutable task/chat target captured by handlers.
   result = buildHtml(article(class = "operation-job", `data-job-id` = cstring(job.jobId))):
@@ -92,6 +131,13 @@ proc renderOperationJob(state: AppState, job: OperationJob): VNode =
             redraw(kxi)
       else:
         span(class = "operation-note"): text "Inference timings: Not recorded"
+      button(class = "secondary-action run-graph-toggle", `aria-expanded` =
+          (if state.runGraphJob == job.jobId: cstring"true" else: cstring"false")):
+        text (if state.runGraphJob == job.jobId: "Hide steps" else: "Show steps")
+        proc onclick(event: Event, node: VNode) =
+          discard toggleRunGraph(state, job.jobId)
+    if state.runGraphJob == job.jobId:
+      renderRunGraph(state, job)
     if state.operationsExpandedJob == job.jobId:
       section(class = "operation-calls"):
         h4: text "Recorded calls · " & $job.metrics.len

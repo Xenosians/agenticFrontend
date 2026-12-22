@@ -1,6 +1,7 @@
 import std/json
 import workflow_request
 import operations_snapshot
+import run_graph
 import proxmox_snapshot
 import proxmox_actions
 import tailnet_snapshot
@@ -193,6 +194,9 @@ type
     operationsBusy*, operationsLoaded*: bool
     operationsError*, operationsExpandedJob*: string
     operationsEpoch*: int
+    runGraphJob*, runGraphError*: string  ## the job whose steps are open in Operations
+    runGraphBusy*: bool
+    runGraph*: RunGraphRead
     proxmox*: ProxmoxSnapshot
     proxmoxBusy*, proxmoxLoaded*: bool
     proxmoxError*: string

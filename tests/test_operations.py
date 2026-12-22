@@ -37,6 +37,24 @@ def snapshot():
             "jobs": [job("a", "first", "processing", [metric()]), job("b", "second", "completed", [])]}
 
 
+def run_graph_traces():
+    """One job's recorded steps as the AI keeps them (services/run_graph.py): names, counts, times; no text."""
+    return {"enabled": True, "traces": [
+        {"schema": "janus-run-trace.v1", "job_id": "a" * 32, "attempt": 1, "status": "success",
+         "started_at": "2026-10-26T08:00:01Z", "duration_ms": 4200.0, "truncated": False,
+         "spans": [
+             {"node": "selector", "started_ms": 1.0, "duration_ms": None, "candidates": 2, "capabilities": 3,
+              "fallback": False},
+             {"node": "router", "started_ms": 2.0, "duration_ms": 1500.0, "stage": "semantic_routing",
+              "model": "cc/claude-sonnet-5-5", "input_tokens": 2100, "output_tokens": 180},
+             {"node": "specialist", "started_ms": 1600.0, "agent": "fixture-specialist", "tool": "ticket_get"},
+             {"node": "semantic_guard", "started_ms": 1700.0, "tool": "ticket_get", "status": "allowed",
+              "decision": "allowed_exact"},
+             {"node": "gateway", "started_ms": 1800.0, "tool": "ticket_get", "status": "completed",
+              "approval_required": False},
+             {"node": "answer", "started_ms": 4100.0, "status": "success"}]}]}
+
+
 def proxmox_snapshot():
     return {"ok": True, "status": "success", "provider": "proxmox", "observed_at": "2026-11-06T09:00:00Z",
             "data": {"schema": "proxmox-overview.v1",
@@ -242,6 +260,8 @@ class OperationsTests(navigation.ChatNavigationTests):
         self.tailnet_body = None
         self.owner = "fixture-owner"
         self.history_reads = []
+        self.run_graph_requests = []
+        self.run_graph_body = run_graph_traces()
         super().setUp()
         self.page.set_default_timeout(5000)
 
@@ -301,6 +321,10 @@ class OperationsTests(navigation.ChatNavigationTests):
                     route.fulfill(json=self.tailnet_body or tailnet_overview())
                 else:
                     route.fulfill(status=self.tailnet_status, json=self.tailnet_body or {"error": "tailnet_unavailable"})
+                return
+            if path == "/api/v1/run-graph/traces":
+                self.run_graph_requests.append(request.url)
+                route.fulfill(json=self.run_graph_body)
                 return
             if path == "/api/v1/proxmox/actions":
                 if request.method == "GET":
@@ -890,6 +914,40 @@ class OperationsTests(navigation.ChatNavigationTests):
         historical = self.page.locator('.operation-job[data-job-id="' + "b" * 32 + '"]')
         expect(historical).to_contain_text("Inference timings: Not recorded")
         expect(historical.get_by_role("button", name="Show recorded calls", exact=True)).to_have_count(0)
+        self.assert_safe()
+
+    def test_a_jobs_steps_show_what_each_node_decided_with_its_tokens(self):
+        self.open_operations()
+        row = self.page.locator('.operation-job[data-job-id="' + "a" * 32 + '"]')
+        row.get_by_role("button", name="Show steps", exact=True).click()
+        steps = row.locator(".run-graph .run-step")
+        expect(steps).to_have_count(6)
+        expect(steps.nth(0)).to_contain_text("Candidate selection")
+        expect(steps.nth(0)).to_contain_text("2 candidate specialist(s), 3 capabilities offered")
+        expect(steps.nth(1)).to_contain_text("Hub routing")
+        expect(steps.nth(1)).to_contain_text("cc/claude-sonnet-5-5 · in 2100 · out 180")
+        expect(steps.nth(2)).to_contain_text("fixture-specialist proposed ticket_get")
+        expect(steps.nth(3)).to_contain_text("Allowed ticket_get (allowed exact)")
+        expect(steps.nth(5)).to_contain_text("Finished: success")
+        expect(row.locator(".run-graph")).to_contain_text("Attempt 1 · 6 steps · 4.20 s · tokens in 2100, out 180")
+        # Only this job's steps were asked for, through the session (the owner is never in the request).
+        self.assertEqual(len(self.run_graph_requests), 1)
+        self.assertTrue(self.run_graph_requests[0].endswith("/api/v1/run-graph/traces?job_id=" + "a" * 32))
+        self.assertNotIn("owner", self.run_graph_requests[0])
+        row.get_by_role("button", name="Hide steps", exact=True).click()
+        expect(row.locator(".run-graph")).to_have_count(0)
+        self.assert_safe()
+
+    def test_steps_say_when_recording_is_off_or_none_were_kept(self):
+        self.run_graph_body = {"enabled": False, "traces": []}
+        self.open_operations()
+        row = self.page.locator('.operation-job[data-job-id="' + "b" * 32 + '"]')
+        row.get_by_role("button", name="Show steps", exact=True).click()
+        expect(row.locator(".run-graph")).to_contain_text("Step recording is off on this Janus.")
+        row.get_by_role("button", name="Hide steps", exact=True).click()
+        self.run_graph_body = {"enabled": True, "traces": []}
+        row.get_by_role("button", name="Show steps", exact=True).click()
+        expect(row.locator(".run-graph")).to_contain_text("No steps were recorded for this job")
         self.assert_safe()
 
     def test_proxmox_dashboard_renders_only_observed_inventory(self):
