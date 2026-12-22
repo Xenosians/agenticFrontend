@@ -88,13 +88,17 @@ proc runNodeLabel*(node: string): string =
   of "answer": "Answer"
   else: "Step"
 
+proc plural(count: int, one, many: string): string =
+  $count & " " & (if count == 1: one else: many)
+
 proc runStepWhy*(step: RunStep): string =
   ## One plain sentence saying what the step decided, from its recorded fields only.
   case step.node
   of "selector":
     if step.fallback: "No confident match; the full catalog was offered"
     elif step.candidates.isSome:
-      $step.candidates.get & " candidate specialist(s), " & $step.capabilities.get(0) & " capabilities offered"
+      plural(step.candidates.get, "candidate specialist", "candidate specialists") & ", " &
+        plural(step.capabilities.get(0), "capability", "capabilities") & " offered"
     else: "Candidates selected"
   of "repair": "The plan broke the trusted contract; one repair was allowed"
   of "specialist":
@@ -115,3 +119,15 @@ proc runTraceTokens*(trace: RunTrace): (int, int) =
   for step in trace.steps:
     result[0] += step.inputTokens.get(0)
     result[1] += step.outputTokens.get(0)
+
+proc runTraceTokenLabel*(trace: RunTrace): string =
+  ## "tokens in N, out M"; a side no step recorded reads "not recorded", never 0 (external models report no
+  ## generated-token count).
+  var anyIn, anyOut = false
+  for step in trace.steps:
+    anyIn = anyIn or step.inputTokens.isSome
+    anyOut = anyOut or step.outputTokens.isSome
+  if not anyIn and not anyOut: return "tokens not recorded"
+  let (inputTokens, outputTokens) = runTraceTokens(trace)
+  "tokens in " & (if anyIn: $inputTokens else: "not recorded") & ", out " &
+    (if anyOut: $outputTokens else: "not recorded")

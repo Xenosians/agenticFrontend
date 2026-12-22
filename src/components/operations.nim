@@ -91,10 +91,9 @@ proc renderRunGraph(state: AppState, job: OperationJob): VNode =
       p(class = "operation-note"): text "No steps were recorded for this job (it ran before recording started)."
     else:
       for trace in state.runGraph.traces:
-        let (inputTokens, outputTokens) = runTraceTokens(trace)
         p(class = "operation-note"):
           text "Attempt " & $trace.attempt & " · " & $trace.steps.len & " steps · " &
-            durationLabel(some(trace.durationMs)) & " · tokens in " & $inputTokens & ", out " & $outputTokens
+            durationLabel(some(trace.durationMs)) & " · " & runTraceTokenLabel(trace)
         if trace.truncated:
           p(class = "operation-note", role = "status"): text "Only the first steps were recorded."
         ol(class = "run-steps"):

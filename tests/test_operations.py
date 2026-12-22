@@ -923,13 +923,15 @@ class OperationsTests(navigation.ChatNavigationTests):
         steps = row.locator(".run-graph .run-step")
         expect(steps).to_have_count(6)
         expect(steps.nth(0)).to_contain_text("Candidate selection")
-        expect(steps.nth(0)).to_contain_text("2 candidate specialist(s), 3 capabilities offered")
+        expect(steps.nth(0)).to_contain_text("2 candidate specialists, 3 capabilities offered")
         expect(steps.nth(1)).to_contain_text("Hub routing")
         expect(steps.nth(1)).to_contain_text("cc/claude-sonnet-5-5 · in 2100 · out 180")
         expect(steps.nth(2)).to_contain_text("fixture-specialist proposed ticket_get")
         expect(steps.nth(3)).to_contain_text("Allowed ticket_get (allowed exact)")
         expect(steps.nth(5)).to_contain_text("Finished: success")
         expect(row.locator(".run-graph")).to_contain_text("Attempt 1 · 6 steps · 4.20 s · tokens in 2100, out 180")
+        # A model step that recorded no generated tokens reads "not recorded", never "out 0".
+        self.assertNotIn("out 0", row.locator(".run-graph").inner_text())
         # Only this job's steps were asked for, through the session (the owner is never in the request).
         self.assertEqual(len(self.run_graph_requests), 1)
         self.assertTrue(self.run_graph_requests[0].endswith("/api/v1/run-graph/traces?job_id=" + "a" * 32))

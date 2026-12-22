@@ -40,7 +40,7 @@ suite "run graph":
 
   test "each step says why in one plain sentence from its own fields":
     let steps = parseRunGraph(answer).traces[0].steps
-    check runStepWhy(steps[0]) == "2 candidate specialist(s), 3 capabilities offered"
+    check runStepWhy(steps[0]) == "2 candidate specialists, 3 capabilities offered"
     check runStepWhy(steps[2]) == "proxmox-specialist proposed proxmox_guest_status"
     check runStepWhy(steps[3]) == "Allowed proxmox_guest_status (allowed exact)"
     check runStepWhy(steps[4]) == "proxmox_guest_status: completed"
@@ -56,6 +56,16 @@ suite "run graph":
 
   test "tokens add up over the model steps":
     check runTraceTokens(parseRunGraph(answer).traces[0]) == (3100, 300)
+
+  test "a total with no recorded value reads as not recorded, never as 0":
+    # External models report no generated tokens: the sum of unknowns is unknown.
+    let trace = RunTrace(steps: @[RunStep(node: "router", inputTokens: some(900)),
+                                  RunStep(node: "synthesis", inputTokens: some(100))])
+    check runTraceTokenLabel(trace) == "tokens in 1000, out not recorded"
+    check runTraceTokenLabel(parseRunGraph(answer).traces[0]) == "tokens in 3100, out 300"
+    check runTraceTokenLabel(RunTrace()) == "tokens not recorded"
+    check runStepWhy(RunStep(node: "selector", candidates: some(1), capabilities: some(1))) ==
+      "1 candidate specialist, 1 capability offered"
 
   test "tracing off, or a body in another shape":
     check not parseRunGraph(%*{"enabled": false, "traces": []}).enabled
