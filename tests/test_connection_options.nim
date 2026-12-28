@@ -106,6 +106,39 @@ suite "connection usage settings":
       state.loadConnectionOptions(%*{"id": "connection-1", "backend": backend, "networking_inference": nil})
       check state.connectionNetworkingInference == "dedicated_local"
 
+  test "the choice about reference passages comes from the server and keeps them here unless saved otherwise":
+    let catalog = %*{"reference_passage_options": {
+      "default": "keep_local", "choices": [
+        {"id": "keep_local", "label": "Keep them on this machine"},
+        {"id": "send", "label": "This connection may receive them"},
+        {"id": "send_everything", "label": "Not supported"}]}}
+    check referencePassageChoices(catalog) == @[
+      ("keep_local", "Keep them on this machine"), ("send", "This connection may receive them")]
+    check referencePassageDefault(catalog) == "keep_local"
+    # A server without the setting offers no choice, and nothing is sent about it.
+    check referencePassageChoices(nil).len == 0 and referencePassageDefault(nil) == "keep_local"
+    let state = AppState()
+    state.loadConnectionOptions(%*{"id": "connection-1", "backend": "http"})
+    check state.connectionReferencePassages == "keep_local"
+    state.loadConnectionOptions(%*{"id": "connection-1", "backend": "http", "reference_passages": "send"})
+    check state.connectionReferencePassages == "send"
+    state.loadConnectionOptions(%*{"id": "connection-1", "backend": "http", "reference_passages": "other"})
+    check state.connectionReferencePassages == "keep_local"
+    state.connectionReferencePassages = "send"
+    state.clearConnectionDraft()
+    check state.connectionReferencePassages == ""
+
+  test "only a connection that leaves Janus sends the choice about reference passages":
+    for backend in ["http", "pi", "opencode"]:
+      for choice in ["keep_local", "send"]:
+        let payload = connectionOptionsPayload("", "", "", "", passages = choice, backend = backend)
+        check payload["reference_passages"].getStr == choice
+      check not connectionOptionsPayload("", "", "", "", backend = backend).hasKey("reference_passages")
+    for backend in ["local", "uploaded"]:
+      check not connectionOptionsPayload("", "", "", "", passages = "send", backend = backend).hasKey("reference_passages")
+    expect ValueError:
+      discard connectionOptionsPayload("", "", "", "", passages = "everything")
+
   test "answer, timeout and retry settings are typed numbers and instructions are trimmed text":
     let value = connectionOptionsPayload("", "", "", "", backend = "http",
       settings = AnswerSettings(answerTokens: " 600 ", timeout: "45", retries: "2", retryWait: "1.5",

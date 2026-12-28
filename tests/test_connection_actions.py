@@ -128,6 +128,43 @@ class ConnectionActionTests(navigation.ChatNavigationTests):
         self.assertFalse(overflow)
         self.assertEqual(self.errors, [])
 
+    def test_a_new_connection_keeps_reference_data_here_until_its_owner_allows_it(self):
+        """Owner, 29 Dec 2026: "keep my dataset passages on my own machines"."""
+        self.catalog["reference_passage_options"] = {"default": "keep_local", "choices": [
+            {"id": "keep_local", "label": "Keep them on this machine"},
+            {"id": "send", "label": "This connection may receive them"}]}
+        for choice, hint in ((None, "never sends them to this provider"),
+                             ("send", "go to this provider with your question")):
+            with self.subTest(choice=choice):
+                self.open_connections()
+                card = self.page.locator(".marketplace-card").filter(has_text=PROVIDERS[0]["name"])
+                card.get_by_title("Configure provider", exact=True).click()
+                self.page.locator('input[type="password"]').fill("fixture-only-key")
+                field = self.page.get_by_label("Your reference data", exact=True)
+                expect(field).to_have_value("keep_local")
+                if choice:
+                    field.select_option(choice)
+                expect(self.page.get_by_text(hint)).to_be_visible()
+                with self.page.expect_response(lambda response:
+                        urlparse(response.url).path == "/api/v1/extensions"
+                        and response.request.method == "POST"):
+                    self.page.get_by_role("button", name="Save connection", exact=True).click()
+                saved = self.connection_mutations[-1]["payload"]
+                self.assertEqual(saved.get("reference_passages", "keep_local"), choice or "keep_local")
+                self.assertEqual(self.errors, [])
+
+    def test_a_server_without_the_reference_data_setting_is_never_sent_one(self):
+        self.open_connections()
+        card = self.page.locator(".marketplace-card").filter(has_text=PROVIDERS[0]["name"])
+        card.get_by_title("Configure provider", exact=True).click()
+        self.page.locator('input[type="password"]').fill("fixture-only-key")
+        expect(self.page.get_by_label("Your reference data", exact=True)).to_have_count(0)
+        with self.page.expect_response(lambda response:
+                urlparse(response.url).path == "/api/v1/extensions"
+                and response.request.method == "POST"):
+            self.page.get_by_role("button", name="Save connection", exact=True).click()
+        self.assertNotIn("reference_passages", self.connection_mutations[-1]["payload"])
+
     def test_out_of_range_settings_are_refused_without_a_request(self):
         provider = PROVIDERS[0]
         self.open_connections()

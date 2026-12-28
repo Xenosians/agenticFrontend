@@ -300,11 +300,28 @@ proc renderUsageControls(state: AppState): VNode =
         tdiv(class = "plugin-field-hint"):
           if state.connectionNetworkingInference == "selected_model":
             if state.connectionBackend in ["local", "uploaded"]:
-              text "Network requests use this local model. Private datasets are never sent."
+              text "Network requests use this local model, without your reference data."
             else:
-              text "Network requests and device details go to this provider. Private datasets are never sent."
+              text "Network requests and device details go to this provider, without your reference data."
           else:
             text "Network requests use the built-in networking model."
+    let passageChoices = referencePassageChoices(state.extensionCatalog)
+    if passageChoices.len > 0 and state.connectionBackend in ["http", "pi", "opencode"]:
+      let chosen =
+        if state.connectionReferencePassages.len > 0: state.connectionReferencePassages
+        else: referencePassageDefault(state.extensionCatalog)
+      tdiv(class = "plugin-field plugin-field-wide"):
+        label: text "Your reference data"
+        select(class = "plugin-select", `aria-label` = "Your reference data", value = cstring(chosen)):
+          for choice in passageChoices:
+            option(value = cstring(choice.id)): text choice.label
+          proc onchange(event: Event, node: VNode) =
+            state.connectionReferencePassages = $node.value
+        tdiv(class = "plugin-field-hint"):
+          if chosen == "send":
+            text "Matching passages of your reference data go to this provider with your question."
+          else:
+            text "Janus shows matching passages itself and never sends them to this provider."
     if state.connectionBackend in ["http", "pi", "opencode"]:
       textField("Provider tokens per minute", state.connectionTpm,
         proc(value: string) = state.connectionTpm = value,

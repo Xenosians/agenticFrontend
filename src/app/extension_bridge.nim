@@ -66,7 +66,10 @@ proc saveConnectionOptions*(state: AppState, existing = false) {.async.} =
     let payload = connectionOptionsPayload(state.connectionTpm, state.connectionRpm,
       state.connectionMaxWait, state.connectionReasoning, clearEmpty = existing,
       networking = state.connectionNetworkingInference, backend = state.connectionBackend,
-      thinking = state.connectionThinking, settings = state.answerSettings())
+      thinking = state.connectionThinking, settings = state.answerSettings(),
+      # Only a server that publishes this choice knows the setting.
+      passages = (if referencePassageChoices(state.extensionCatalog).len > 0: state.connectionReferencePassages
+                  else: ""))
     if existing:
       payload["id"] = %state.connectionOptionsId
       await changeExtension(state, "model_options", payload)

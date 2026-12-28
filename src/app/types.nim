@@ -337,6 +337,7 @@ type
     connectionProviderId*: string
     connectionModelChoices*: seq[tuple[id, name: string]]
     connectionNetworkingInference*: string
+    connectionReferencePassages*: string
     datasetName*: string
     datasetSource*: string
     datasetLicense*: string

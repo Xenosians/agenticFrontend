@@ -19,7 +19,8 @@ const
   RefusalFallback* = "The server refused this change. Check the fields and try again."
   KnownFields = ["name", "backend", "model", "url", "api_key", "api_format", "provider_id", "source",
                  "store_version",
-                 "answer_max_tokens", "custom_instructions", "networking_inference", "reasoning_effort",
+                 "answer_max_tokens", "custom_instructions", "networking_inference", "reference_passages",
+                 "reasoning_effort",
                  "thinking_mode", "provider_tokens_per_minute", "provider_requests_per_minute",
                  "admission_max_wait_seconds", "request_timeout_seconds", "retry_attempts", "retry_wait_seconds",
                  "text", "triggers", "description", "always", "body", "client_id", "client_secret", "token_id",

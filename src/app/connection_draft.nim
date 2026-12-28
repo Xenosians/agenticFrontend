@@ -11,6 +11,7 @@ proc clearUsageDraft*(state: AppState) =
   state.connectionReasoning = ""
   state.connectionThinking = ""
   state.connectionNetworkingInference = ""
+  state.connectionReferencePassages = ""
   state.connectionAnswerTokens = ""
   state.connectionTimeout = ""
   state.connectionRetries = ""
@@ -42,8 +43,12 @@ proc loadConnectionOptions*(state: AppState, item: JsonNode) =
   state.connectionProviderId = optionText(item, "provider_id")
   let saved = optionText(item, "networking_inference")
   state.connectionNetworkingInference =
-    if saved in ["dedicated_local", "selected_model"]: saved
+    if saved in NetworkingModes: saved
     else: networkingInferenceDefault(state.extensionCatalog)
+  let passages = optionText(item, "reference_passages")
+  state.connectionReferencePassages =
+    if passages in ReferencePassageModes: passages
+    else: referencePassageDefault(state.extensionCatalog)
   state.connectionKey = ""
 
 proc clearConnectionDraft*(state: AppState) =

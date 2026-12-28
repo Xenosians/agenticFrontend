@@ -1,18 +1,21 @@
 import std/[json, strutils, math]
 
 type
-  NetworkingInferenceChoice* = tuple[id, label: string]
+  ConnectionChoice* = tuple[id, label: string]
   AnswerSettings* = object
     ## Form text for the answer and request settings; empty means "not set".
     answerTokens*, timeout*, retries*, retryWait*, instructions*: string
 
-const MaxInstructionCharacters* = 2000
+const
+  MaxInstructionCharacters* = 2000
+  NetworkingModes* = ["dedicated_local", "selected_model"]
+  ReferencePassageModes* = ["keep_local", "send"]
 
-proc networkingInferenceChoices*(catalog: JsonNode): seq[NetworkingInferenceChoice] =
-  if catalog == nil or catalog.kind != JObject or
-     not catalog.hasKey("networking_inference_options"):
+proc publishedChoices(catalog: JsonNode, key: string, known: openArray[string]): seq[ConnectionChoice] =
+  ## The choices the server offers for one connection setting, limited to the ones this page knows.
+  if catalog == nil or catalog.kind != JObject or not catalog.hasKey(key):
     return
-  let support = catalog["networking_inference_options"]
+  let support = catalog[key]
   if support.kind != JObject or not support.hasKey("choices") or support["choices"].kind != JArray:
     return
   for choice in support["choices"]:
@@ -20,20 +23,34 @@ proc networkingInferenceChoices*(catalog: JsonNode): seq[NetworkingInferenceChoi
        choice["id"].kind != JString or choice["label"].kind != JString:
       continue
     let identity = choice["id"].getStr
-    if identity notin ["dedicated_local", "selected_model"] or choice["label"].getStr.len == 0:
+    if identity notin known or choice["label"].getStr.len == 0:
       continue
     var duplicate = false
     for existing in result:
       if existing.id == identity: duplicate = true
     if not duplicate: result.add((identity, choice["label"].getStr))
 
-proc networkingInferenceDefault*(catalog: JsonNode): string =
-  result = "dedicated_local"
-  if catalog != nil and catalog.kind == JObject and catalog.hasKey("networking_inference_options"):
-    let support = catalog["networking_inference_options"]
+proc publishedDefault(catalog: JsonNode, key: string, known: openArray[string]): string =
+  ## The server's default among those choices; without one, the first this page knows (the careful one).
+  result = known[0]
+  if catalog != nil and catalog.kind == JObject and catalog.hasKey(key):
+    let support = catalog[key]
     if support.kind == JObject and support.hasKey("default") and support["default"].kind == JString:
-      for choice in networkingInferenceChoices(catalog):
+      for choice in publishedChoices(catalog, key, known):
         if support["default"].getStr == choice.id: return choice.id
+
+proc networkingInferenceChoices*(catalog: JsonNode): seq[ConnectionChoice] =
+  publishedChoices(catalog, "networking_inference_options", NetworkingModes)
+
+proc networkingInferenceDefault*(catalog: JsonNode): string =
+  publishedDefault(catalog, "networking_inference_options", NetworkingModes)
+
+proc referencePassageChoices*(catalog: JsonNode): seq[ConnectionChoice] =
+  ## Whether a connection may receive passages of the owner's reference data.
+  publishedChoices(catalog, "reference_passage_options", ReferencePassageModes)
+
+proc referencePassageDefault*(catalog: JsonNode): string =
+  publishedDefault(catalog, "reference_passage_options", ReferencePassageModes)
 
 proc optionText*(item: JsonNode, key: string): string =
   if item != nil and item.kind == JObject and item.hasKey(key):
@@ -97,12 +114,12 @@ proc decimalSetting(result: JsonNode, key, text: string, low, high: float, clear
 
 proc connectionOptionsPayload*(tokens, requests, wait, reasoning: string,
                                clearEmpty = false, networking = "", backend = "http",
-                               thinking = "", settings = AnswerSettings()): JsonNode =
+                               thinking = "", settings = AnswerSettings(), passages = ""): JsonNode =
   ## Build only inference settings. Credentials and execution authority are
   ## deliberately outside this payload; the server validates ownership/limits.
   result = newJObject()
   if networking.len > 0:
-    if networking notin ["dedicated_local", "selected_model"]:
+    if networking notin NetworkingModes:
       raise newException(ValueError, "Choose an available networking model option.")
     result["networking_inference"] = %networking
   result.wholeSetting("answer_max_tokens", settings.answerTokens, 32, 1024, clearEmpty,
@@ -118,6 +135,10 @@ proc connectionOptionsPayload*(tokens, requests, wait, reasoning: string,
     return
   if backend notin ["http", "pi", "opencode"]:
     raise newException(ValueError, "Choose an available connection type.")
+  if passages.len > 0:
+    if passages notin ReferencePassageModes:
+      raise newException(ValueError, "Choose whether this connection may receive your reference data.")
+    result["reference_passages"] = %passages
   for item in [("provider_tokens_per_minute", tokens, 1_000_000_000),
                ("provider_requests_per_minute", requests, 1_000_000)]:
     let text = item[1].strip()
