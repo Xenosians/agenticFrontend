@@ -15,16 +15,19 @@ type
 
   Dashboard* = enum
     ## A view the owner may pin to the rail; the core views are always there.
-    dashAutomation, dashTopology, dashKnowledge, dashOperations, dashLearning
+    dashAutomation, dashTopology, dashKnowledge, dashOperations, dashLearning, dashRunGraph
 
 const
   themeValues: array[ThemeMode, string] = ["dark", "light", "system"]
   themeLabels: array[ThemeMode, string] = ["Dark", "Light", "Match system"]
   accentValues: array[Accent, string] = ["mono", "blue", "teal", "green", "amber", "rose", "violet"]
   accentLabels: array[Accent, string] = ["Monochrome", "Blue", "Teal", "Green", "Amber", "Rose", "Violet"]
-  dashboardValues: array[Dashboard, string] = ["automation", "topology", "knowledge", "operations", "learning"]
-  dashboardLabels: array[Dashboard, string] = ["Automation", "Topology & PCB", "Knowledge", "Operations", "Learning"]
-  dashboardIcons: array[Dashboard, string] = ["automation", "topology", "knowledge", "operations", "learning"]
+  dashboardValues: array[Dashboard, string] = ["automation", "topology", "knowledge", "operations", "learning",
+    "run_graph"]
+  dashboardLabels: array[Dashboard, string] = ["Automation", "Topology & PCB", "Knowledge", "Operations", "Learning",
+    "Run graph"]
+  dashboardIcons: array[Dashboard, string] = ["automation", "topology", "knowledge", "operations", "learning",
+    "run-graph"]
   ## Lucide icon names (src/components/icons.nim), not glyphs: owner decision of 18 November.
   ## Dashboards pinned until the owner chooses: the rail as it was before pinning.
   defaultPins* = @[dashKnowledge, dashOperations]

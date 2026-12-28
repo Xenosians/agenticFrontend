@@ -38,6 +38,7 @@ type
     viewReview,
     viewKnowledge,
     viewLearning,
+    viewRunGraph,
     viewTasks,
     viewHelp
 
@@ -197,6 +198,8 @@ type
     runGraphJob*, runGraphError*: string  ## the job whose steps are open in Operations
     runGraphBusy*: bool
     runGraph*: RunGraphRead
+    runGraphPage*: RunGraphPage
+    runGraphEpoch*: int
     proxmox*: ProxmoxSnapshot
     proxmoxBusy*, proxmoxLoaded*: bool
     proxmoxError*: string

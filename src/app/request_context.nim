@@ -3,6 +3,7 @@ import proxmox_snapshot
 import tailnet_snapshot
 import proxmox_health
 import operations_snapshot
+import run_graph
 import feedback_review
 import learning
 import workflows
@@ -91,6 +92,13 @@ proc clearOperations*(state: AppState) =
   state.operationsBusy = false
   state.operationsError = ""
   state.operationsExpandedJob = ""
+  # Recorded runs belong to the account that made them.
+  inc state.runGraphEpoch
+  state.runGraphPage = RunGraphPage()
+  state.runGraphJob = ""
+  state.runGraph = RunGraphRead()
+  state.runGraphError = ""
+  state.runGraphBusy = false
   inc state.proxmoxEpoch
   state.proxmox = ProxmoxSnapshot()
   state.proxmoxLoaded = false

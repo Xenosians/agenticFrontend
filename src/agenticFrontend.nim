@@ -15,6 +15,7 @@ import app/review_bridge
 import app/knowledge_bridge
 import app/work_bridge
 import app/learning_bridge
+import app/run_graph_bridge
 import app/workflow_bridge
 import app/engineering_bridge
 import app/request_context
@@ -41,6 +42,7 @@ import components/operations
 import components/review
 import components/knowledge
 import components/learning
+import components/run_graph_view
 import components/workflows
 import components/icons
 import components/engineering
@@ -152,6 +154,8 @@ proc activeViewTitle(): string =
     "Knowledge"
   of viewLearning:
     "Learning"
+  of viewRunGraph:
+    dashboardLabel(dashRunGraph)
   of viewTasks:
     "Tasks"
   of viewHelp:
@@ -576,6 +580,8 @@ proc renderWorkspaceBody(): VNode =
     renderKnowledgePanel(appState)
   of viewLearning:
     renderLearningPanel(appState)
+  of viewRunGraph:
+    renderRunGraphPanel(appState)
   of viewTasks:
     renderTasksPanel(appState)
   of viewHelp:
@@ -831,6 +837,7 @@ proc runWorkspaceCommand(action: string) =
   of "knowledge": openKnowledge(appState)
   of "tasks": openTasks(appState)
   of "learning": openLearning(appState)
+  of "run_graph": openRunGraph(appState)
   of "automation": openWorkflows(appState)
   of "engineering": openEngineering(appState)
   of "pcb": openEngineering(appState, "pcb")

@@ -28,6 +28,7 @@ proc menuActions(menu: string): seq[MenuAction] =
       MenuAction(action: "knowledge", label: "Knowledge"),
       MenuAction(action: "operations", label: "Operations"),
       MenuAction(action: "learning", label: "Learning"),
+      MenuAction(action: "run_graph", label: "Run graph"),
       MenuAction(action: "inspector", label: "Run inspector", keys: @["Mod", "Alt", "I"]),
       MenuAction(action: "settings", label: "Settings")]
   of "Help":

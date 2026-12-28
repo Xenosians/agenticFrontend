@@ -6,7 +6,7 @@ suite "Lucide icons (owner decision of 18 November: real icons instead of text g
   test "every icon the app names exists and draws at least one shape":
     let names = toHashSet(iconNames())
     for name in ["chat", "search", "model-store", "store", "settings", "review", "plus", "automation",
-                 "topology", "knowledge", "operations", "learning", "pin", "unpin", "rename", "close",
+                 "topology", "knowledge", "operations", "learning", "run-graph", "pin", "unpin", "rename", "close",
                  "more", "refresh", "chevron-right", "chevron-down", "send", "back", "check", "enter",
                  "new-chat", "panel-left", "panel", "user", "palette", "bell", "devices", "server"]:
       check name in names

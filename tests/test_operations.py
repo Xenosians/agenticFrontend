@@ -1490,7 +1490,7 @@ class OperationsTests(navigation.ChatNavigationTests):
         self.hold_operations = True
         self.open_operations()
         expect(self.page.get_by_text("Loading your operations…", exact=True)).to_be_visible()
-        self.assertEqual(len(self.operations_pending), 1)
+        navigation.wait_for_count(self.page, self.operations_pending, 1)
         old = copy.deepcopy(self.snapshot)
         self.page.get_by_title("More", exact=True).click()
         self.page.get_by_role("button", name="Sign out", exact=True).click()
@@ -1502,7 +1502,7 @@ class OperationsTests(navigation.ChatNavigationTests):
         expect(self.page.locator(".sidebar-footer")).to_contain_text("Second Owner")
         with self.page.expect_request(lambda request: urlparse(request.url).path == "/api/v1/operations"):
             self.page.locator(".sidebar").get_by_role("button", name="Operations", exact=True).click()
-        self.assertEqual(len(self.operations_pending), 2)
+        navigation.wait_for_count(self.page, self.operations_pending, 2)
         self.operations_pending.pop(0).fulfill(json=old)
         self.page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
         expect(self.page.get_by_text("Loading your operations…", exact=True)).to_be_visible()

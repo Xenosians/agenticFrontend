@@ -30,5 +30,6 @@ suite "workspace shortcuts":
   test "the store sections and the dashboards each have one command":
     var ids: seq[string]
     for command in workspaceCommands: ids.add command.id
-    for id in ["tools", "skills", "plugins", "automation", "engineering", "knowledge", "operations", "learning"]:
+    for id in ["tools", "skills", "plugins", "automation", "engineering", "knowledge", "operations", "learning",
+               "run_graph"]:
       check ids.count(id) == 1

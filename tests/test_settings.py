@@ -258,7 +258,7 @@ class SettingsTests(navigation.ChatNavigationTests):
         # The held settings read keeps the network busy, so wait for content instead of idle.
         self.page.goto(self.base + "/")
         expect(self.page.get_by_text("First chat history", exact=True)).to_be_visible()
-        self.assertEqual(len(self.pending), 1)
+        navigation.wait_for_count(self.page, self.pending, 1)
         self.page.locator(".sidebar-nav").get_by_role("button", name="Settings", exact=True).click()
         self.page.get_by_role("region", name="Profile").get_by_role("button", name="Sign out", exact=True).click()
         expect(self.page.get_by_role("heading", name="Sign in", exact=True)).to_be_visible()

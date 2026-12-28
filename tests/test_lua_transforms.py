@@ -154,7 +154,7 @@ class LuaTransformTests(navigation.ChatNavigationTests):
             if self.pending:
                 break
             self.page.wait_for_timeout(20)
-        self.assertEqual(len(self.pending), 1)
+        navigation.wait_for_count(self.page, self.pending, 1)
         held = self.pending.pop()
         self.hold = False
         self.script().fill("return function(row) return nil end")

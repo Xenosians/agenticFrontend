@@ -1,12 +1,10 @@
 ## The reviewer queue for critiques and corrections (FR-089).
 include karax/prelude
 import ../app/types
+import ../app/browser
 import ../app/feedback_review
 import ../app/review_bridge
 import ../app/request_context
-
-proc localTimestamp(value: cstring): cstring {.
-  importjs: "((v) => { const d = new Date(v); return Number.isNaN(d.getTime()) ? v : d.toLocaleString(); })(#)".}
 
 proc labelled(label, value: string): VNode =
   result = buildHtml(tdiv(class = "review-field")):

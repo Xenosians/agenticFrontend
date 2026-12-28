@@ -8,14 +8,12 @@ import ../app/proxmox_health
 import ../app/tailnet_snapshot
 import ../app/operations_bridge
 import ../app/auth_bridge
+import ../app/browser
 import ../app/run_graph
 import ../app/work_bridge
 
 proc eventKey(event: Event): cstring {.importjs: "#.key".}
 proc stopEvent(event: Event) {.importjs: "((e) => { e.preventDefault(); e.stopPropagation(); })(#)".}
-
-proc localTimestamp(value: cstring): cstring {.
-  importjs: "((v) => { const d = new Date(v); return Number.isNaN(d.getTime()) ? v : d.toLocaleString(); })(#)".}
 
 proc measurement(label, value: string): VNode =
   result = buildHtml(tdiv(class = "operation-measurement")):

@@ -81,6 +81,17 @@ class QuietStaticHandler(SimpleHTTPRequestHandler):
         pass
 
 
+def wait_for_count(page, requests, expected, timeout_ms=5000):
+    """Wait until a route handler has seen this many requests, then check the count.
+
+    The page can show a change a moment before the request behind it reaches its handler, so counting at once fails now
+    and then on a busy machine."""
+    deadline = time.monotonic() + timeout_ms / 1000.0
+    while len(requests) < expected and time.monotonic() < deadline:
+        page.wait_for_timeout(25)
+    assert len(requests) == expected, f"{len(requests)} request(s) seen, expected {expected}"
+
+
 class ChatNavigationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -570,7 +581,7 @@ class ChatNavigationTests(unittest.TestCase):
         recover.click()
         self.wait_for_predicate("document.querySelector('.composer-hint').textContent.includes('Submitting request')")
         expect(composer).to_have_value("My independently typed next request")
-        self.assertEqual(len(held), 1)
+        wait_for_count(self.page, held, 1)
         composer.fill("A newer draft while recovery is pending")
         request = self.submissions[-1]
         held.pop().fulfill(json={"job_id": "fixture-job", "status": "completed",
@@ -594,7 +605,7 @@ class ChatNavigationTests(unittest.TestCase):
         composer.fill("The request being prepared")
         composer.press("Enter")
         expect(composer).to_have_value("")
-        self.assertEqual(len(held), 1)
+        wait_for_count(self.page, held, 1)
         composer.fill("A newer draft while the first response is pending")
         held.pop().fulfill(json={"job_id": "fixture-job", "status": "completed",
                                 "submission_id": self.submissions[0]["submission_id"]})

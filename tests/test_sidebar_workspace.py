@@ -198,7 +198,7 @@ class SidebarWorkspaceTests(unittest.TestCase):
         expect(row.get_by_role("button", name="Save", exact=True)).to_be_disabled()
         self.row("Second fixture chat").locator(".chat-nav-main").click()
         expect(self.page.get_by_text("Second chat history", exact=True)).to_be_visible()
-        self.assertEqual(len(self.held), 1)
+        navigation.wait_for_count(self.page, self.held, 1)
         self.held.pop().fulfill(json={"chat": {**self.chats[0], "title": "Renamed in background"}})
         expect(self.page.locator(".chat-nav-title", has_text="Renamed in background")).to_be_visible()
         expect(self.page.get_by_text("Second chat history", exact=True)).to_be_visible()
@@ -270,7 +270,7 @@ class SidebarWorkspaceTests(unittest.TestCase):
             "aria-expanded", "true")
         rows = menu.locator(".dashboard-row")
         expect(rows.locator(".dashboard-open .dashboard-name")).to_have_text(
-            ["Automation", "Topology & PCB", "Knowledge", "Operations", "Learning"])
+            ["Automation", "Topology & PCB", "Knowledge", "Operations", "Learning", "Run graph"])
         expect(menu.get_by_role("button", name="Unpin Knowledge", exact=True)).to_have_attribute("aria-pressed", "true")
         expect(menu.get_by_role("button", name="Pin Automation", exact=True)).to_have_attribute("aria-pressed", "false")
         menu.get_by_role("button", name="Automation", exact=True).click()
@@ -320,7 +320,7 @@ class SidebarWorkspaceTests(unittest.TestCase):
         self.assertEqual(self.rail_labels(), ["New chat", "Search", "Tasks", "Model Store", "Store", "Settings"])
         menu = self.open_dashboards()
         expect(menu.get_by_role("alert")).to_contain_text("could not be loaded")
-        expect(menu.locator(".dashboard-pin")).to_have_count(5)
+        expect(menu.locator(".dashboard-pin")).to_have_count(6)
         for pin in menu.locator(".dashboard-pin").all():
             expect(pin).to_be_disabled()
         self.assertEqual(self.preference_writes, [])

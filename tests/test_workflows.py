@@ -328,7 +328,7 @@ class WorkflowTests(navigation.ChatNavigationTests):
         self.page.locator("#workflowName").fill("Old owner save")
         self.page.get_by_role("button", name="Save version", exact=True).click()
         expect(self.page.get_by_text("Saved version 3.", exact=True)).to_be_visible()
-        self.assertEqual(len(self.pending_lists), 1)
+        navigation.wait_for_count(self.page, self.pending_lists, 1)
         old_rows = self.summaries()
         self.change_owner()
         self.pending_lists.pop().fulfill(json={"workflows": old_rows})
@@ -342,7 +342,7 @@ class WorkflowTests(navigation.ChatNavigationTests):
         self.hold_list = True
         self.page.get_by_role("button", name="Archive", exact=True).click()
         expect(self.page.get_by_text("Workflow archived. Its past runs and chats are kept.", exact=True)).to_be_visible()
-        self.assertEqual(len(self.pending_lists), 1)
+        navigation.wait_for_count(self.page, self.pending_lists, 1)
         old_rows = self.summaries()
         self.change_owner()
         self.pending_lists.pop().fulfill(json={"workflows": old_rows})

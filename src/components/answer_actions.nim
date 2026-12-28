@@ -7,18 +7,12 @@ import std/[strutils, tables]
 include karax/prelude
 
 import ../app/types
+import ../app/browser
 import brand
 import icons
 
 proc writeClipboard(text: cstring, done: proc(ok: bool)) {.importjs:
   "((t, cb) => navigator.clipboard.writeText(t).then(() => cb(true), () => cb(false)))(#, #)".}
-proc downloadText(filename, text: cstring) {.importjs: """((name, body) => {
-  const url = URL.createObjectURL(new Blob([body], {type: 'text/markdown;charset=utf-8'}));
-  const link = document.createElement('a');
-  link.href = url; link.download = name; link.rel = 'noopener';
-  document.body.appendChild(link); link.click(); link.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 0);
-})(#, #)""".}
 proc later(callback: proc(), ms: int) {.importjs: "setTimeout(#, #)".}
 
 var copied = initTable[int, bool]()  # Message id -> "Copied" shown briefly.
@@ -59,4 +53,5 @@ proc chatMarkdown*(title: string, messages: openArray[ChatMessage]): string =
     result.add "\n**" & author & "**\n\n" & message.content.strip() & "\n"
 
 proc exportChat*(title: string, messages: openArray[ChatMessage]) =
-  downloadText(cstring(exportFilename(title)), cstring(chatMarkdown(title, messages)))
+  downloadText(cstring(exportFilename(title)), cstring(chatMarkdown(title, messages)),
+               "text/markdown;charset=utf-8")

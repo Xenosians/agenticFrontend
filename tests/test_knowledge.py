@@ -159,7 +159,7 @@ class KnowledgeTests(navigation.ChatNavigationTests):
         search.fill("router")
         with self.page.expect_request(lambda req: req.method == "POST" and req.url.endswith("/extensions")):
             search.press("Enter")
-        self.assertEqual(len(self.pending_search), 1)
+        navigation.wait_for_count(self.page, self.pending_search, 1)
         old_route, old_source = self.pending_search.pop()
         self.page.get_by_role("combobox", name="Source", exact=True).select_option(SOURCE)
         expect(self.page.locator(".knowledge-panel").get_by_role("button", name="Search", exact=True)).to_be_enabled()
@@ -167,7 +167,7 @@ class KnowledgeTests(navigation.ChatNavigationTests):
         # reply must not overwrite hits or release the new search's busy state.
         with self.page.expect_request(lambda req: req.method == "POST" and req.url.endswith("/extensions")):
             search.press("Enter")
-        self.assertEqual(len(self.pending_search), 1)
+        navigation.wait_for_count(self.page, self.pending_search, 1)
         new_route, new_source = self.pending_search.pop()
         old_route.fulfill(json={"hits": self.hits_for(old_source)})
         expect(self.page.locator(".knowledge-hit")).to_have_count(0)

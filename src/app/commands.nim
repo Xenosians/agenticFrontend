@@ -17,6 +17,7 @@ const
     WorkspaceCommand(id: "knowledge", label: "Knowledge and cited search"),
     WorkspaceCommand(id: "tasks", label: "Tasks: Jira tickets"),
     WorkspaceCommand(id: "learning", label: "Learning readiness"),
+    WorkspaceCommand(id: "run_graph", label: "Run graph: what Janus did for each request, and why"),
     WorkspaceCommand(id: "automation", label: "Automation workflows"),
     WorkspaceCommand(id: "engineering", label: "Topology & PCB: infrastructure topology and drift"),
     WorkspaceCommand(id: "pcb", label: "Topology & PCB: PCB netlist inspection"),

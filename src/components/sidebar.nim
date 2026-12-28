@@ -4,7 +4,7 @@ import karax/kdom
 import ../app/work_bridge
 import ../app/[types, state, extension_bridge, auth_bridge, chat_bridge, account_bridge,
   operations_bridge, review_bridge, request_context, engineering_bridge, backend_bridge,
-  knowledge_bridge, learning_bridge, workflow_bridge]
+  knowledge_bridge, learning_bridge, workflow_bridge, run_graph_bridge]
 import icons
 import gladiators
 import settings
@@ -80,6 +80,7 @@ proc dashboardView(dashboard: Dashboard): AppView =
   of dashKnowledge: viewKnowledge
   of dashOperations: viewJobs
   of dashLearning: viewLearning
+  of dashRunGraph: viewRunGraph
 
 proc openDashboard*(state: AppState, dashboard: Dashboard) =
   ## Opens a dashboard with the reads it needs, whether it is pinned or not.
@@ -90,6 +91,7 @@ proc openDashboard*(state: AppState, dashboard: Dashboard) =
   of dashKnowledge: openKnowledge(state)
   of dashOperations: openOperations(state)
   of dashLearning: openLearning(state)
+  of dashRunGraph: openRunGraph(state)
 
 proc dashboardActive(state: AppState, dashboard: Dashboard): bool =
   let view = dashboardView(dashboard)
