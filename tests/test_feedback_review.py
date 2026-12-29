@@ -76,7 +76,8 @@ class FeedbackReviewTests(navigation.ChatNavigationTests):
                 if self.decision_status != 200:
                     route.fulfill(status=self.decision_status,
                                   json={"error": "review_conflict",
-                                        "detail": "This feedback already has a different decision."})
+                                        "message": "This feedback already has a different decision.",
+                                        "retryable": False})
                     return
                 record = copy.deepcopy(self.queue["feedback"][0])
                 record["review_status"] = request.post_data_json["decision"]

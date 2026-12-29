@@ -58,6 +58,7 @@ type
 
   SystemHealthResponse* = object
     backendConnected*: bool
+    databaseDown*: bool
 
     aiReachable*: bool
     aiHealthy*: bool
@@ -822,6 +823,10 @@ proc getSystemHealth*():
     SystemHealthResponse(
       backendConnected:
         true,
+
+      # A backend from before this field says nothing about its database.
+      databaseDown:
+        data.hasKey("database") and not jsonValueBool(data["database"], "reachable"),
 
       aiReachable:
         aiReachable,

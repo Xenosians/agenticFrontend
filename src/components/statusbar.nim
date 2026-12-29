@@ -15,6 +15,7 @@ proc healthLabel*(system: SystemState): string =
   if system.checking and not system.checked: "Checking services"
   elif not system.checked: "Services not checked"
   elif not system.backendConnected: "Backend unavailable"
+  elif system.databaseDown: "Database unavailable"
   elif system.aiReady: "Services ready"
   elif system.aiReachable: "AI runtime starting"
   else: "AI runtime unavailable"
@@ -22,6 +23,7 @@ proc healthLabel*(system: SystemState): string =
 
 proc healthClass(system: SystemState): cstring =
   if not system.checked: cstring"statusbar-item statusbar-health unknown"
+  elif system.databaseDown: cstring"statusbar-item statusbar-health unavailable"
   elif system.backendConnected and system.aiReady: cstring"statusbar-item statusbar-health ready"
   elif system.backendConnected and system.aiReachable: cstring"statusbar-item statusbar-health starting"
   else: cstring"statusbar-item statusbar-health unavailable"

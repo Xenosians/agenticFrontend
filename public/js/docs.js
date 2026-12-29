@@ -6165,12 +6165,12 @@ function parseJson__pureZjson_u5289(buffer_p0) {
 
 }
 
-function decodeJson__apiZhttp95call_u207(body_p0) {
-  var result_2415919313 = null;
+function decodeJson__apiZhttp95call_u233(body_p0) {
+  var result_2415919339 = null;
 
 ++excHandler;
     try {
-    result_2415919313 = parseJson__pureZjson_u5289(body_p0);
+    result_2415919339 = parseJson__pureZjson_u5289(body_p0);
 --excHandler;
 } catch (EXCEPTION) {
  var prevJSError = lastJSError;
@@ -6187,7 +6187,7 @@ function decodeJson__apiZhttp95call_u207(body_p0) {
     } finally {
     }
 
-  return result_2415919313;
+  return result_2415919339;
 
 }
 
@@ -6513,95 +6513,95 @@ function HEX24__pureZjson_u4470(node_p0) {
 
 }
 
-function jsonValueText__apiZclient_u44(node_p0, key_p1) {
-  var result_1660944431 = [];
+function jsonValueText__apiZclient_u45(node_p0, key_p1) {
+  var result_1660944432 = [];
 
   BeforeRet: {
     if (!((node_p0.kind == 5))) {
-    result_1660944431 = nimCopy(null, [], NTI33554449);
+    result_1660944432 = nimCopy(null, [], NTI33554449);
     break BeforeRet;
     }
     
     if (!(hasKey__pureZjson_u3195(node_p0, key_p1))) {
-    result_1660944431 = nimCopy(null, [], NTI33554449);
+    result_1660944432 = nimCopy(null, [], NTI33554449);
     break BeforeRet;
     }
     
-    var value_1660944436 = HEX5BHEX5D__pureZjson_u3082(node_p0, key_p1);
-    switch (value_1660944436.kind) {
+    var value_1660944437 = HEX5BHEX5D__pureZjson_u3082(node_p0, key_p1);
+    switch (value_1660944437.kind) {
     case 4:
-      result_1660944431 = nimCopy(null, getStr__pureZjson_u241(value_1660944436, []), NTI33554449);
+      result_1660944432 = nimCopy(null, getStr__pureZjson_u241(value_1660944437, []), NTI33554449);
       break BeforeRet;
       break;
     case 0:
-      result_1660944431 = nimCopy(null, [], NTI33554449);
+      result_1660944432 = nimCopy(null, [], NTI33554449);
       break BeforeRet;
       break;
     default: 
-      result_1660944431 = nimCopy(null, HEX24__pureZjson_u4470(value_1660944436), NTI33554449);
+      result_1660944432 = nimCopy(null, HEX24__pureZjson_u4470(value_1660944437), NTI33554449);
       break BeforeRet;
       break;
     }
   };
 
-  return result_1660944431;
+  return result_1660944432;
 
 }
 
-function jsonValueBool__apiZclient_u53(node_p0, key_p1) {
-  var result_1660944440 = false;
+function jsonValueBool__apiZclient_u54(node_p0, key_p1) {
+  var result_1660944441 = false;
 
   BeforeRet: {
     if (!((node_p0.kind == 5))) {
-    result_1660944440 = false;
+    result_1660944441 = false;
     break BeforeRet;
     }
     
     if (!(hasKey__pureZjson_u3195(node_p0, key_p1))) {
-    result_1660944440 = false;
+    result_1660944441 = false;
     break BeforeRet;
     }
     
-    var value_1660944445 = HEX5BHEX5D__pureZjson_u3082(node_p0, key_p1);
-    if ((value_1660944445.kind == 1)) {
-    result_1660944440 = getBool__pureZjson_u282(value_1660944445, false);
+    var value_1660944446 = HEX5BHEX5D__pureZjson_u3082(node_p0, key_p1);
+    if ((value_1660944446.kind == 1)) {
+    result_1660944441 = getBool__pureZjson_u282(value_1660944446, false);
     break BeforeRet;
     }
     
-    result_1660944440 = false;
+    result_1660944441 = false;
     break BeforeRet;
   };
 
-  return result_1660944440;
+  return result_1660944441;
 
 }
-async function getIntegrationStatus__apiZclient_u474() {
+async function getIntegrationStatus__apiZclient_u476() {
         var Temporary3;
     var Temporary6;
 
-  var result_1660944861 = null;
+  var result_1660944863 = null;
 
-    var options_1660944871 = newfetchOptions__stdZjsfetch_u115(1, null, 0, 0, 0, 1, false, 0, "client", "", new Headers());
-    var response_1660944876 = (await sendRequest__apiZhttp95call_u56((frontendConfig_2432696368.backendBaseUrl).concat([47,97,112,105,47,118,49,47,105,110,116,101,103,114,97,116,105,111,110,115]), options_1660944871));
-    if (!(response_1660944876.ok)) {
-    raiseException({message: ([73,110,116,101,103,114,97,116,105,111,110,32,115,116,97,116,117,115,32,114,101,116,117,114,110,101,100,32,72,84,84,80,32]).concat(HEX24__systemZdollars_u14(response_1660944876.status),[58,32],response_1660944876.body), parent: null, m_type: NTI134217746, name: null, trace: [], up: null}, "ValueError");
+    var options_1660944873 = newfetchOptions__stdZjsfetch_u115(1, null, 0, 0, 0, 1, false, 0, "client", "", new Headers());
+    var response_1660944878 = (await sendRequest__apiZhttp95call_u56((frontendConfig_2432696368.backendBaseUrl).concat([47,97,112,105,47,118,49,47,105,110,116,101,103,114,97,116,105,111,110,115]), options_1660944873));
+    if (!(response_1660944878.ok)) {
+    raiseException({message: ([73,110,116,101,103,114,97,116,105,111,110,32,115,116,97,116,117,115,32,114,101,116,117,114,110,101,100,32,72,84,84,80,32]).concat(HEX24__systemZdollars_u14(response_1660944878.status),[58,32],response_1660944878.body), parent: null, m_type: NTI134217746, name: null, trace: [], up: null}, "ValueError");
     }
     
-    var data_1660944878 = decodeJson__apiZhttp95call_u207(response_1660944876.body);
-    var openwrtConfigured_1660944879 = false;
-    if (((data_1660944878.kind == 5) && hasKey__pureZjson_u3195(data_1660944878, [105,110,116,101,103,114,97,116,105,111,110,115]))) {
-    var integrations_1660944884 = HEX5BHEX5D__pureZjson_u3082(data_1660944878, [105,110,116,101,103,114,97,116,105,111,110,115]);
-    if ((integrations_1660944884.kind == 6)) {
+    var data_1660944880 = decodeJson__apiZhttp95call_u233(response_1660944878.body);
+    var openwrtConfigured_1660944881 = false;
+    if (((data_1660944880.kind == 5) && hasKey__pureZjson_u3195(data_1660944880, [105,110,116,101,103,114,97,116,105,111,110,115]))) {
+    var integrations_1660944886 = HEX5BHEX5D__pureZjson_u3082(data_1660944880, [105,110,116,101,103,114,97,116,105,111,110,115]);
+    if ((integrations_1660944886.kind == 6)) {
     Label1: {
-      var integration_1660944889 = null;
-      if (!((integrations_1660944884.kind == 6))) {
-      failedAssertImpl__stdZassertions_u86((makeNimstrLit("json.nim(834, 3) `node.kind == JArray` : items() can not iterate a JsonNode of kind ")).concat(reprEnum(integrations_1660944884.kind, NTI1493172227)));
+      var integration_1660944891 = null;
+      if (!((integrations_1660944886.kind == 6))) {
+      failedAssertImpl__stdZassertions_u86((makeNimstrLit("json.nim(834, 3) `node.kind == JArray` : items() can not iterate a JsonNode of kind ")).concat(reprEnum(integrations_1660944886.kind, NTI1493172227)));
       }
       
       Label2: {
         var i_603980887 = null;
         var colontmp__603980888 = [];
-        var Temporary3 = integrations_1660944884;
+        var Temporary3 = integrations_1660944886;
         if (ConstSet43[Temporary3.kind]===undefined) { raiseFieldError2(makeNimstrLit("field \'elems\' is not accessible for type \'JsonNodeObj\' using \'kind = "), reprDiscriminant(Temporary3.kind, NTI1493172227)); }
         colontmp__603980888 = Temporary3.elems;
         var i_603980889 = 0;
@@ -6610,9 +6610,9 @@ async function getIntegrationStatus__apiZclient_u474() {
             Label5: while (true) {
             if (!(i_603980889 < L_603980890)) break Label5;
               i_603980887 = colontmp__603980888[chckIndx(i_603980889, 0, (colontmp__603980888).length - 1)];
-              integration_1660944889 = i_603980887;
-              if (((integration_1660944889.kind == 5) && eqStrings(jsonValueText__apiZclient_u44(integration_1660944889, [105,100]), [111,112,101,110,119,114,116]))) {
-              openwrtConfigured_1660944879 = jsonValueBool__apiZclient_u53(integration_1660944889, [99,111,110,102,105,103,117,114,101,100]);
+              integration_1660944891 = i_603980887;
+              if (((integration_1660944891.kind == 5) && eqStrings(jsonValueText__apiZclient_u45(integration_1660944891, [105,100]), [111,112,101,110,119,114,116]))) {
+              openwrtConfigured_1660944881 = jsonValueBool__apiZclient_u54(integration_1660944891, [99,111,110,102,105,103,117,114,101,100]);
               }
               
               i_603980889 += 1;
@@ -6628,16 +6628,16 @@ async function getIntegrationStatus__apiZclient_u474() {
     
     }
     
-    if (hasKey__pureZjson_u3195(data_1660944878, [105,110,116,101,103,114,97,116,105,111,110,115])) {
-    Temporary6 = HEX5BHEX5D__pureZjson_u3082(data_1660944878, [105,110,116,101,103,114,97,116,105,111,110,115]);
+    if (hasKey__pureZjson_u3195(data_1660944880, [105,110,116,101,103,114,97,116,105,111,110,115])) {
+    Temporary6 = HEX5BHEX5D__pureZjson_u3082(data_1660944880, [105,110,116,101,103,114,97,116,105,111,110,115]);
     }
     else {
     Temporary6 = newJArray__pureZjson_u203();
     }
     
-    result_1660944861 = {items: Temporary6, openwrtConfigured: openwrtConfigured_1660944879};
+    result_1660944863 = {items: Temporary6, openwrtConfigured: openwrtConfigured_1660944881};
 
-  return result_1660944861;
+  return result_1660944863;
 
 }
 
@@ -6824,7 +6824,7 @@ async function readSetup__docs_u35() {
     redraw__pkgZkaraxZkarax_u1562(kxi__);
 ++excHandler;
     try {
-    var response_603979823 = (await getIntegrationStatus__apiZclient_u474());
+    var response_603979823 = (await getIntegrationStatus__apiZclient_u476());
     docs_603979802[0].setup = nimCopy(null, parseIntegrationSetup__appZintegration95setup_u20(HEX25__pureZjson_u1862([nimCopy(null, {Field0: [105,110,116,101,103,114,97,116,105,111,110,115], Field1: response_603979823.items}, NTI603979798)])), NTI2566914061);
     docs_603979802[0].setupFailed = false;
 --excHandler;
@@ -7295,7 +7295,7 @@ function apiError__apiZauth95client_u179(responseStatus_p0, responseBody_p1) {
     var message_2499805368 = [84,104,101,32,114,101,113,117,101,115,116,32,99,111,117,108,100,32,110,111,116,32,98,101,32,99,111,109,112,108,101,116,101,100,46];
 ++excHandler;
     try {
-    var data_2499805369 = decodeJson__apiZhttp95call_u207(responseBody_p1);
+    var data_2499805369 = decodeJson__apiZhttp95call_u233(responseBody_p1);
     var parsedCode_2499805370 = jsonText__apiZauth95client_u47(data_2499805369, [101,114,114,111,114]);
     var parsedMessage_2499805371 = jsonText__apiZauth95client_u47(data_2499805369, [109,101,115,115,97,103,101]);
     if ((0 < (parsedCode_2499805370).length)) {
@@ -7355,7 +7355,7 @@ async function me__apiZauth95client_u300() {
     raiseException(apiError__apiZauth95client_u179(HEX24__systemZdollars_u14(response_2499805501.status), response_2499805501.body), "ValueError");
     }
     
-    result_2499805486 = parseAuthResponse__apiZauth95client_u145(decodeJson__apiZhttp95call_u207(response_2499805501.body));
+    result_2499805486 = parseAuthResponse__apiZauth95client_u145(decodeJson__apiZhttp95call_u233(response_2499805501.body));
 
   return result_2499805486;
 
@@ -7369,7 +7369,7 @@ async function extensionCatalog__apiZextensions_u129() {
     raiseException({message: [67,111,110,110,101,99,116,105,111,110,115,32,99,111,117,108,100,32,110,111,116,32,98,101,32,108,111,97,100,101,100,46], parent: null, m_type: NTI134217746, name: null, trace: [], up: null}, "ValueError");
     }
     
-    result_2466250883 = decodeJson__apiZhttp95call_u207(response_2466250897.body);
+    result_2466250883 = decodeJson__apiZhttp95call_u233(response_2466250897.body);
     break BeforeRet;
   };
 

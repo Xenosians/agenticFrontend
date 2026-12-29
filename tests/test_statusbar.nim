@@ -12,6 +12,9 @@ suite "status bar labels":
   test "each public health state has its own label":
     check healthLabel(SystemState(checked: true)) == "Backend unavailable"
     check healthLabel(SystemState(checked: true, backendConnected: true)) == "AI runtime unavailable"
+    # Without its database nobody can sign in, whatever the AI says.
+    check healthLabel(SystemState(checked: true, backendConnected: true, databaseDown: true, aiReachable: true,
+                                  aiReady: true)) == "Database unavailable"
     check healthLabel(SystemState(checked: true, backendConnected: true, aiReachable: true)) ==
       "AI runtime starting"
     check healthLabel(SystemState(checked: true, backendConnected: true, aiReachable: true,

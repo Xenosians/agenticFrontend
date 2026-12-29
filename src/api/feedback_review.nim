@@ -5,15 +5,6 @@ import ../config/runtime_config
 import ../app/feedback_review
 import http_call
 
-proc publicDetail(body: string, fallback: string): string =
-  try:
-    let data = parseJson(body)
-    if data.kind == JObject and data.hasKey("detail") and data["detail"].kind == JString:
-      return data["detail"].getStr
-  except CatchableError:
-    discard
-  fallback
-
 proc fetchReviewQueue*(showAll: bool): Future[seq[ReviewItem]] {.async.} =
   var response: HttpReply
   try:
@@ -22,7 +13,7 @@ proc fetchReviewQueue*(showAll: bool): Future[seq[ReviewItem]] {.async.} =
   except CatchableError:
     raise newException(ValueError, "Review could not be reached. Check the connection, then refresh.")
   if not response.ok:
-    raise newException(ValueError, publicDetail(response.body,
+    raise newException(ValueError, serverSentence(response.body,
       "Feedback for review could not be loaded (HTTP " & $response.status & ")."))
   try:
     result = parseReviewQueue(decodeJson(response.body))
@@ -46,7 +37,7 @@ proc sendReview*(feedbackId, decision, reason, csrfToken: string): Future[Review
     raise newException(ValueError,
       "The decision could not be confirmed. Refresh the queue before deciding again.")
   if not response.ok:
-    raise newException(ValueError, publicDetail(response.body,
+    raise newException(ValueError, serverSentence(response.body,
       "The decision was not saved (HTTP " & $response.status & ")."))
   try:
     result = parseReviewReceipt(decodeJson(response.body), feedbackId,

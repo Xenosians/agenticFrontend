@@ -60,9 +60,11 @@ proc sendQueueChange(state: AppState, what, path: string, payload: JsonNode) {.a
     if not matchesAutoWorkRequest(state, request): return
     if ownerOnly(state, exc):
       readBack = false
-    elif exc.status in 400..499 and exc.code.len > 0 and exc.code != "invalid_ticket_queue_request":
-      # The AI's own fixed sentence for a named refusal (Phoenix passes on nothing else).
-      state.autoWorkErrorText = (if exc.message.len > 0: exc.message else: exc.code.replace("_", " ").capitalizeAscii & ".")
+    elif exc.code.len > 0 and exc.code != "invalid_ticket_queue_request" and
+        (exc.status in 400..499 or exc.message.len > 0):
+      # A refusal the AI named, with any status. When the AI did not answer, Phoenix says so without a sentence, and
+      # nobody knows what happened: that stays unconfirmed below.
+      state.autoWorkErrorText = refusalLabel(exc.code, exc.message)
     elif exc.status == 422:
       state.autoWorkErrorText = "The request was not accepted. Check the ticket key and try again."
       readBack = false

@@ -18,6 +18,9 @@ import test_chat_navigation as navigation
 READY = {"status": "ok", "ai_service": {"reachable": True, "healthy": True, "ready": True}}
 STARTING = {"status": "ok", "ai_service": {"reachable": True, "healthy": True, "ready": False}}
 AI_DOWN = {"status": "ok", "ai_service": {"reachable": False, "healthy": False, "ready": False}}
+# READY has no "database": a backend from before that field must not look broken.
+DATABASE_UP = {**READY, "database": {"reachable": True}}
+DATABASE_DOWN = {**READY, "database": {"reachable": False}}
 
 CONTRAST = """(selector) => {
     const channel = (value) => { value /= 255; return value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4; };
@@ -125,7 +128,8 @@ class StatusbarTests(navigation.ChatNavigationTests):
         bar = self.bar()
         expect(bar).to_contain_text("Services ready")
         for health, label in ((STARTING, "AI runtime starting"), (AI_DOWN, "AI runtime unavailable"),
-                              (None, "Backend unavailable"), (READY, "Services ready")):
+                              (None, "Backend unavailable"), (READY, "Services ready"),
+                              (DATABASE_DOWN, "Database unavailable"), (DATABASE_UP, "Services ready")):
             with self.subTest(label=label):
                 self.health = health
                 expect(bar.locator(".statusbar-health")).to_have_text(label)

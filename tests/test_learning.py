@@ -399,6 +399,18 @@ class LearningTests(navigation.ChatNavigationTests):
         self.page.wait_for_timeout(300)
         self.assertEqual(len(self.starts), 1)
 
+    def test_a_busy_host_says_to_wait_not_to_change_the_inputs(self):
+        """Contract audit, 29 Dec 2026 (D12): the page showed only the code and always advised new inputs."""
+        self.start_reply = (409, {"error": "learning_host_busy", "retryable": True,
+                                  "message": "Another candidate run is training on this host. Try again when it finishes."})
+        self.open_learning()
+        self.check()
+        self.start_button().click()
+        alert = self.page.locator(".learning-runs").get_by_role("alert")
+        expect(alert).to_contain_text("Another candidate run is training on this host. Try again when it finishes.")
+        expect(alert).not_to_contain_text("Refresh your inputs")
+        self.assertEqual(len(self.starts), 1)
+
     def sign_out_and_back_in(self):
         self.page.keyboard.press("Control+k")
         self.page.locator("#commandSearch").fill("Settings")

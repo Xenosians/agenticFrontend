@@ -49,7 +49,7 @@ var NTI603986495 = {size: 0, kind: 17, base: null, node: null, finalizer: null};
 var NTI603986451 = {size: 0, kind: 17, base: null, node: null, finalizer: null};
 var NTI603986423 = {size: 0, kind: 17, base: null, node: null, finalizer: null};
 var NTI2533359619 = {size: 0, kind: 17, base: null, node: null, finalizer: null};
-var NTI2533360158 = {size: 0, kind: 18, base: null, node: null, finalizer: null};
+var NTI2533360159 = {size: 0, kind: 18, base: null, node: null, finalizer: null};
 var NTI2449473613 = {size: 0, kind: 18, base: null, node: null, finalizer: null};
 var NTI603986380 = {size: 0, kind: 17, base: null, node: null, finalizer: null};
 var NTI603986345 = {size: 0, kind: 17, base: null, node: null, finalizer: null};
@@ -463,12 +463,12 @@ var NTI1929381127 = {size: 0, kind: 24, base: null, node: null, finalizer: null}
 var NTI3003121667 = {size: 0, kind: 17, base: null, node: null, finalizer: null};
 var NTI1778385032 = {size: 0, kind: 18, base: null, node: null, finalizer: null};
 var NTI2516582522 = {size: 0, kind: 24, base: null, node: null, finalizer: null};
-var NTI2936012811 = {size: 0, kind: 24, base: null, node: null, finalizer: null};
+var NTI2936012806 = {size: 0, kind: 24, base: null, node: null, finalizer: null};
 var NTI603981227 = {size: 0, kind: 17, base: null, node: null, finalizer: null};
-var NTI2533360000 = {size: 0, kind: 17, base: null, node: null, finalizer: null};
+var NTI2533360001 = {size: 0, kind: 17, base: null, node: null, finalizer: null};
 var NTI2902458413 = {size: 0, kind: 24, base: null, node: null, finalizer: null};
 var NTI2902458371 = {size: 0, kind: 17, base: null, node: null, finalizer: null};
-var NTI2533359922 = {size: 0, kind: 17, base: null, node: null, finalizer: null};
+var NTI2533359923 = {size: 0, kind: 17, base: null, node: null, finalizer: null};
 var NTI1728053356 = {size: 0, kind: 18, base: null, node: null, finalizer: null};
 var NTI1694498893 = {size: 0, kind: 18, base: null, node: null, finalizer: null};
 var NTI1694498934 = {size: 0, kind: 18, base: null, node: null, finalizer: null};
@@ -1058,9 +1058,10 @@ var NNI1476395024 = {kind: 2, len: 16, offset: 0, typ: null, name: null, sons: [
 {kind: 1, offset: "workflowContract", len: 0, typ: NTI1493172228, name: "workflowContract", sons: null}, 
 {kind: 1, offset: "workflowContractHash", len: 0, typ: NTI33554449, name: "workflowContractHash", sons: null}]};
 NTI1476395024.node = NNI1476395024;
-var NNI1476395025 = {kind: 2, len: 8, offset: 0, typ: null, name: null, sons: [{kind: 1, offset: "checked", len: 0, typ: NTI33554466, name: "checked", sons: null}, 
+var NNI1476395025 = {kind: 2, len: 9, offset: 0, typ: null, name: null, sons: [{kind: 1, offset: "checked", len: 0, typ: NTI33554466, name: "checked", sons: null}, 
 {kind: 1, offset: "checking", len: 0, typ: NTI33554466, name: "checking", sons: null}, 
 {kind: 1, offset: "backendConnected", len: 0, typ: NTI33554466, name: "backendConnected", sons: null}, 
+{kind: 1, offset: "databaseDown", len: 0, typ: NTI33554466, name: "databaseDown", sons: null}, 
 {kind: 1, offset: "aiReachable", len: 0, typ: NTI33554466, name: "aiReachable", sons: null}, 
 {kind: 1, offset: "aiHealthy", len: 0, typ: NTI33554466, name: "aiHealthy", sons: null}, 
 {kind: 1, offset: "aiReady", len: 0, typ: NTI33554466, name: "aiReady", sons: null}, 
@@ -3399,22 +3400,22 @@ NTI1694498893.node = NNI1694498893;
 var NNI1728053356 = {kind: 2, len: 2, offset: 0, typ: null, name: null, sons: [{kind: 1, offset: "val", len: 0, typ: NTI33554466, name: "val", sons: null}, 
 {kind: 1, offset: "has", len: 0, typ: NTI33554466, name: "has", sons: null}]};
 NTI1728053356.node = NNI1728053356;
-var NNI2533359922 = {kind: 2, len: 2, offset: 0, typ: null, name: null, sons: [{kind: 1, offset: "reason", len: 0, typ: NTI33554449, name: "reason", sons: null}, 
+var NNI2533359923 = {kind: 2, len: 2, offset: 0, typ: null, name: null, sons: [{kind: 1, offset: "reason", len: 0, typ: NTI33554449, name: "reason", sons: null}, 
 {kind: 1, offset: "detail", len: 0, typ: NTI33554449, name: "detail", sons: null}]};
-NTI2533359922.node = NNI2533359922;
-NTI2533359922.base = NTI134217746;
+NTI2533359923.node = NNI2533359923;
+NTI2533359923.base = NTI134217746;
 var NNI2902458371 = {kind: 2, len: 0, offset: 0, typ: null, name: null, sons: []};
 NTI2902458371.node = NNI2902458371;
 NTI2902458371.base = NTI134217746;
 NTI2902458413.base = NTI1744830467;
-var NNI2533360000 = {kind: 2, len: 2, offset: 0, typ: null, name: null, sons: [{kind: 1, offset: "reason", len: 0, typ: NTI33554449, name: "reason", sons: null}, 
+var NNI2533360001 = {kind: 2, len: 2, offset: 0, typ: null, name: null, sons: [{kind: 1, offset: "reason", len: 0, typ: NTI33554449, name: "reason", sons: null}, 
 {kind: 1, offset: "detail", len: 0, typ: NTI33554449, name: "detail", sons: null}]};
-NTI2533360000.node = NNI2533360000;
-NTI2533360000.base = NTI134217746;
+NTI2533360001.node = NNI2533360001;
+NTI2533360001.base = NTI134217746;
 var NNI603981227 = {kind: 1, offset: "state0", len: 0, typ: NTI1476395030, name: "state0", sons: null};
 NTI603981227.node = NNI603981227;
 NTI603981227.base = NTI33555179;
-NTI2936012811.base = NTI1862270983;
+NTI2936012806.base = NTI1862270983;
 NTI2516582522.base = NTI1476395050;
 var NNI1778385032 = {kind: 2, len: 2, offset: 0, typ: null, name: null, sons: [{kind: 1, offset: "Field0", len: 0, typ: NTI33554449, name: "Field0", sons: null}, 
 {kind: 1, offset: "Field1", len: 0, typ: NTI33554449, name: "Field1", sons: null}]};
@@ -4720,9 +4721,9 @@ NTI603986380.base = NTI33555179;
 var NNI2449473613 = {kind: 2, len: 2, offset: 0, typ: null, name: null, sons: [{kind: 1, offset: "Field0", len: 0, typ: NTI33554449, name: "Field0", sons: null}, 
 {kind: 1, offset: "Field1", len: 0, typ: NTI1493172228, name: "Field1", sons: null}]};
 NTI2449473613.node = NNI2449473613;
-var NNI2533360158 = {kind: 2, len: 2, offset: 0, typ: null, name: null, sons: [{kind: 1, offset: "Field0", len: 0, typ: NTI33554449, name: "Field0", sons: null}, 
+var NNI2533360159 = {kind: 2, len: 2, offset: 0, typ: null, name: null, sons: [{kind: 1, offset: "Field0", len: 0, typ: NTI33554449, name: "Field0", sons: null}, 
 {kind: 1, offset: "Field1", len: 0, typ: NTI1493172228, name: "Field1", sons: null}]};
-NTI2533360158.node = NNI2533360158;
+NTI2533360159.node = NNI2533360159;
 var NNI2533359619 = {kind: 2, len: 0, offset: 0, typ: null, name: null, sons: []};
 NTI2533359619.node = NNI2533359619;
 NTI2533359619.base = NTI134217746;
@@ -6605,20 +6606,20 @@ function emptyRunState__appZstate_u10() {
 }
 
 function emptySystemState__appZstate_u83() {
-  var result_2248147028 = ({checked: false, checking: false, backendConnected: false, aiReachable: false, aiHealthy: false, aiReady: false, integrationsError: [], error: []});
+  var result_2248147028 = ({checked: false, checking: false, backendConnected: false, databaseDown: false, aiReachable: false, aiHealthy: false, aiReady: false, integrationsError: [], error: []});
 
-    result_2248147028 = nimCopy(result_2248147028, {checked: false, checking: false, backendConnected: false, aiReachable: false, aiHealthy: false, aiReady: false, integrationsError: [], error: []}, NTI1476395025);
+    result_2248147028 = nimCopy(result_2248147028, {checked: false, checking: false, backendConnected: false, aiReachable: false, aiHealthy: false, aiReady: false, integrationsError: [], error: [], databaseDown: false}, NTI1476395025);
 
   return result_2248147028;
 
 }
 
-function initAppState__appZstate_u108() {
-  var result_2248147053 = null;
+function initAppState__appZstate_u109() {
+  var result_2248147054 = null;
 
-    result_2248147053 = {activeView: 0, pluginSection: [112,117,98,108,105,99], proxmoxLinkVerifyTls: true, pluginSearchDraft: [], inspectorTab: 0, composerPanel: 0, inspectorOpen: false, gladiators: true, sidebarCollapsed: false, headerMenuOpen: false, composerDraft: [], searchDraft: [], composerSelectedToolId: [], selectedToolId: [], selectedPluginId: [], pendingDeleteChatId: [], toastMessage: [], messages: [], run: emptyRunState__appZstate_u10(), runEvents: [], system: emptySystemState__appZstate_u83(), tools: [], plugins: [], nextMessageId: 1, nextEventId: 1, operations: ({observedAt: [], counts: new Int32Array(9), jobs: []}), operationsBusy: false, operationsLoaded: false, operationsError: [], operationsExpandedJob: [], operationsEpoch: 0, runGraphJob: [], runGraphError: [], runGraphBusy: false, runGraph: ({enabled: false, traces: []}), runGraphPage: ({runs: ({enabled: false, traces: []}), edges: [], loading: false, loaded: false, exporting: false, error: [], chosen: [], node: [], step: []}), runGraphEpoch: 0, proxmox: ({observedAt: [], clusterMembers: [], nodes: [], guests: [], clusterTruncated: false, nodesTruncated: false, guestsTruncated: false, databases: ({known: false, truncated: false, coverageKnown: false, coverageNote: [], labelHint: [], running: 0, notRunning: 0, withIssues: 0, withoutBackupJob: ({val: 0, has: false}), hosts: [], storage: []})}), proxmoxBusy: false, proxmoxLoaded: false, proxmoxError: [], proxmoxErrorReason: [], proxmoxErrorMessage: [], proxmoxEpoch: 0, proxmoxActions: [], proxmoxActionBusy: false, proxmoxActionError: [], proxmoxActionsError: [], proxmoxConfirming: [], proxmoxChangeGuest: 0, proxmoxChangeNode: [], proxmoxChangeAction: [], proxmoxNewGuestNode: [], proxmoxNewVmNode: [], proxmoxConfirmName: [], proxmoxActionEpoch: 0, tailnet: ({observedAt: [], count: 0, online: 0, offline: 0, withIssues: 0, truncated: false, devices: [], dnsLoaded: false, magicDns: false, overrideLocalDns: false, resolvers: [], splitDomains: [], dnsError: []}), tailnetBusy: false, tailnetLoaded: false, tailnetError: [], tailnetErrorReason: [], tailnetErrorMessage: [], tailnetEpoch: 0, proxmoxHealth: ({backups: ({known: false, coverageKnown: false, listingComplete: false, truncated: false, error: [], coverageNote: [], staleAfterDays: 0, jobs: ({val: 0, has: false}), enabledJobs: ({val: 0, has: false}), withRecentBackup: 0, stale: 0, missedRun: 0, never: 0, withoutBackupJob: ({val: 0, has: false}), guests: [], storages: [], unreadable: []}), disks: []}), proxmoxHealthBusy: false, proxmoxHealthLoaded: false, proxmoxHealthError: [], proxmoxHealthErrorReason: [], proxmoxHealthErrorMessage: [], proxmoxHealthEpoch: 0, reviewItems: [], reviewBusy: false, reviewLoaded: false, reviewShowDecided: false, reviewError: [], reviewDeciding: [], reviewItemErrors: [], reviewReasons: [], reviewEpoch: 0, knowledgeHits: [], knowledgeBusy: false, knowledgeSearched: false, knowledgeError: [], knowledgeQuery: [], knowledgeSource: [], knowledgeEpoch: 0, referencePassages: [], referenceOpening: [], referenceError: [], referenceErrorLocator: [], referenceEpoch: 0, learningCatalog: ({methods: [], models: [], datasets: []}), learningPreflight: ({sha256: [], methodId: [], role: [], tuning: [], ready: false, blockers: [], laterGates: []}), learningLoaded: false, learningBusy: false, learningChecking: false, learningError: [], learningMethod: [], learningRole: [], learningTuning: [], learningModel: [], learningDataset: [], learningEpoch: 0, learningRuns: [], learningRunsLoaded: false, learningStarting: false, learningReconciling: false, learningRecoveryChecked: false, learningCancelling: [], learningRunError: [], learningRunsError: [], learningRecoveryError: [], learningRunsEpoch: 0, learningMutationEpoch: 0, learningCheckedRequest: null, learningPendingRequest: null, learningCorrections: ({status: [], usable: 0, withheld: 0, minimum: 0, dataset: ({id: [], name: [], state: [], sha256: [], lineageId: [], supersededBy: [], version: 0, trainCount: 0, validationCount: 0})}), learningCorrectionsLoaded: false, learningCorrectionsSaving: false, learningCorrectionsError: [], learningCorrectionsEpoch: 0, automationWorkflows: [], automationDraft: ({id: [], name: [], digest: [], version: 0, nodes: []}), automationPendingRun: ({draft: ({id: [], name: [], digest: [], version: 0, nodes: []}), payload: null}), automationRuns: [], automationLoaded: false, automationBusy: false, automationSaving: false, automationRunning: false, automationDirty: false, automationError: [], automationNotice: [], automationSelectedNode: [], automationRunMessage: [], automationRecoveryError: [], automationRunConfirmed: false, automationAddCapability: [], automationAddAfter: [], automationEpoch: 0, automationBoard: ({loaded: false, pause: ({paused: false, by: [], reason: [], at: []}), recent: [], schedule: [], idleReady: false, gpuActive: false, gpuQueue: 0, latestCycle: []}), automationBoardBusy: false, automationBoardSending: false, automationBoardError: [], automationBoardNotice: [], automationPauseReason: [], automationBoardOwnerOnly: false, automationBoardEpoch: 0, autoWork: ({loaded: false, ownerConfigured: false, enabled: false, autoComplete: false, paused: false, running: false, maxAttempts: 0, doneStatus: [], entries: []}), autoWorkLoading: false, autoWorkSending: false, autoWorkOwnerOnly: false, autoWorkErrorText: [], autoWorkNotice: [], autoWorkKey: [], autoWorkEpoch: 0, engineeringTopologies: [], engineeringDraft: ({id: [], name: [], digest: [], version: 0, nodes: [], edges: []}), engineeringDrift: ({topologyId: [], observedAt: [], version: 0, sources: [], nodes: [], counts: {Field0: 0, Field1: 0, Field2: 0, Field3: 0}, affected: [], notInDesign: [], notes: []}), engineeringNetlist: ({tool: [], digest: [], components: 0, nets: 0, connections: 0, errors: 0, warnings: 0, findings: [], truncated: false}), engineeringTab: [], engineeringSelectedNode: [], engineeringError: [], engineeringNotice: [], engineeringNewKind: [], engineeringNewName: [], engineeringEdgeTarget: [], engineeringEdgeRelation: [], engineeringNetlistText: [], engineeringNetlistName: [], engineeringLoaded: false, engineeringBusy: false, engineeringSaving: false, engineeringChecking: false, engineeringDirty: false, engineeringHasDrift: false, engineeringHasNetlist: false, engineeringEpoch: 0, extensionCatalog: null, providerAuthPrompt: [], commandPaletteOpen: false, commandQuery: [], toolStoreSearch: [], pluginStoreSearch: [], storeSection: 0, settingsSection: 0, openToolPackages: [], extensionBusy: false, extensionError: [], extensionErrorField: [], ticketQueue: ({tickets: [], truncated: false}), ticketQueueLoaded: false, ticketQueueBusy: false, ticketQueueError: [], ticketStatusFilter: [], ticketProjectFilter: [], openTicketKey: [], workPlan: ({key: [], summary: [], status: [], plan: [], request: [], commentsRead: false, commentCount: 0, fixed: false}), workPlanKey: [], workPlanError: [], workPlanRequest: [], workPlanBusy: false, assetInventory: ({assets: [], truncated: false}), assetInventoryLoaded: false, assetInventoryBusy: false, assetInventoryError: [], assetTextFilter: [], assetStatusFilter: [], connectionName: [], connectionBackend: [], connectionModel: [], connectionSource: [], connectionStoreVersion: 0, connectionUrl: [], connectionKey: [], connectionOptionsId: [], connectionTpm: [], connectionRpm: [], connectionMaxWait: [], connectionReasoning: [], connectionThinking: [], connectionAnswerTokens: [], connectionTimeout: [], connectionRetries: [], connectionRetryWait: [], connectionInstructions: [], connectionApiFormat: [], connectionProviderId: [], connectionModelChoices: [], connectionNetworkingInference: [], connectionReferencePassages: [], datasetName: [], datasetSource: [], datasetLicense: [], datasetPurpose: [], datasetText: [], datasetApiKey: [], datasetReviewed: false, datasetReplaces: [], datasetScript: [], datasetTransformPreview: ({inputRows: 0, outputRows: 0, elapsedMs: 0, rows: [], isolation: []}), datasetTransformPreviewed: false, datasetTransformEpoch: 0, datasetTransformOpen: false, datasetCrawlOpen: false, datasetCrawlUrl: [], datasetCrawlNewSite: [], jiraLinkBaseUrl: [], jiraLinkEmail: [], jiraLinkApiToken: [], proxmoxLinkUrl: [], proxmoxLinkTokenId: [], proxmoxLinkSecret: [], proxmoxLinkServerName: [], proxmoxLinkCa: [], tailscaleLinkClientId: [], tailscaleLinkSecret: [], workflowPanelOpen: false, workflowCapabilityDraft: [], workflowAfterDraft: [], workflowError: [], workflowArgumentDrafts: null, workflowSteps: [], chatFilter: [], chatRenameId: [], chatRenameDraft: [], chatActionId: [], chatActionError: [], chatsRefreshing: false, chatsNeedRefresh: false, chatMetadataEpoch: 0, chatsNextCursor: [], chatsPageQuery: [], chatsPageLoading: false, chatsPageFailed: false, auth: ({checked: false, loading: false, authenticated: false, mode: 0, userId: [], email: [], displayName: [], role: [], csrfToken: [], sessionId: [], expiresAt: [], error: [], notice: [], emailDraft: [], passwordDraft: [], displayNameDraft: [], newPasswordDraft: [], resetToken: [], verificationEmailHint: [], verificationResendAt: 0.0, verificationSecondsLeft: 0, verificationEpoch: 0}), chats: [], currentChatId: [], jobObservationEpoch: 0, chatNavigationEpoch: 0, authRequestEpoch: 0, sessions: [], sessionsLoaded: false, sessionsBusy: false, sessionActionBusy: false, sessionsNeedRefresh: false, sessionsError: [], sessionsNotice: [], sessionsEpoch: 0, preferencesLoaded: false, preferencesBusy: false, preferencesSaving: false, completionMail: false, completionMailDraft: false, preferencesError: [], preferencesNotice: [], preferencesEpoch: 0, themeMode: 0, accent: 0, pinnedViews: [], pinsKnown: false, dashboardsOpen: false, pinError: []};
+    result_2248147054 = {activeView: 0, pluginSection: [112,117,98,108,105,99], proxmoxLinkVerifyTls: true, pluginSearchDraft: [], inspectorTab: 0, composerPanel: 0, inspectorOpen: false, gladiators: true, sidebarCollapsed: false, headerMenuOpen: false, composerDraft: [], searchDraft: [], composerSelectedToolId: [], selectedToolId: [], selectedPluginId: [], pendingDeleteChatId: [], toastMessage: [], messages: [], run: emptyRunState__appZstate_u10(), runEvents: [], system: emptySystemState__appZstate_u83(), tools: [], plugins: [], nextMessageId: 1, nextEventId: 1, operations: ({observedAt: [], counts: new Int32Array(9), jobs: []}), operationsBusy: false, operationsLoaded: false, operationsError: [], operationsExpandedJob: [], operationsEpoch: 0, runGraphJob: [], runGraphError: [], runGraphBusy: false, runGraph: ({enabled: false, traces: []}), runGraphPage: ({runs: ({enabled: false, traces: []}), edges: [], loading: false, loaded: false, exporting: false, error: [], chosen: [], node: [], step: []}), runGraphEpoch: 0, proxmox: ({observedAt: [], clusterMembers: [], nodes: [], guests: [], clusterTruncated: false, nodesTruncated: false, guestsTruncated: false, databases: ({known: false, truncated: false, coverageKnown: false, coverageNote: [], labelHint: [], running: 0, notRunning: 0, withIssues: 0, withoutBackupJob: ({val: 0, has: false}), hosts: [], storage: []})}), proxmoxBusy: false, proxmoxLoaded: false, proxmoxError: [], proxmoxErrorReason: [], proxmoxErrorMessage: [], proxmoxEpoch: 0, proxmoxActions: [], proxmoxActionBusy: false, proxmoxActionError: [], proxmoxActionsError: [], proxmoxConfirming: [], proxmoxChangeGuest: 0, proxmoxChangeNode: [], proxmoxChangeAction: [], proxmoxNewGuestNode: [], proxmoxNewVmNode: [], proxmoxConfirmName: [], proxmoxActionEpoch: 0, tailnet: ({observedAt: [], count: 0, online: 0, offline: 0, withIssues: 0, truncated: false, devices: [], dnsLoaded: false, magicDns: false, overrideLocalDns: false, resolvers: [], splitDomains: [], dnsError: []}), tailnetBusy: false, tailnetLoaded: false, tailnetError: [], tailnetErrorReason: [], tailnetErrorMessage: [], tailnetEpoch: 0, proxmoxHealth: ({backups: ({known: false, coverageKnown: false, listingComplete: false, truncated: false, error: [], coverageNote: [], staleAfterDays: 0, jobs: ({val: 0, has: false}), enabledJobs: ({val: 0, has: false}), withRecentBackup: 0, stale: 0, missedRun: 0, never: 0, withoutBackupJob: ({val: 0, has: false}), guests: [], storages: [], unreadable: []}), disks: []}), proxmoxHealthBusy: false, proxmoxHealthLoaded: false, proxmoxHealthError: [], proxmoxHealthErrorReason: [], proxmoxHealthErrorMessage: [], proxmoxHealthEpoch: 0, reviewItems: [], reviewBusy: false, reviewLoaded: false, reviewShowDecided: false, reviewError: [], reviewDeciding: [], reviewItemErrors: [], reviewReasons: [], reviewEpoch: 0, knowledgeHits: [], knowledgeBusy: false, knowledgeSearched: false, knowledgeError: [], knowledgeQuery: [], knowledgeSource: [], knowledgeEpoch: 0, referencePassages: [], referenceOpening: [], referenceError: [], referenceErrorLocator: [], referenceEpoch: 0, learningCatalog: ({methods: [], models: [], datasets: []}), learningPreflight: ({sha256: [], methodId: [], role: [], tuning: [], ready: false, blockers: [], laterGates: []}), learningLoaded: false, learningBusy: false, learningChecking: false, learningError: [], learningMethod: [], learningRole: [], learningTuning: [], learningModel: [], learningDataset: [], learningEpoch: 0, learningRuns: [], learningRunsLoaded: false, learningStarting: false, learningReconciling: false, learningRecoveryChecked: false, learningCancelling: [], learningRunError: [], learningRunsError: [], learningRecoveryError: [], learningRunsEpoch: 0, learningMutationEpoch: 0, learningCheckedRequest: null, learningPendingRequest: null, learningCorrections: ({status: [], usable: 0, withheld: 0, minimum: 0, dataset: ({id: [], name: [], state: [], sha256: [], lineageId: [], supersededBy: [], version: 0, trainCount: 0, validationCount: 0})}), learningCorrectionsLoaded: false, learningCorrectionsSaving: false, learningCorrectionsError: [], learningCorrectionsEpoch: 0, automationWorkflows: [], automationDraft: ({id: [], name: [], digest: [], version: 0, nodes: []}), automationPendingRun: ({draft: ({id: [], name: [], digest: [], version: 0, nodes: []}), payload: null}), automationRuns: [], automationLoaded: false, automationBusy: false, automationSaving: false, automationRunning: false, automationDirty: false, automationError: [], automationNotice: [], automationSelectedNode: [], automationRunMessage: [], automationRecoveryError: [], automationRunConfirmed: false, automationAddCapability: [], automationAddAfter: [], automationEpoch: 0, automationBoard: ({loaded: false, pause: ({paused: false, by: [], reason: [], at: []}), recent: [], schedule: [], idleReady: false, gpuActive: false, gpuQueue: 0, latestCycle: []}), automationBoardBusy: false, automationBoardSending: false, automationBoardError: [], automationBoardNotice: [], automationPauseReason: [], automationBoardOwnerOnly: false, automationBoardEpoch: 0, autoWork: ({loaded: false, ownerConfigured: false, enabled: false, autoComplete: false, paused: false, running: false, maxAttempts: 0, doneStatus: [], entries: []}), autoWorkLoading: false, autoWorkSending: false, autoWorkOwnerOnly: false, autoWorkErrorText: [], autoWorkNotice: [], autoWorkKey: [], autoWorkEpoch: 0, engineeringTopologies: [], engineeringDraft: ({id: [], name: [], digest: [], version: 0, nodes: [], edges: []}), engineeringDrift: ({topologyId: [], observedAt: [], version: 0, sources: [], nodes: [], counts: {Field0: 0, Field1: 0, Field2: 0, Field3: 0}, affected: [], notInDesign: [], notes: []}), engineeringNetlist: ({tool: [], digest: [], components: 0, nets: 0, connections: 0, errors: 0, warnings: 0, findings: [], truncated: false}), engineeringTab: [], engineeringSelectedNode: [], engineeringError: [], engineeringNotice: [], engineeringNewKind: [], engineeringNewName: [], engineeringEdgeTarget: [], engineeringEdgeRelation: [], engineeringNetlistText: [], engineeringNetlistName: [], engineeringLoaded: false, engineeringBusy: false, engineeringSaving: false, engineeringChecking: false, engineeringDirty: false, engineeringHasDrift: false, engineeringHasNetlist: false, engineeringEpoch: 0, extensionCatalog: null, providerAuthPrompt: [], commandPaletteOpen: false, commandQuery: [], toolStoreSearch: [], pluginStoreSearch: [], storeSection: 0, settingsSection: 0, openToolPackages: [], extensionBusy: false, extensionError: [], extensionErrorField: [], ticketQueue: ({tickets: [], truncated: false}), ticketQueueLoaded: false, ticketQueueBusy: false, ticketQueueError: [], ticketStatusFilter: [], ticketProjectFilter: [], openTicketKey: [], workPlan: ({key: [], summary: [], status: [], plan: [], request: [], commentsRead: false, commentCount: 0, fixed: false}), workPlanKey: [], workPlanError: [], workPlanRequest: [], workPlanBusy: false, assetInventory: ({assets: [], truncated: false}), assetInventoryLoaded: false, assetInventoryBusy: false, assetInventoryError: [], assetTextFilter: [], assetStatusFilter: [], connectionName: [], connectionBackend: [], connectionModel: [], connectionSource: [], connectionStoreVersion: 0, connectionUrl: [], connectionKey: [], connectionOptionsId: [], connectionTpm: [], connectionRpm: [], connectionMaxWait: [], connectionReasoning: [], connectionThinking: [], connectionAnswerTokens: [], connectionTimeout: [], connectionRetries: [], connectionRetryWait: [], connectionInstructions: [], connectionApiFormat: [], connectionProviderId: [], connectionModelChoices: [], connectionNetworkingInference: [], connectionReferencePassages: [], datasetName: [], datasetSource: [], datasetLicense: [], datasetPurpose: [], datasetText: [], datasetApiKey: [], datasetReviewed: false, datasetReplaces: [], datasetScript: [], datasetTransformPreview: ({inputRows: 0, outputRows: 0, elapsedMs: 0, rows: [], isolation: []}), datasetTransformPreviewed: false, datasetTransformEpoch: 0, datasetTransformOpen: false, datasetCrawlOpen: false, datasetCrawlUrl: [], datasetCrawlNewSite: [], jiraLinkBaseUrl: [], jiraLinkEmail: [], jiraLinkApiToken: [], proxmoxLinkUrl: [], proxmoxLinkTokenId: [], proxmoxLinkSecret: [], proxmoxLinkServerName: [], proxmoxLinkCa: [], tailscaleLinkClientId: [], tailscaleLinkSecret: [], workflowPanelOpen: false, workflowCapabilityDraft: [], workflowAfterDraft: [], workflowError: [], workflowArgumentDrafts: null, workflowSteps: [], chatFilter: [], chatRenameId: [], chatRenameDraft: [], chatActionId: [], chatActionError: [], chatsRefreshing: false, chatsNeedRefresh: false, chatMetadataEpoch: 0, chatsNextCursor: [], chatsPageQuery: [], chatsPageLoading: false, chatsPageFailed: false, auth: ({checked: false, loading: false, authenticated: false, mode: 0, userId: [], email: [], displayName: [], role: [], csrfToken: [], sessionId: [], expiresAt: [], error: [], notice: [], emailDraft: [], passwordDraft: [], displayNameDraft: [], newPasswordDraft: [], resetToken: [], verificationEmailHint: [], verificationResendAt: 0.0, verificationSecondsLeft: 0, verificationEpoch: 0}), chats: [], currentChatId: [], jobObservationEpoch: 0, chatNavigationEpoch: 0, authRequestEpoch: 0, sessions: [], sessionsLoaded: false, sessionsBusy: false, sessionActionBusy: false, sessionsNeedRefresh: false, sessionsError: [], sessionsNotice: [], sessionsEpoch: 0, preferencesLoaded: false, preferencesBusy: false, preferencesSaving: false, completionMail: false, completionMailDraft: false, preferencesError: [], preferencesNotice: [], preferencesEpoch: 0, themeMode: 0, accent: 0, pinnedViews: [], pinsKnown: false, dashboardsOpen: false, pinError: []};
 
-  return result_2248147053;
+  return result_2248147054;
 
 }
 
@@ -9372,12 +9373,12 @@ function parseJson__pureZjson_u5326(buffer_p0) {
 
 }
 
-function decodeJson__apiZhttp95call_u207(body_p0) {
-  var result_2415919313 = null;
+function decodeJson__apiZhttp95call_u233(body_p0) {
+  var result_2415919339 = null;
 
 ++excHandler;
     try {
-    result_2415919313 = parseJson__pureZjson_u5326(body_p0);
+    result_2415919339 = parseJson__pureZjson_u5326(body_p0);
 --excHandler;
 } catch (EXCEPTION) {
  var prevJSError = lastJSError;
@@ -9394,7 +9395,7 @@ function decodeJson__apiZhttp95call_u207(body_p0) {
     } finally {
     }
 
-  return result_2415919313;
+  return result_2415919339;
 
 }
 
@@ -9634,7 +9635,7 @@ function apiError__apiZauth95client_u179(responseStatus_p0, responseBody_p1) {
     var message_2298478776 = [84,104,101,32,114,101,113,117,101,115,116,32,99,111,117,108,100,32,110,111,116,32,98,101,32,99,111,109,112,108,101,116,101,100,46];
 ++excHandler;
     try {
-    var data_2298478777 = decodeJson__apiZhttp95call_u207(responseBody_p1);
+    var data_2298478777 = decodeJson__apiZhttp95call_u233(responseBody_p1);
     var parsedCode_2298478778 = jsonText__apiZauth95client_u47(data_2298478777, [101,114,114,111,114]);
     var parsedMessage_2298478779 = jsonText__apiZauth95client_u47(data_2298478777, [109,101,115,115,97,103,101]);
     if ((0 < (parsedCode_2298478778).length)) {
@@ -9694,7 +9695,7 @@ async function login__apiZauth95client_u192(email_p0, password_p1) {
     var options_2298478816 = newfetchOptions__stdZjsfetch_u115(2, toJSStr(HEX24__pureZjson_u4507(payload_2298478815)), 0, 0, 0, 1, false, 0, "client", "", jsonHeaders__apiZauth95client_u176([]));
     var response_2298478821 = (await sendRequest__apiZhttp95call_u56((frontendConfig_2382364720.backendBaseUrl).concat([47,97,112,105,47,118,49,47,97,117,116,104,47,108,111,103,105,110]), options_2298478816));
     if ((response_2298478821.status == 403)) {
-    var data_2298478822 = decodeJson__apiZhttp95call_u207(response_2298478821.body);
+    var data_2298478822 = decodeJson__apiZhttp95call_u233(response_2298478821.body);
     if (eqStrings(jsonText__apiZauth95client_u47(data_2298478822, [101,114,114,111,114]), [101,109,97,105,108,95,110,111,116,95,118,101,114,105,102,105,101,100])) {
     var step_2298478823 = parseVerificationStep__apiZauth95client_u85(data_2298478822);
     step_2298478823.pending = true;
@@ -9708,7 +9709,7 @@ async function login__apiZauth95client_u192(email_p0, password_p1) {
     if ((response_2298478821.status == 429)) {
 ++excHandler;
     try {
-    Temporary1 = decodeJson__apiZhttp95call_u207(response_2298478821.body);
+    Temporary1 = decodeJson__apiZhttp95call_u233(response_2298478821.body);
 --excHandler;
 } catch (EXCEPTION) {
  var prevJSError = lastJSError;
@@ -9734,7 +9735,7 @@ async function login__apiZauth95client_u192(email_p0, password_p1) {
     raiseException(apiError__apiZauth95client_u179(HEX24__systemZdollars_u14(response_2298478821.status), response_2298478821.body), "ValueError");
     }
     
-    result_2298478789 = parseAuthResponse__apiZauth95client_u145(decodeJson__apiZhttp95call_u207(response_2298478821.body));
+    result_2298478789 = parseAuthResponse__apiZauth95client_u145(decodeJson__apiZhttp95call_u233(response_2298478821.body));
 
   return result_2298478789;
 
@@ -9771,7 +9772,7 @@ async function extensionCatalog__apiZextensions_u129() {
     raiseException({message: [67,111,110,110,101,99,116,105,111,110,115,32,99,111,117,108,100,32,110,111,116,32,98,101,32,108,111,97,100,101,100,46], parent: null, m_type: NTI134217746, name: null, trace: [], up: null}, "ValueError");
     }
     
-    result_2667577475 = decodeJson__apiZhttp95call_u207(response_2667577489.body);
+    result_2667577475 = decodeJson__apiZhttp95call_u233(response_2667577489.body);
     break BeforeRet;
   };
 
@@ -10299,7 +10300,7 @@ async function readNotificationPreferences__apiZaccount95settings_u12() {
     raiseException({message: ([83,101,116,116,105,110,103,115,32,99,111,117,108,100,32,110,111,116,32,98,101,32,108,111,97,100,101,100,32,40,72,84,84,80,32]).concat(HEX24__systemZdollars_u14(response_2852126749.status),[41,46]), parent: null, m_type: NTI134217746, name: null, trace: [], up: null}, "ValueError");
     }
     
-    result_2852126735 = parseNotificationPreferences__appZaccount95settings_u121(decodeJson__apiZhttp95call_u207(response_2852126749.body));
+    result_2852126735 = parseNotificationPreferences__appZaccount95settings_u121(decodeJson__apiZhttp95call_u233(response_2852126749.body));
     break BeforeRet;
   };
 
@@ -10753,7 +10754,7 @@ async function listChatPage__apiZauth95client_u687(cursor_p0, query_p1, limit_p2
     raiseException(apiError__apiZauth95client_u179(HEX24__systemZdollars_u14(response_2298479301.status), response_2298479301.body), "ValueError");
     }
     
-    result_2298479285 = parseChatPage__appZchat95list_u101(decodeJson__apiZhttp95call_u207(response_2298479301.body));
+    result_2298479285 = parseChatPage__appZchat95list_u101(decodeJson__apiZhttp95call_u233(response_2298479301.body));
     break BeforeRet;
   };
 
@@ -11026,7 +11027,7 @@ async function getChatHistory__apiZauth95client_u995(chatId_p0) {
     raiseException(apiError__apiZauth95client_u179(HEX24__systemZdollars_u14(response_2298479606.status), response_2298479606.body), "ValueError");
     }
     
-    var data_2298479607 = decodeJson__apiZhttp95call_u207(response_2298479606.body);
+    var data_2298479607 = decodeJson__apiZhttp95call_u233(response_2298479606.body);
     var items_2298479661 = newSeq__apiZauth95client_u1044(0);
     if ((((data_2298479607.kind == 5) && hasKey__pureZjson_u3232(data_2298479607, [109,101,115,115,97,103,101,115])) && (HEX5BHEX5D__pureZjson_u3119(data_2298479607, [109,101,115,115,97,103,101,115]).kind == 6))) {
     Label1: {
@@ -12039,7 +12040,7 @@ async function readIntent__apiZsubmission95intents_u135(owner_p0, kind_p1, targe
     raiseException({message: makeNimstrLit("The saved request could not be checked. Reload before sending another request."), parent: null, m_type: NTI134217746, name: null, trace: [], up: null}, "ValueError");
     }
     
-    var parsed_2466250909 = parseSubmissionIntent__apiZsubmission95intent95contract_u13(decodeJson__apiZhttp95call_u207(response_2466250907.body), kind_p1, target_p2);
+    var parsed_2466250909 = parseSubmissionIntent__apiZsubmission95intent95contract_u13(decodeJson__apiZhttp95call_u233(response_2466250907.body), kind_p1, target_p2);
     HEX5BHEX5DHEX3D__apiZsubmission95intents_u194(slots_2466250843[0], slotKey__apiZsubmission95intents_u92(owner_p0, kind_p1, target_p2), parsed_2466250909);
     result_2466250893 = parsed_2466250909;
     break BeforeRet;
@@ -12094,13 +12095,13 @@ async function readServerSubmission__apiZjob95submission_u43(owner_p0, chat_p1) 
 
 }
 
-function showToast__appZstate_u828(state_p0, message_p1) {
+function showToast__appZstate_u830(state_p0, message_p1) {
     state_p0.toastMessage = nimCopy(null, message_p1, NTI33554449);
 
   
 }
 
-function addRunEvent__appZstate_u849(state_p0, kind_p1, message_p2) {
+function addRunEvent__appZstate_u851(state_p0, kind_p1, message_p2) {
     state_p0.runEvents.push({id: state_p0.nextEventId, kind: nimCopy(null, kind_p1, NTI33554449), message: nimCopy(null, message_p2, NTI33554449)});;
     state_p0.nextEventId = addInt(state_p0.nextEventId, 1);
 
@@ -12696,57 +12697,57 @@ function updateAnswer__appZbackend95bridge_u138(sequence_p0, part_p1) {
   
 }
 
-function jsonValueText__apiZclient_u44(node_p0, key_p1) {
-  var result_2533359663 = [];
+function jsonValueText__apiZclient_u45(node_p0, key_p1) {
+  var result_2533359664 = [];
 
   BeforeRet: {
     if (!((node_p0.kind == 5))) {
-    result_2533359663 = nimCopy(null, [], NTI33554449);
+    result_2533359664 = nimCopy(null, [], NTI33554449);
     break BeforeRet;
     }
     
     if (!(hasKey__pureZjson_u3232(node_p0, key_p1))) {
-    result_2533359663 = nimCopy(null, [], NTI33554449);
+    result_2533359664 = nimCopy(null, [], NTI33554449);
     break BeforeRet;
     }
     
-    var value_2533359668 = HEX5BHEX5D__pureZjson_u3119(node_p0, key_p1);
-    switch (value_2533359668.kind) {
+    var value_2533359669 = HEX5BHEX5D__pureZjson_u3119(node_p0, key_p1);
+    switch (value_2533359669.kind) {
     case 4:
-      result_2533359663 = nimCopy(null, getStr__pureZjson_u241(value_2533359668, []), NTI33554449);
+      result_2533359664 = nimCopy(null, getStr__pureZjson_u241(value_2533359669, []), NTI33554449);
       break BeforeRet;
       break;
     case 0:
-      result_2533359663 = nimCopy(null, [], NTI33554449);
+      result_2533359664 = nimCopy(null, [], NTI33554449);
       break BeforeRet;
       break;
     default: 
-      result_2533359663 = nimCopy(null, HEX24__pureZjson_u4507(value_2533359668), NTI33554449);
+      result_2533359664 = nimCopy(null, HEX24__pureZjson_u4507(value_2533359669), NTI33554449);
       break BeforeRet;
       break;
     }
   };
 
-  return result_2533359663;
+  return result_2533359664;
 
 }
 
-function publicApiError__apiZclient_u66(responseStatus_p0, responseBody_p1) {
-  var result_2533359685 = null;
+function publicApiError__apiZclient_u67(responseStatus_p0, responseBody_p1) {
+  var result_2533359686 = null;
 
-    var code_2533359686 = [114,101,113,117,101,115,116,95,102,97,105,108,101,100];
-    var message_2533359687 = [84,104,101,32,114,101,113,117,101,115,116,32,99,111,117,108,100,32,110,111,116,32,98,101,32,99,111,109,112,108,101,116,101,100,46];
+    var code_2533359687 = [114,101,113,117,101,115,116,95,102,97,105,108,101,100];
+    var message_2533359688 = [84,104,101,32,114,101,113,117,101,115,116,32,99,111,117,108,100,32,110,111,116,32,98,101,32,99,111,109,112,108,101,116,101,100,46];
 ++excHandler;
     try {
-    var data_2533359688 = decodeJson__apiZhttp95call_u207(responseBody_p1);
-    var parsedCode_2533359689 = jsonValueText__apiZclient_u44(data_2533359688, [101,114,114,111,114]);
-    var parsedMessage_2533359690 = jsonValueText__apiZclient_u44(data_2533359688, [109,101,115,115,97,103,101]);
-    if ((0 < (parsedCode_2533359689).length)) {
-    code_2533359686 = nimCopy(null, parsedCode_2533359689, NTI33554449);
+    var data_2533359689 = decodeJson__apiZhttp95call_u233(responseBody_p1);
+    var parsedCode_2533359690 = jsonValueText__apiZclient_u45(data_2533359689, [101,114,114,111,114]);
+    var parsedMessage_2533359691 = jsonValueText__apiZclient_u45(data_2533359689, [109,101,115,115,97,103,101]);
+    if ((0 < (parsedCode_2533359690).length)) {
+    code_2533359687 = nimCopy(null, parsedCode_2533359690, NTI33554449);
     }
     
-    if ((0 < (parsedMessage_2533359690).length)) {
-    message_2533359687 = nimCopy(null, parsedMessage_2533359690, NTI33554449);
+    if ((0 < (parsedMessage_2533359691).length)) {
+    message_2533359688 = nimCopy(null, parsedMessage_2533359691, NTI33554449);
     }
     
 --excHandler;
@@ -12762,9 +12763,9 @@ function publicApiError__apiZclient_u66(responseStatus_p0, responseBody_p1) {
     lastJSError = prevJSError;
     } finally {
     }
-    result_2533359685 = {message: ([72,84,84,80,32]).concat(responseStatus_p0,[32,194,183,32],code_2533359686,[32,194,183,32],message_2533359687), parent: null, m_type: NTI134217746, name: null, trace: [], up: null};
+    result_2533359686 = {message: ([72,84,84,80,32]).concat(responseStatus_p0,[32,194,183,32],code_2533359687,[32,194,183,32],message_2533359688), parent: null, m_type: NTI134217746, name: null, trace: [], up: null};
 
-  return result_2533359685;
+  return result_2533359686;
 
 }
 
@@ -12857,37 +12858,37 @@ function parseToolProposal__apiZtool95proposal_u4(data_p0) {
 
 }
 
-function extractAnswer__apiZclient_u292(data_p0) {
-  var result_2533359910 = [];
+function extractAnswer__apiZclient_u293(data_p0) {
+  var result_2533359911 = [];
 
   BeforeRet: {
     if (!((data_p0.kind == 5))) {
-    result_2533359910 = nimCopy(null, [], NTI33554449);
+    result_2533359911 = nimCopy(null, [], NTI33554449);
     break BeforeRet;
     }
     
     if (!(hasKey__pureZjson_u3232(data_p0, [114,101,115,117,108,116]))) {
-    result_2533359910 = nimCopy(null, [], NTI33554449);
+    result_2533359911 = nimCopy(null, [], NTI33554449);
     break BeforeRet;
     }
     
-    var jobResult_2533359915 = HEX5BHEX5D__pureZjson_u3119(data_p0, [114,101,115,117,108,116]);
-    if (!((jobResult_2533359915.kind == 5))) {
-    result_2533359910 = nimCopy(null, [], NTI33554449);
+    var jobResult_2533359916 = HEX5BHEX5D__pureZjson_u3119(data_p0, [114,101,115,117,108,116]);
+    if (!((jobResult_2533359916.kind == 5))) {
+    result_2533359911 = nimCopy(null, [], NTI33554449);
     break BeforeRet;
     }
     
-    var answer_2533359920 = jsonValueText__apiZclient_u44(jobResult_2533359915, [97,110,115,119,101,114]);
-    if ((0 < (answer_2533359920).length)) {
-    result_2533359910 = nimCopy(null, answer_2533359920, NTI33554449);
+    var answer_2533359921 = jsonValueText__apiZclient_u45(jobResult_2533359916, [97,110,115,119,101,114]);
+    if ((0 < (answer_2533359921).length)) {
+    result_2533359911 = nimCopy(null, answer_2533359921, NTI33554449);
     break BeforeRet;
     }
     
-    result_2533359910 = nimCopy(null, jsonValueText__apiZclient_u44(jobResult_2533359915, [118,97,108,117,101]), NTI33554449);
+    result_2533359911 = nimCopy(null, jsonValueText__apiZclient_u45(jobResult_2533359916, [118,97,108,117,101]), NTI33554449);
     break BeforeRet;
   };
 
-  return result_2533359910;
+  return result_2533359911;
 
 }
 
@@ -13003,29 +13004,29 @@ function handoverCredential__appZcredential95handover_u49(data_p0) {
 
 }
 
-function findProviderAuthPrompt__apiZclient_u260(data_p0, depth_p1) {
+function findProviderAuthPrompt__apiZclient_u261(data_p0, depth_p1) {
         var Temporary3;
         var Temporary8;
 
-  var result_2533359879 = [];
+  var result_2533359880 = [];
 
   BeforeRet: {
     if (((8 < depth_p1) || (data_p0 == null))) {
-    result_2533359879 = nimCopy(null, [], NTI33554449);
+    result_2533359880 = nimCopy(null, [], NTI33554449);
     break BeforeRet;
     }
     
     if ((data_p0.kind == 5)) {
-    var provider_2533359887 = jsonValueText__apiZclient_u44(data_p0, [112,114,111,118,105,100,101,114]);
-    var errorCode_2533359888 = jsonValueText__apiZclient_u44(data_p0, [101,114,114,111,114,95,99,111,100,101]);
-    if ((eqStrings(errorCode_2533359888, [110,111,116,95,99,111,110,102,105,103,117,114,101,100]) && contains__stdZenumutils_u50([[106,105,114,97], [112,114,111,120,109,111,120], [116,97,105,108,115,99,97,108,101]], provider_2533359887))) {
-    result_2533359879 = nimCopy(null, provider_2533359887, NTI33554449);
+    var provider_2533359888 = jsonValueText__apiZclient_u45(data_p0, [112,114,111,118,105,100,101,114]);
+    var errorCode_2533359889 = jsonValueText__apiZclient_u45(data_p0, [101,114,114,111,114,95,99,111,100,101]);
+    if ((eqStrings(errorCode_2533359889, [110,111,116,95,99,111,110,102,105,103,117,114,101,100]) && contains__stdZenumutils_u50([[106,105,114,97], [112,114,111,120,109,111,120], [116,97,105,108,115,99,97,108,101]], provider_2533359888))) {
+    result_2533359880 = nimCopy(null, provider_2533359888, NTI33554449);
     break BeforeRet;
     }
     
     Label1: {
-      var key_2533359895 = [];
-      var value_2533359896 = null;
+      var key_2533359896 = [];
+      var value_2533359897 = null;
       if (!((data_p0.kind == 5))) {
       failedAssertImpl__stdZassertions_u86((makeNimstrLit("json.nim(847, 3) `node.kind == JObject` : pairs() can not iterate a JsonNode of kind ")).concat(reprEnum(data_p0.kind, NTI1493172227)));
       }
@@ -13047,10 +13048,10 @@ function findProviderAuthPrompt__apiZclient_u260(data_p0, depth_p1) {
               if (isFilled__pureZcollectionsZtables_u31(colontmp__603981325.data[chckIndx(h_603981327, 0, (colontmp__603981325.data).length - 1)].Field0)) {
               key_603981323 = colontmp__603981325.data[chckIndx(h_603981327, 0, (colontmp__603981325.data).length - 1)].Field2;
               val_603981324 = colontmp__603981325.data[chckIndx(h_603981327, 0, (colontmp__603981325.data).length - 1)].Field3;
-              key_2533359895 = key_603981323;
-              value_2533359896 = val_603981324;
-              result_2533359879 = nimCopy(null, findProviderAuthPrompt__apiZclient_u260(value_2533359896, addInt(depth_p1, 1)), NTI33554449);
-              if ((0 < (result_2533359879).length)) {
+              key_2533359896 = key_603981323;
+              value_2533359897 = val_603981324;
+              result_2533359880 = nimCopy(null, findProviderAuthPrompt__apiZclient_u261(value_2533359897, addInt(depth_p1, 1)), NTI33554449);
+              if ((0 < (result_2533359880).length)) {
               break BeforeRet;
               }
               
@@ -13070,9 +13071,9 @@ function findProviderAuthPrompt__apiZclient_u260(data_p0, depth_p1) {
     }
     else {
     if ((data_p0.kind == 6)) {
-    var checked_2533359901 = 0;
+    var checked_2533359902 = 0;
     Label6: {
-      var value_2533359902 = null;
+      var value_2533359903 = null;
       if (!((data_p0.kind == 6))) {
       failedAssertImpl__stdZassertions_u86((makeNimstrLit("json.nim(834, 3) `node.kind == JArray` : items() can not iterate a JsonNode of kind ")).concat(reprEnum(data_p0.kind, NTI1493172227)));
       }
@@ -13089,14 +13090,14 @@ function findProviderAuthPrompt__apiZclient_u260(data_p0, depth_p1) {
             Label10: while (true) {
             if (!(i_603981334 < L_603981335)) break Label10;
               i_603981332 = colontmp__603981333[chckIndx(i_603981334, 0, (colontmp__603981333).length - 1)];
-              value_2533359902 = i_603981332;
-              if ((32 <= checked_2533359901)) {
+              value_2533359903 = i_603981332;
+              if ((32 <= checked_2533359902)) {
               break Label6;
               }
               
-              checked_2533359901 = addInt(checked_2533359901, 1);
-              result_2533359879 = nimCopy(null, findProviderAuthPrompt__apiZclient_u260(value_2533359902, addInt(depth_p1, 1)), NTI33554449);
-              if ((0 < (result_2533359879).length)) {
+              checked_2533359902 = addInt(checked_2533359902, 1);
+              result_2533359880 = nimCopy(null, findProviderAuthPrompt__apiZclient_u261(value_2533359903, addInt(depth_p1, 1)), NTI33554449);
+              if ((0 < (result_2533359880).length)) {
               break BeforeRet;
               }
               
@@ -13113,7 +13114,7 @@ function findProviderAuthPrompt__apiZclient_u260(data_p0, depth_p1) {
     }
   };
 
-  return result_2533359879;
+  return result_2533359880;
 
 }
 
@@ -13464,72 +13465,72 @@ function approvalResultPresentations__apiZapproval95result_u18(data_p0) {
 
 }
 
-function parseResultField__apiZclient_u76(node_p0, field_p1) {
-  var result_2533359695 = false;
+function parseResultField__apiZclient_u77(node_p0, field_p1) {
+  var result_2533359696 = false;
 
   BeforeRet: {
     if (!((node_p0.kind == 5))) {
-    result_2533359695 = false;
+    result_2533359696 = false;
     break BeforeRet;
     }
     
-    var label_2533359700 = jsonValueText__apiZclient_u44(node_p0, [108,97,98,101,108]);
-    var value_2533359701 = jsonValueText__apiZclient_u44(node_p0, [118,97,108,117,101]);
-    if ((((label_2533359700).length == 0) || ((value_2533359701).length == 0))) {
-    result_2533359695 = false;
+    var label_2533359701 = jsonValueText__apiZclient_u45(node_p0, [108,97,98,101,108]);
+    var value_2533359702 = jsonValueText__apiZclient_u45(node_p0, [118,97,108,117,101]);
+    if ((((label_2533359701).length == 0) || ((value_2533359702).length == 0))) {
+    result_2533359696 = false;
     break BeforeRet;
     }
     
-    field_p1 = nimCopy(field_p1, {label: nimCopy(null, label_2533359700, NTI33554449), value: nimCopy(null, value_2533359701, NTI33554449)}, NTI1476395018);
-    result_2533359695 = true;
+    field_p1 = nimCopy(field_p1, {label: nimCopy(null, label_2533359701, NTI33554449), value: nimCopy(null, value_2533359702, NTI33554449)}, NTI1476395018);
+    result_2533359696 = true;
     break BeforeRet;
   };
 
-  return result_2533359695;
+  return result_2533359696;
 
 }
 
-function parseResultSection__apiZclient_u86(node_p0, section_p1) {
+function parseResultSection__apiZclient_u87(node_p0, section_p1) {
           var Temporary3;
 
-  var result_2533359705 = false;
+  var result_2533359706 = false;
 
   BeforeRet: {
     if (!((node_p0.kind == 5))) {
-    result_2533359705 = false;
+    result_2533359706 = false;
     break BeforeRet;
     }
     
-    var kind_2533359710 = jsonValueText__apiZclient_u44(node_p0, [107,105,110,100]);
-    var title_2533359711 = jsonValueText__apiZclient_u44(node_p0, [116,105,116,108,101]);
-    if ((((kind_2533359710).length == 0) || ((title_2533359711).length == 0))) {
-    result_2533359705 = false;
+    var kind_2533359711 = jsonValueText__apiZclient_u45(node_p0, [107,105,110,100]);
+    var title_2533359712 = jsonValueText__apiZclient_u45(node_p0, [116,105,116,108,101]);
+    if ((((kind_2533359711).length == 0) || ((title_2533359712).length == 0))) {
+    result_2533359706 = false;
     break BeforeRet;
     }
     
     if (!(hasKey__pureZjson_u3232(node_p0, [99,111,110,116,101,110,116]))) {
-    result_2533359705 = false;
+    result_2533359706 = false;
     break BeforeRet;
     }
     
-    var contentNode_2533359712 = HEX5BHEX5D__pureZjson_u3119(node_p0, [99,111,110,116,101,110,116]);
-    var content_2533359713 = [];
-    var items_2533359718 = [];
-    switch (contentNode_2533359712.kind) {
+    var contentNode_2533359713 = HEX5BHEX5D__pureZjson_u3119(node_p0, [99,111,110,116,101,110,116]);
+    var content_2533359714 = [];
+    var items_2533359719 = [];
+    switch (contentNode_2533359713.kind) {
     case 4:
-      content_2533359713 = nimCopy(null, getStr__pureZjson_u241(contentNode_2533359712, []), NTI33554449);
+      content_2533359714 = nimCopy(null, getStr__pureZjson_u241(contentNode_2533359713, []), NTI33554449);
       break;
     case 6:
       Label1: {
-        var itemNode_2533359719 = null;
-        if (!((contentNode_2533359712.kind == 6))) {
-        failedAssertImpl__stdZassertions_u86((makeNimstrLit("json.nim(834, 3) `node.kind == JArray` : items() can not iterate a JsonNode of kind ")).concat(reprEnum(contentNode_2533359712.kind, NTI1493172227)));
+        var itemNode_2533359720 = null;
+        if (!((contentNode_2533359713.kind == 6))) {
+        failedAssertImpl__stdZassertions_u86((makeNimstrLit("json.nim(834, 3) `node.kind == JArray` : items() can not iterate a JsonNode of kind ")).concat(reprEnum(contentNode_2533359713.kind, NTI1493172227)));
         }
         
         Label2: {
           var i_603981375 = null;
           var colontmp__603981376 = [];
-          var Temporary3 = contentNode_2533359712;
+          var Temporary3 = contentNode_2533359713;
           if (ConstSet82[Temporary3.kind]===undefined) { raiseFieldError2(makeNimstrLit("field \'elems\' is not accessible for type \'JsonNodeObj\' using \'kind = "), reprDiscriminant(Temporary3.kind, NTI1493172227)); }
           colontmp__603981376 = Temporary3.elems;
           var i_603981377 = 0;
@@ -13538,12 +13539,12 @@ function parseResultSection__apiZclient_u86(node_p0, section_p1) {
               Label5: while (true) {
               if (!(i_603981377 < L_603981378)) break Label5;
                 i_603981375 = colontmp__603981376[chckIndx(i_603981377, 0, (colontmp__603981376).length - 1)];
-                itemNode_2533359719 = i_603981375;
-                if ((itemNode_2533359719.kind == 4)) {
-                var item_2533359724 = getStr__pureZjson_u241(itemNode_2533359719, []);
-                if ((0 < (item_2533359724).length)) {
-                var Temporary6 = nimCopy(null, item_2533359724, NTI33554449);
-                items_2533359718.push(Temporary6);;
+                itemNode_2533359720 = i_603981375;
+                if ((itemNode_2533359720.kind == 4)) {
+                var item_2533359725 = getStr__pureZjson_u241(itemNode_2533359720, []);
+                if ((0 < (item_2533359725).length)) {
+                var Temporary6 = nimCopy(null, item_2533359725, NTI33554449);
+                items_2533359719.push(Temporary6);;
                 }
                 
                 }
@@ -13559,75 +13560,75 @@ function parseResultSection__apiZclient_u86(node_p0, section_p1) {
       };
       break;
     default: 
-      result_2533359705 = false;
+      result_2533359706 = false;
       break BeforeRet;
       break;
     }
-    if (eqStrings(kind_2533359710, [108,105,115,116])) {
-    if (((items_2533359718).length == 0)) {
-    result_2533359705 = false;
+    if (eqStrings(kind_2533359711, [108,105,115,116])) {
+    if (((items_2533359719).length == 0)) {
+    result_2533359706 = false;
     break BeforeRet;
     }
     
     }
     else {
-      if (((content_2533359713).length == 0)) {
-      result_2533359705 = false;
+      if (((content_2533359714).length == 0)) {
+      result_2533359706 = false;
       break BeforeRet;
       }
       
     }
     
-    section_p1 = nimCopy(section_p1, {kind: nimCopy(null, kind_2533359710, NTI33554449), title: nimCopy(null, title_2533359711, NTI33554449), content: nimCopy(null, content_2533359713, NTI33554449), items: nimCopy(null, items_2533359718, NTI2533359646)}, NTI1476395019);
-    result_2533359705 = true;
+    section_p1 = nimCopy(section_p1, {kind: nimCopy(null, kind_2533359711, NTI33554449), title: nimCopy(null, title_2533359712, NTI33554449), content: nimCopy(null, content_2533359714, NTI33554449), items: nimCopy(null, items_2533359719, NTI2533359646)}, NTI1476395019);
+    result_2533359706 = true;
     break BeforeRet;
   };
 
-  return result_2533359705;
+  return result_2533359706;
 
 }
 
-function parseResultCard__apiZclient_u116(node_p0, card_p1) {
+function parseResultCard__apiZclient_u117(node_p0, card_p1) {
         var Temporary3;
         var Temporary9;
 
-  var result_2533359735 = false;
+  var result_2533359736 = false;
 
   BeforeRet: {
     if (!((node_p0.kind == 5))) {
-    result_2533359735 = false;
+    result_2533359736 = false;
     break BeforeRet;
     }
     
-    var schema_2533359740 = jsonValueText__apiZclient_u44(node_p0, [115,99,104,101,109,97]);
-    var kind_2533359741 = jsonValueText__apiZclient_u44(node_p0, [107,105,110,100]);
-    var title_2533359742 = jsonValueText__apiZclient_u44(node_p0, [116,105,116,108,101]);
-    var status_2533359743 = jsonValueText__apiZclient_u44(node_p0, [115,116,97,116,117,115]);
-    if (!(eqStrings(schema_2533359740, [114,101,115,117,108,116,45,99,97,114,100,46,118,49]))) {
-    result_2533359735 = false;
+    var schema_2533359741 = jsonValueText__apiZclient_u45(node_p0, [115,99,104,101,109,97]);
+    var kind_2533359742 = jsonValueText__apiZclient_u45(node_p0, [107,105,110,100]);
+    var title_2533359743 = jsonValueText__apiZclient_u45(node_p0, [116,105,116,108,101]);
+    var status_2533359744 = jsonValueText__apiZclient_u45(node_p0, [115,116,97,116,117,115]);
+    if (!(eqStrings(schema_2533359741, [114,101,115,117,108,116,45,99,97,114,100,46,118,49]))) {
+    result_2533359736 = false;
     break BeforeRet;
     }
     
-    if (((((kind_2533359741).length == 0) || ((title_2533359742).length == 0)) || ((status_2533359743).length == 0))) {
-    result_2533359735 = false;
+    if (((((kind_2533359742).length == 0) || ((title_2533359743).length == 0)) || ((status_2533359744).length == 0))) {
+    result_2533359736 = false;
     break BeforeRet;
     }
     
-    var fields_2533359748 = [];
-    var sections_2533359753 = [];
+    var fields_2533359749 = [];
+    var sections_2533359754 = [];
     if (hasKey__pureZjson_u3232(node_p0, [102,105,101,108,100,115])) {
-    var fieldsNode_2533359754 = HEX5BHEX5D__pureZjson_u3119(node_p0, [102,105,101,108,100,115]);
-    if ((fieldsNode_2533359754.kind == 6)) {
+    var fieldsNode_2533359755 = HEX5BHEX5D__pureZjson_u3119(node_p0, [102,105,101,108,100,115]);
+    if ((fieldsNode_2533359755.kind == 6)) {
     Label1: {
-      var fieldNode_2533359759 = null;
-      if (!((fieldsNode_2533359754.kind == 6))) {
-      failedAssertImpl__stdZassertions_u86((makeNimstrLit("json.nim(834, 3) `node.kind == JArray` : items() can not iterate a JsonNode of kind ")).concat(reprEnum(fieldsNode_2533359754.kind, NTI1493172227)));
+      var fieldNode_2533359760 = null;
+      if (!((fieldsNode_2533359755.kind == 6))) {
+      failedAssertImpl__stdZassertions_u86((makeNimstrLit("json.nim(834, 3) `node.kind == JArray` : items() can not iterate a JsonNode of kind ")).concat(reprEnum(fieldsNode_2533359755.kind, NTI1493172227)));
       }
       
       Label2: {
         var i_603981361 = null;
         var colontmp__603981362 = [];
-        var Temporary3 = fieldsNode_2533359754;
+        var Temporary3 = fieldsNode_2533359755;
         if (ConstSet80[Temporary3.kind]===undefined) { raiseFieldError2(makeNimstrLit("field \'elems\' is not accessible for type \'JsonNodeObj\' using \'kind = "), reprDiscriminant(Temporary3.kind, NTI1493172227)); }
         colontmp__603981362 = Temporary3.elems;
         var i_603981363 = 0;
@@ -13636,11 +13637,11 @@ function parseResultCard__apiZclient_u116(node_p0, card_p1) {
             Label5: while (true) {
             if (!(i_603981363 < L_603981364)) break Label5;
               i_603981361 = colontmp__603981362[chckIndx(i_603981363, 0, (colontmp__603981362).length - 1)];
-              fieldNode_2533359759 = i_603981361;
-              var field_2533359760 = [{label: [], value: []}];
-              if (parseResultField__apiZclient_u76(fieldNode_2533359759, field_2533359760[0])) {
-              var Temporary6 = nimCopy(null, field_2533359760[0], NTI1476395018);
-              fields_2533359748.push(Temporary6);;
+              fieldNode_2533359760 = i_603981361;
+              var field_2533359761 = [{label: [], value: []}];
+              if (parseResultField__apiZclient_u77(fieldNode_2533359760, field_2533359761[0])) {
+              var Temporary6 = nimCopy(null, field_2533359761[0], NTI1476395018);
+              fields_2533359749.push(Temporary6);;
               }
               
               i_603981363 += 1;
@@ -13657,18 +13658,18 @@ function parseResultCard__apiZclient_u116(node_p0, card_p1) {
     }
     
     if (hasKey__pureZjson_u3232(node_p0, [115,101,99,116,105,111,110,115])) {
-    var sectionsNode_2533359765 = HEX5BHEX5D__pureZjson_u3119(node_p0, [115,101,99,116,105,111,110,115]);
-    if ((sectionsNode_2533359765.kind == 6)) {
+    var sectionsNode_2533359766 = HEX5BHEX5D__pureZjson_u3119(node_p0, [115,101,99,116,105,111,110,115]);
+    if ((sectionsNode_2533359766.kind == 6)) {
     Label7: {
-      var sectionNode_2533359770 = null;
-      if (!((sectionsNode_2533359765.kind == 6))) {
-      failedAssertImpl__stdZassertions_u86((makeNimstrLit("json.nim(834, 3) `node.kind == JArray` : items() can not iterate a JsonNode of kind ")).concat(reprEnum(sectionsNode_2533359765.kind, NTI1493172227)));
+      var sectionNode_2533359771 = null;
+      if (!((sectionsNode_2533359766.kind == 6))) {
+      failedAssertImpl__stdZassertions_u86((makeNimstrLit("json.nim(834, 3) `node.kind == JArray` : items() can not iterate a JsonNode of kind ")).concat(reprEnum(sectionsNode_2533359766.kind, NTI1493172227)));
       }
       
       Label8: {
         var i_603981368 = null;
         var colontmp__603981369 = [];
-        var Temporary9 = sectionsNode_2533359765;
+        var Temporary9 = sectionsNode_2533359766;
         if (ConstSet81[Temporary9.kind]===undefined) { raiseFieldError2(makeNimstrLit("field \'elems\' is not accessible for type \'JsonNodeObj\' using \'kind = "), reprDiscriminant(Temporary9.kind, NTI1493172227)); }
         colontmp__603981369 = Temporary9.elems;
         var i_603981370 = 0;
@@ -13677,11 +13678,11 @@ function parseResultCard__apiZclient_u116(node_p0, card_p1) {
             Label11: while (true) {
             if (!(i_603981370 < L_603981371)) break Label11;
               i_603981368 = colontmp__603981369[chckIndx(i_603981370, 0, (colontmp__603981369).length - 1)];
-              sectionNode_2533359770 = i_603981368;
-              var section_2533359771 = [{kind: [], title: [], content: [], items: []}];
-              if (parseResultSection__apiZclient_u86(sectionNode_2533359770, section_2533359771[0])) {
-              var Temporary12 = nimCopy(null, section_2533359771[0], NTI1476395019);
-              sections_2533359753.push(Temporary12);;
+              sectionNode_2533359771 = i_603981368;
+              var section_2533359772 = [{kind: [], title: [], content: [], items: []}];
+              if (parseResultSection__apiZclient_u87(sectionNode_2533359771, section_2533359772[0])) {
+              var Temporary12 = nimCopy(null, section_2533359772[0], NTI1476395019);
+              sections_2533359754.push(Temporary12);;
               }
               
               i_603981370 += 1;
@@ -13697,24 +13698,24 @@ function parseResultCard__apiZclient_u116(node_p0, card_p1) {
     
     }
     
-    card_p1 = nimCopy(card_p1, {schema: nimCopy(null, schema_2533359740, NTI33554449), kind: nimCopy(null, kind_2533359741, NTI33554449), title: nimCopy(null, title_2533359742, NTI33554449), status: nimCopy(null, status_2533359743, NTI33554449), fields: nimCopy(null, fields_2533359748, NTI2533359672), sections: nimCopy(null, sections_2533359753, NTI2533359681)}, NTI1476395020);
-    result_2533359735 = true;
+    card_p1 = nimCopy(card_p1, {schema: nimCopy(null, schema_2533359741, NTI33554449), kind: nimCopy(null, kind_2533359742, NTI33554449), title: nimCopy(null, title_2533359743, NTI33554449), status: nimCopy(null, status_2533359744, NTI33554449), fields: nimCopy(null, fields_2533359749, NTI2533359672), sections: nimCopy(null, sections_2533359754, NTI2533359681)}, NTI1476395020);
+    result_2533359736 = true;
     break BeforeRet;
   };
 
-  return result_2533359735;
+  return result_2533359736;
 
 }
 
-function extractPresentations__apiZclient_u224(data_p0) {
+function extractPresentations__apiZclient_u225(data_p0) {
         var Temporary3;
 
-  var result_2533359842 = [];
+  var result_2533359843 = [];
 
   BeforeRet: {
-    result_2533359842 = nimCopy(null, [], NTI2248146961);
+    result_2533359843 = nimCopy(null, [], NTI2248146961);
     if (hasApprovalExecution__apiZapproval95result_u4(data_p0)) {
-    result_2533359842 = nimCopy(null, approvalResultPresentations__apiZapproval95result_u18(data_p0), NTI2617245708);
+    result_2533359843 = nimCopy(null, approvalResultPresentations__apiZapproval95result_u18(data_p0), NTI2617245708);
     break BeforeRet;
     }
     
@@ -13726,30 +13727,30 @@ function extractPresentations__apiZclient_u224(data_p0) {
     break BeforeRet;
     }
     
-    var jobResult_2533359851 = HEX5BHEX5D__pureZjson_u3119(data_p0, [114,101,115,117,108,116]);
-    if (!((jobResult_2533359851.kind == 5))) {
+    var jobResult_2533359852 = HEX5BHEX5D__pureZjson_u3119(data_p0, [114,101,115,117,108,116]);
+    if (!((jobResult_2533359852.kind == 5))) {
     break BeforeRet;
     }
     
-    if (!(hasKey__pureZjson_u3232(jobResult_2533359851, [114,101,115,117,108,116,115]))) {
+    if (!(hasKey__pureZjson_u3232(jobResult_2533359852, [114,101,115,117,108,116,115]))) {
     break BeforeRet;
     }
     
-    var specialistResults_2533359856 = HEX5BHEX5D__pureZjson_u3119(jobResult_2533359851, [114,101,115,117,108,116,115]);
-    if (!((specialistResults_2533359856.kind == 6))) {
+    var specialistResults_2533359857 = HEX5BHEX5D__pureZjson_u3119(jobResult_2533359852, [114,101,115,117,108,116,115]);
+    if (!((specialistResults_2533359857.kind == 6))) {
     break BeforeRet;
     }
     
     Label1: {
-      var specialistResult_2533359861 = null;
-      if (!((specialistResults_2533359856.kind == 6))) {
-      failedAssertImpl__stdZassertions_u86((makeNimstrLit("json.nim(834, 3) `node.kind == JArray` : items() can not iterate a JsonNode of kind ")).concat(reprEnum(specialistResults_2533359856.kind, NTI1493172227)));
+      var specialistResult_2533359862 = null;
+      if (!((specialistResults_2533359857.kind == 6))) {
+      failedAssertImpl__stdZassertions_u86((makeNimstrLit("json.nim(834, 3) `node.kind == JArray` : items() can not iterate a JsonNode of kind ")).concat(reprEnum(specialistResults_2533359857.kind, NTI1493172227)));
       }
       
       Label2: {
         var i_603981340 = null;
         var colontmp__603981341 = [];
-        var Temporary3 = specialistResults_2533359856;
+        var Temporary3 = specialistResults_2533359857;
         if (ConstSet79[Temporary3.kind]===undefined) { raiseFieldError2(makeNimstrLit("field \'elems\' is not accessible for type \'JsonNodeObj\' using \'kind = "), reprDiscriminant(Temporary3.kind, NTI1493172227)); }
         colontmp__603981341 = Temporary3.elems;
         var i_603981342 = 0;
@@ -13758,25 +13759,25 @@ function extractPresentations__apiZclient_u224(data_p0) {
             Label5: while (true) {
             if (!(i_603981342 < L_603981343)) break Label5;
               i_603981340 = colontmp__603981341[chckIndx(i_603981342, 0, (colontmp__603981341).length - 1)];
-              specialistResult_2533359861 = i_603981340;
+              specialistResult_2533359862 = i_603981340;
               Label6: {
-                if (!((specialistResult_2533359861.kind == 5))) {
+                if (!((specialistResult_2533359862.kind == 5))) {
                 break Label6;
                 }
                 
-                if (!(hasKey__pureZjson_u3232(specialistResult_2533359861, [112,114,101,115,101,110,116,97,116,105,111,110]))) {
+                if (!(hasKey__pureZjson_u3232(specialistResult_2533359862, [112,114,101,115,101,110,116,97,116,105,111,110]))) {
                 break Label6;
                 }
                 
-                var presentationNode_2533359866 = HEX5BHEX5D__pureZjson_u3119(specialistResult_2533359861, [112,114,101,115,101,110,116,97,116,105,111,110]);
-                if (!((presentationNode_2533359866.kind == 5))) {
+                var presentationNode_2533359867 = HEX5BHEX5D__pureZjson_u3119(specialistResult_2533359862, [112,114,101,115,101,110,116,97,116,105,111,110]);
+                if (!((presentationNode_2533359867.kind == 5))) {
                 break Label6;
                 }
                 
-                var card_2533359871 = [{schema: [], kind: [], title: [], status: [], fields: [], sections: []}];
-                if (parseResultCard__apiZclient_u116(presentationNode_2533359866, card_2533359871[0])) {
-                var Temporary7 = nimCopy(null, card_2533359871[0], NTI1476395020);
-                result_2533359842.push(Temporary7);;
+                var card_2533359872 = [{schema: [], kind: [], title: [], status: [], fields: [], sections: []}];
+                if (parseResultCard__apiZclient_u117(presentationNode_2533359867, card_2533359872[0])) {
+                var Temporary7 = nimCopy(null, card_2533359872[0], NTI1476395020);
+                result_2533359843.push(Temporary7);;
                 }
                 
               };
@@ -13791,19 +13792,19 @@ function extractPresentations__apiZclient_u224(data_p0) {
     };
   };
 
-  return result_2533359842;
+  return result_2533359843;
 
 }
 
-function parseJobResponse__apiZclient_u306(data_p0) {
+function parseJobResponse__apiZclient_u307(data_p0) {
     var Temporary1;
     var Temporary2;
     var Temporary3;
 
-  var result_2533359924 = ({jobId: [], status: [], workflowContract: null, workflowContractHash: [], selectedAgent: [], proposedTool: [], proposal: ({tool: [], arguments: null, approvalId: [], confirmationText: [], generated: []}), answer: [], error: [], references: null, skills: null, handoverCredentialId: [], providerAuthPrompt: [], presentations: []});
+  var result_2533359925 = ({jobId: [], status: [], workflowContract: null, workflowContractHash: [], selectedAgent: [], proposedTool: [], proposal: ({tool: [], arguments: null, approvalId: [], confirmationText: [], generated: []}), answer: [], error: [], references: null, skills: null, handoverCredentialId: [], providerAuthPrompt: [], presentations: []});
 
     validateJobV2__apiZjob95lifecycle_u3(data_p0);
-    var proposal_2533359925 = parseToolProposal__apiZtool95proposal_u4(data_p0);
+    var proposal_2533359926 = parseToolProposal__apiZtool95proposal_u4(data_p0);
     if ((hasKey__pureZjson_u3232(data_p0, [119,111,114,107,102,108,111,119,95,99,111,110,116,114,97,99,116]) && (HEX5BHEX5D__pureZjson_u3119(data_p0, [119,111,114,107,102,108,111,119,95,99,111,110,116,114,97,99,116]).kind == 5))) {
     Temporary1 = HEX5BHEX5D__pureZjson_u3119(data_p0, [119,111,114,107,102,108,111,119,95,99,111,110,116,114,97,99,116]);
     }
@@ -13825,24 +13826,24 @@ function parseJobResponse__apiZclient_u306(data_p0) {
     Temporary3 = null;
     }
     
-    result_2533359924 = nimCopy(result_2533359924, {jobId: jsonValueText__apiZclient_u44(data_p0, [106,111,98,95,105,100]), status: jsonValueText__apiZclient_u44(data_p0, [115,116,97,116,117,115]), workflowContract: Temporary1, workflowContractHash: jsonValueText__apiZclient_u44(data_p0, [119,111,114,107,102,108,111,119,95,99,111,110,116,114,97,99,116,95,104,97,115,104]), selectedAgent: jsonValueText__apiZclient_u44(data_p0, [115,101,108,101,99,116,101,100,95,97,103,101,110,116]), proposedTool: nimCopy(null, proposal_2533359925.tool, NTI33554449), proposal: nimCopy(null, proposal_2533359925, NTI1476395023), answer: extractAnswer__apiZclient_u292(data_p0), error: jsonValueText__apiZclient_u44(data_p0, [101,114,114,111,114]), references: Temporary2, skills: Temporary3, handoverCredentialId: handoverCredential__appZcredential95handover_u49(data_p0), providerAuthPrompt: findProviderAuthPrompt__apiZclient_u260(data_p0, 0), presentations: extractPresentations__apiZclient_u224(data_p0)}, NTI2533359621);
+    result_2533359925 = nimCopy(result_2533359925, {jobId: jsonValueText__apiZclient_u45(data_p0, [106,111,98,95,105,100]), status: jsonValueText__apiZclient_u45(data_p0, [115,116,97,116,117,115]), workflowContract: Temporary1, workflowContractHash: jsonValueText__apiZclient_u45(data_p0, [119,111,114,107,102,108,111,119,95,99,111,110,116,114,97,99,116,95,104,97,115,104]), selectedAgent: jsonValueText__apiZclient_u45(data_p0, [115,101,108,101,99,116,101,100,95,97,103,101,110,116]), proposedTool: nimCopy(null, proposal_2533359926.tool, NTI33554449), proposal: nimCopy(null, proposal_2533359926, NTI1476395023), answer: extractAnswer__apiZclient_u293(data_p0), error: jsonValueText__apiZclient_u45(data_p0, [101,114,114,111,114]), references: Temporary2, skills: Temporary3, handoverCredentialId: handoverCredential__appZcredential95handover_u49(data_p0), providerAuthPrompt: findProviderAuthPrompt__apiZclient_u261(data_p0, 0), presentations: extractPresentations__apiZclient_u225(data_p0)}, NTI2533359621);
 
-  return result_2533359924;
+  return result_2533359925;
 
 }
-async function getJob__apiZclient_u942(jobId_p0) {
-  var result_2533360562 = null;
+async function getJob__apiZclient_u944(jobId_p0) {
+  var result_2533360564 = null;
 
-    var options_2533360572 = newfetchOptions__stdZjsfetch_u115(1, null, 0, 0, 0, 1, false, 0, "client", "", new Headers());
-    var response_2533360577 = (await sendRequest__apiZhttp95call_u56((frontendConfig_2382364720.backendBaseUrl).concat([47,97,112,105,47,118,50,47,106,111,98,115,47],jobId_p0), options_2533360572));
-    if (!(response_2533360577.ok)) {
-    raiseException(publicApiError__apiZclient_u66(HEX24__systemZdollars_u14(response_2533360577.status), response_2533360577.body), "ValueError");
+    var options_2533360574 = newfetchOptions__stdZjsfetch_u115(1, null, 0, 0, 0, 1, false, 0, "client", "", new Headers());
+    var response_2533360579 = (await sendRequest__apiZhttp95call_u56((frontendConfig_2382364720.backendBaseUrl).concat([47,97,112,105,47,118,50,47,106,111,98,115,47],jobId_p0), options_2533360574));
+    if (!(response_2533360579.ok)) {
+    raiseException(publicApiError__apiZclient_u67(HEX24__systemZdollars_u14(response_2533360579.status), response_2533360579.body), "ValueError");
     }
     
-    var data_2533360578 = decodeJson__apiZhttp95call_u207(response_2533360577.body);
-    result_2533360562 = parseJobResponse__apiZclient_u306(data_2533360578);
+    var data_2533360580 = decodeJson__apiZhttp95call_u233(response_2533360579.body);
+    result_2533360564 = parseJobResponse__apiZclient_u307(data_2533360580);
 
-  return result_2533360562;
+  return result_2533360564;
 
 }
 
@@ -13865,38 +13866,38 @@ function applyJobState__appZbackend95bridge_u28(state_p0, job_p1) {
   
 }
 
-function addAssistantMessage__appZstate_u935(state_p0, content_p1, cards_p2, jobId_p3, references_p4, skills_p5, handoverCredentialId_p6) {
+function addAssistantMessage__appZstate_u937(state_p0, content_p1, cards_p2, jobId_p3, references_p4, skills_p5, handoverCredentialId_p6) {
     state_p0.messages.push({id: state_p0.nextMessageId, role: 1, jobId: nimCopy(null, jobId_p3, NTI33554449), content: nimCopy(null, content_p1, NTI33554449), cards: nimCopy(null, cards_p2, NTI2248147213), references: nimCopy(null, references_p4, NTI2248147222), skills: nimCopy(null, skills_p5, NTI2248147231), handoverCredentialId: nimCopy(null, handoverCredentialId_p6, NTI33554449)});;
     state_p0.nextMessageId = addInt(state_p0.nextMessageId, 1);
 
   
 }
 
-function restoreAssistantJobMessage__appZstate_u996(state_p0, jobId_p1, content_p2, cards_p3, references_p4, skills_p5, handoverCredentialId_p6) {
+function restoreAssistantJobMessage__appZstate_u998(state_p0, jobId_p1, content_p2, cards_p3, references_p4, skills_p5, handoverCredentialId_p6) {
   BeforeRet: {
     if ((0 < (jobId_p1).length)) {
     Label1: {
-      var index_2248147964 = 0;
+      var index_2248147966 = 0;
       var colontmp__603981381 = 0;
       colontmp__603981381 = (state_p0.messages).length - 1;
       var res_603981382 = colontmp__603981381;
       Label2: {
           Label3: while (true) {
           if (!(0 <= res_603981382)) break Label3;
-            index_2248147964 = res_603981382;
-            if (((state_p0.messages[chckIndx(index_2248147964, 0, (state_p0.messages).length - 1)].role == 1) && eqStrings(state_p0.messages[chckIndx(index_2248147964, 0, (state_p0.messages).length - 1)].jobId, jobId_p1))) {
-            state_p0.messages[chckIndx(index_2248147964, 0, (state_p0.messages).length - 1)].content = nimCopy(null, content_p2, NTI33554449);
-            state_p0.messages[chckIndx(index_2248147964, 0, (state_p0.messages).length - 1)].cards = nimCopy(null, cards_p3, NTI2248147266);
+            index_2248147966 = res_603981382;
+            if (((state_p0.messages[chckIndx(index_2248147966, 0, (state_p0.messages).length - 1)].role == 1) && eqStrings(state_p0.messages[chckIndx(index_2248147966, 0, (state_p0.messages).length - 1)].jobId, jobId_p1))) {
+            state_p0.messages[chckIndx(index_2248147966, 0, (state_p0.messages).length - 1)].content = nimCopy(null, content_p2, NTI33554449);
+            state_p0.messages[chckIndx(index_2248147966, 0, (state_p0.messages).length - 1)].cards = nimCopy(null, cards_p3, NTI2248147266);
             if ((0 < (references_p4).length)) {
-            state_p0.messages[chckIndx(index_2248147964, 0, (state_p0.messages).length - 1)].references = nimCopy(null, references_p4, NTI2248147267);
+            state_p0.messages[chckIndx(index_2248147966, 0, (state_p0.messages).length - 1)].references = nimCopy(null, references_p4, NTI2248147267);
             }
             
             if ((0 < (skills_p5).length)) {
-            state_p0.messages[chckIndx(index_2248147964, 0, (state_p0.messages).length - 1)].skills = nimCopy(null, skills_p5, NTI2248147276);
+            state_p0.messages[chckIndx(index_2248147966, 0, (state_p0.messages).length - 1)].skills = nimCopy(null, skills_p5, NTI2248147276);
             }
             
             if ((0 < (handoverCredentialId_p6).length)) {
-            state_p0.messages[chckIndx(index_2248147964, 0, (state_p0.messages).length - 1)].handoverCredentialId = nimCopy(null, handoverCredentialId_p6, NTI33554449);
+            state_p0.messages[chckIndx(index_2248147966, 0, (state_p0.messages).length - 1)].handoverCredentialId = nimCopy(null, handoverCredentialId_p6, NTI33554449);
             }
             
             break BeforeRet;
@@ -13908,7 +13909,7 @@ function restoreAssistantJobMessage__appZstate_u996(state_p0, jobId_p1, content_
     };
     }
     
-    addAssistantMessage__appZstate_u935(state_p0, content_p2, cards_p3, jobId_p1, references_p4, skills_p5, handoverCredentialId_p6);
+    addAssistantMessage__appZstate_u937(state_p0, content_p2, cards_p3, jobId_p1, references_p4, skills_p5, handoverCredentialId_p6);
   };
 
   
@@ -13932,18 +13933,18 @@ function finishCompletedJob__appZbackend95bridge_u34(state_p0, job_p1, restoreHi
     var references_2499805223 = parseAnswerReferences__appZanswer95references_u63(job_p1.references);
     var skills_2499805224 = parseAnswerSkills__appZskills_u111(job_p1.skills);
     if (restoreHistory_p2) {
-    restoreAssistantJobMessage__appZstate_u996(state_p0, job_p1.jobId, answer_2499805222, job_p1.presentations, references_2499805223, skills_2499805224, job_p1.handoverCredentialId);
+    restoreAssistantJobMessage__appZstate_u998(state_p0, job_p1.jobId, answer_2499805222, job_p1.presentations, references_2499805223, skills_2499805224, job_p1.handoverCredentialId);
     }
     else {
-    addAssistantMessage__appZstate_u935(state_p0, answer_2499805222, job_p1.presentations, job_p1.jobId, references_2499805223, skills_2499805224, job_p1.handoverCredentialId);
+    addAssistantMessage__appZstate_u937(state_p0, answer_2499805222, job_p1.presentations, job_p1.jobId, references_2499805223, skills_2499805224, job_p1.handoverCredentialId);
     }
     
     if ((0 < (job_p1.presentations).length)) {
-    addRunEvent__appZstate_u849(state_p0, [114,101,115,117,108,116], [82,101,99,101,105,118,101,100,32,115,116,114,117,99,116,117,114,101,100,32,114,101,115,117,108,116,32,100,97,116,97,32,102,114,111,109,32,116,104,101,32,99,111,109,112,108,101,116,101,100,32,106,111,98,46]);
+    addRunEvent__appZstate_u851(state_p0, [114,101,115,117,108,116], [82,101,99,101,105,118,101,100,32,115,116,114,117,99,116,117,114,101,100,32,114,101,115,117,108,116,32,100,97,116,97,32,102,114,111,109,32,116,104,101,32,99,111,109,112,108,101,116,101,100,32,106,111,98,46]);
     }
     
-    addRunEvent__appZstate_u849(state_p0, [99,111,109,112,108,101,116,105,111,110], [80,104,111,101,110,105,120,32,114,101,112,111,114,116,101,100,32,116,104,101,32,100,117,114,97,98,108,101,32,106,111,98,32,99,111,109,112,108,101,116,101,100,46]);
-    showToast__appZstate_u828(state_p0, [67,111,109,112,108,101,116,101,100,46]);
+    addRunEvent__appZstate_u851(state_p0, [99,111,109,112,108,101,116,105,111,110], [80,104,111,101,110,105,120,32,114,101,112,111,114,116,101,100,32,116,104,101,32,100,117,114,97,98,108,101,32,106,111,98,32,99,111,109,112,108,101,116,101,100,46]);
+    showToast__appZstate_u830(state_p0, [67,111,109,112,108,101,116,101,100,46]);
 
   
 }
@@ -13964,14 +13965,14 @@ function finishDeniedJob__appZbackend95bridge_u87(state_p0, job_p1, restoreHisto
     }
     var message_2499805275 = nimCopy(null, Temporary1, NTI33554449);
     if (restoreHistory_p2) {
-    restoreAssistantJobMessage__appZstate_u996(state_p0, job_p1.jobId, message_2499805275, job_p1.presentations, [], [], job_p1.handoverCredentialId);
+    restoreAssistantJobMessage__appZstate_u998(state_p0, job_p1.jobId, message_2499805275, job_p1.presentations, [], [], job_p1.handoverCredentialId);
     }
     else {
-    addAssistantMessage__appZstate_u935(state_p0, message_2499805275, job_p1.presentations, job_p1.jobId, [], [], job_p1.handoverCredentialId);
+    addAssistantMessage__appZstate_u937(state_p0, message_2499805275, job_p1.presentations, job_p1.jobId, [], [], job_p1.handoverCredentialId);
     }
     
-    addRunEvent__appZstate_u849(state_p0, [100,101,110,105,101,100], makeNimstrLit("Phoenix reported that the action did not proceed. The saved response contains the reason."));
-    showToast__appZstate_u828(state_p0, [65,99,116,105,111,110,32,100,105,100,32,110,111,116,32,112,114,111,99,101,101,100,46]);
+    addRunEvent__appZstate_u851(state_p0, [100,101,110,105,101,100], makeNimstrLit("Phoenix reported that the action did not proceed. The saved response contains the reason."));
+    showToast__appZstate_u830(state_p0, [65,99,116,105,111,110,32,100,105,100,32,110,111,116,32,112,114,111,99,101,101,100,46]);
 
   
 }
@@ -13988,14 +13989,14 @@ function finishCancelledJob__appZbackend95bridge_u82(state_p0, job_p1, restoreHi
     
     var message_2499805270 = nimCopy(null, Temporary1, NTI33554449);
     if (restoreHistory_p2) {
-    restoreAssistantJobMessage__appZstate_u996(state_p0, job_p1.jobId, message_2499805270, job_p1.presentations, [], [], job_p1.handoverCredentialId);
+    restoreAssistantJobMessage__appZstate_u998(state_p0, job_p1.jobId, message_2499805270, job_p1.presentations, [], [], job_p1.handoverCredentialId);
     }
     else {
-    addAssistantMessage__appZstate_u935(state_p0, message_2499805270, job_p1.presentations, job_p1.jobId, [], [], job_p1.handoverCredentialId);
+    addAssistantMessage__appZstate_u937(state_p0, message_2499805270, job_p1.presentations, job_p1.jobId, [], [], job_p1.handoverCredentialId);
     }
     
-    addRunEvent__appZstate_u849(state_p0, [99,97,110,99,101,108,108,101,100], [80,104,111,101,110,105,120,32,114,101,99,111,114,100,101,100,32,116,104,97,116,32,121,111,117,32,115,116,111,112,112,101,100,32,116,104,105,115,32,114,101,113,117,101,115,116,46]);
-    showToast__appZstate_u828(state_p0, [82,101,113,117,101,115,116,32,115,116,111,112,112,101,100,46]);
+    addRunEvent__appZstate_u851(state_p0, [99,97,110,99,101,108,108,101,100], [80,104,111,101,110,105,120,32,114,101,99,111,114,100,101,100,32,116,104,97,116,32,121,111,117,32,115,116,111,112,112,101,100,32,116,104,105,115,32,114,101,113,117,101,115,116,46]);
+    showToast__appZstate_u830(state_p0, [82,101,113,117,101,115,116,32,115,116,111,112,112,101,100,46]);
 
   
 }
@@ -14024,14 +14025,14 @@ function finishFailedJob__appZbackend95bridge_u45(state_p0, job_p1, restoreHisto
     
     var failureMessage_2499805233 = jobFailureMessage__appZbackend95bridge_u31(job_p1);
     if (restoreHistory_p2) {
-    restoreAssistantJobMessage__appZstate_u996(state_p0, job_p1.jobId, failureMessage_2499805233, job_p1.presentations, [], [], job_p1.handoverCredentialId);
+    restoreAssistantJobMessage__appZstate_u998(state_p0, job_p1.jobId, failureMessage_2499805233, job_p1.presentations, [], [], job_p1.handoverCredentialId);
     }
     else {
-    addAssistantMessage__appZstate_u935(state_p0, failureMessage_2499805233, job_p1.presentations, job_p1.jobId, [], [], job_p1.handoverCredentialId);
+    addAssistantMessage__appZstate_u937(state_p0, failureMessage_2499805233, job_p1.presentations, job_p1.jobId, [], [], job_p1.handoverCredentialId);
     }
     
-    addRunEvent__appZstate_u849(state_p0, [102,97,105,108,117,114,101], [80,104,111,101,110,105,120,32,114,101,112,111,114,116,101,100,32,116,104,101,32,100,117,114,97,98,108,101,32,106,111,98,32,102,97,105,108,101,100,46]);
-    showToast__appZstate_u828(state_p0, [82,101,113,117,101,115,116,32,99,111,117,108,100,32,110,111,116,32,98,101,32,99,111,109,112,108,101,116,101,100,46]);
+    addRunEvent__appZstate_u851(state_p0, [102,97,105,108,117,114,101], [80,104,111,101,110,105,120,32,114,101,112,111,114,116,101,100,32,116,104,101,32,100,117,114,97,98,108,101,32,106,111,98,32,102,97,105,108,101,100,46]);
+    showToast__appZstate_u830(state_p0, [82,101,113,117,101,115,116,32,99,111,117,108,100,32,110,111,116,32,98,101,32,99,111,109,112,108,101,116,101,100,46]);
 
   
 }
@@ -14049,16 +14050,16 @@ function finishWaitingApproval__appZbackend95bridge_u97(state_p0, job_p1, addMes
     
     var approvalMessage_2499805286 = nimCopy(null, Temporary1, NTI33554449);
     if (restoreHistory_p3) {
-    restoreAssistantJobMessage__appZstate_u996(state_p0, job_p1.jobId, approvalMessage_2499805286, job_p1.presentations, [], [], job_p1.handoverCredentialId);
+    restoreAssistantJobMessage__appZstate_u998(state_p0, job_p1.jobId, approvalMessage_2499805286, job_p1.presentations, [], [], job_p1.handoverCredentialId);
     }
     else {
-    addAssistantMessage__appZstate_u935(state_p0, approvalMessage_2499805286, job_p1.presentations, job_p1.jobId, [], [], job_p1.handoverCredentialId);
+    addAssistantMessage__appZstate_u937(state_p0, approvalMessage_2499805286, job_p1.presentations, job_p1.jobId, [], [], job_p1.handoverCredentialId);
     }
     
     }
     
-    addRunEvent__appZstate_u849(state_p0, [97,112,112,114,111,118,97,108], [80,104,111,101,110,105,120,32,114,101,112,111,114,116,101,100,32,116,104,97,116,32,101,120,112,108,105,99,105,116,32,97,112,112,114,111,118,97,108,32,105,115,32,114,101,113,117,105,114,101,100,46]);
-    showToast__appZstate_u828(state_p0, [87,97,105,116,105,110,103,32,102,111,114,32,121,111,117,114,32,97,112,112,114,111,118,97,108,46]);
+    addRunEvent__appZstate_u851(state_p0, [97,112,112,114,111,118,97,108], [80,104,111,101,110,105,120,32,114,101,112,111,114,116,101,100,32,116,104,97,116,32,101,120,112,108,105,99,105,116,32,97,112,112,114,111,118,97,108,32,105,115,32,114,101,113,117,105,114,101,100,46]);
+    showToast__appZstate_u830(state_p0, [87,97,105,116,105,110,103,32,102,111,114,32,121,111,117,114,32,97,112,112,114,111,118,97,108,46]);
 
   
 }
@@ -14075,14 +14076,14 @@ function finishReconciliationRequired__appZbackend95bridge_u92(state_p0, job_p1,
     
     var message_2499805280 = nimCopy(null, Temporary1, NTI33554449);
     if (restoreHistory_p2) {
-    restoreAssistantJobMessage__appZstate_u996(state_p0, job_p1.jobId, message_2499805280, job_p1.presentations, [], [], job_p1.handoverCredentialId);
+    restoreAssistantJobMessage__appZstate_u998(state_p0, job_p1.jobId, message_2499805280, job_p1.presentations, [], [], job_p1.handoverCredentialId);
     }
     else {
-    addAssistantMessage__appZstate_u935(state_p0, message_2499805280, job_p1.presentations, job_p1.jobId, [], [], job_p1.handoverCredentialId);
+    addAssistantMessage__appZstate_u937(state_p0, message_2499805280, job_p1.presentations, job_p1.jobId, [], [], job_p1.handoverCredentialId);
     }
     
-    addRunEvent__appZstate_u849(state_p0, [114,101,99,111,110,99,105,108,105,97,116,105,111,110], makeNimstrLit("Phoenix reported an unresolved approval outcome. Automatic retry is disabled."));
-    showToast__appZstate_u828(state_p0, [82,101,99,111,110,99,105,108,105,97,116,105,111,110,32,114,101,113,117,105,114,101,100,46]);
+    addRunEvent__appZstate_u851(state_p0, [114,101,99,111,110,99,105,108,105,97,116,105,111,110], makeNimstrLit("Phoenix reported an unresolved approval outcome. Automatic retry is disabled."));
+    showToast__appZstate_u830(state_p0, [82,101,99,111,110,99,105,108,105,97,116,105,111,110,32,114,101,113,117,105,114,101,100,46]);
 
   
 }
@@ -14559,7 +14560,7 @@ async function pollBackendJob__appZbackend95bridge_u104(state_p0, jobId_p1, addW
             var job_2499805336 = ({jobId: [], status: [], workflowContract: null, workflowContractHash: [], selectedAgent: [], proposedTool: [], proposal: ({tool: [], arguments: null, approvalId: [], confirmationText: [], generated: []}), answer: [], error: [], references: null, skills: null, handoverCredentialId: [], providerAuthPrompt: [], presentations: []});
 ++excHandler;
             try {
-            job_2499805336 = nimCopy(job_2499805336, (await getJob__apiZclient_u942(HEX3Aenv_603981195.jobId3)), NTI2533359621);
+            job_2499805336 = nimCopy(job_2499805336, (await getJob__apiZclient_u944(HEX3Aenv_603981195.jobId3)), NTI2533359621);
             readFailures_2499805333 = 0;
 --excHandler;
 } catch (EXCEPTION) {
@@ -14578,7 +14579,7 @@ async function pollBackendJob__appZbackend95bridge_u104(state_p0, jobId_p1, addW
             break BeforeRet;
             }
             
-            addRunEvent__appZstate_u849(HEX3Aenv_603981195.state0, [99,111,110,110,101,99,116,105,111,110], ([82,101,97,100,105,110,103,32,116,104,101,32,106,111,98,32,102,97,105,108,101,100,59,32,114,101,116,114,121,105,110,103,32,40]).concat(HEX24__systemZdollars_u14(readFailures_2499805333),[47,54,41,46]));
+            addRunEvent__appZstate_u851(HEX3Aenv_603981195.state0, [99,111,110,110,101,99,116,105,111,110], ([82,101,97,100,105,110,103,32,116,104,101,32,106,111,98,32,102,97,105,108,101,100,59,32,114,101,116,114,121,105,110,103,32,40]).concat(HEX24__systemZdollars_u14(readFailures_2499805333),[47,54,41,46]));
             (await observer_2499805331.wait());
             break Label8;
             }
@@ -14600,7 +14601,7 @@ async function pollBackendJob__appZbackend95bridge_u104(state_p0, jobId_p1, addW
             HEX3Aenv_603981195.state0.run.progressStage = nimCopy(null, [], NTI33554449);
             HEX3Aenv_603981195.state0.run.progressAgent = nimCopy(null, [], NTI33554449);
             HEX3Aenv_603981195.state0.run.answerPreview = nimCopy(null, [], NTI33554449);
-            addRunEvent__appZstate_u849(HEX3Aenv_603981195.state0, [115,116,97,116,117,115], ([68,117,114,97,98,108,101,32,106,111,98,32,115,116,97,116,101,32,99,104,97,110,103,101,100,58,32]).concat(previousStatus_2499805334,[32,45,62,32],job_2499805336.status));
+            addRunEvent__appZstate_u851(HEX3Aenv_603981195.state0, [115,116,97,116,117,115], ([68,117,114,97,98,108,101,32,106,111,98,32,115,116,97,116,101,32,99,104,97,110,103,101,100,58,32]).concat(previousStatus_2499805334,[32,45,62,32],job_2499805336.status));
             }
             
             redraw__pkgZkaraxZkarax_u1562(kxi__);
@@ -14649,8 +14650,8 @@ async function pollBackendJob__appZbackend95bridge_u104(state_p0, jobId_p1, addW
             case "approving":
               break;
             default: 
-              addRunEvent__appZstate_u849(HEX3Aenv_603981195.state0, [115,116,97,116,117,115], [80,104,111,101,110,105,120,32,114,101,116,117,114,110,101,100,32,97,32,106,111,98,32,115,116,97,116,101,32,116,104,105,115,32,102,114,111,110,116,101,110,100,32,100,111,101,115,32,110,111,116,32,121,101,116,32,114,101,110,100,101,114,46]);
-              showToast__appZstate_u828(HEX3Aenv_603981195.state0, [74,111,98,32,115,116,97,116,101,32,99,104,97,110,103,101,100,46,32,82,101,102,114,101,115,104,32,116,104,101,32,99,104,97,116,32,116,111,32,99,111,110,116,105,110,117,101,46]);
+              addRunEvent__appZstate_u851(HEX3Aenv_603981195.state0, [115,116,97,116,117,115], [80,104,111,101,110,105,120,32,114,101,116,117,114,110,101,100,32,97,32,106,111,98,32,115,116,97,116,101,32,116,104,105,115,32,102,114,111,110,116,101,110,100,32,100,111,101,115,32,110,111,116,32,121,101,116,32,114,101,110,100,101,114,46]);
+              showToast__appZstate_u830(HEX3Aenv_603981195.state0, [74,111,98,32,115,116,97,116,101,32,99,104,97,110,103,101,100,46,32,82,101,102,114,101,115,104,32,116,104,101,32,99,104,97,116,32,116,111,32,99,111,110,116,105,110,117,101,46]);
               redraw__pkgZkaraxZkarax_u1562(kxi__);
               result_2499805294 = undefined;
               break BeforeRet;
@@ -14672,8 +14673,8 @@ async function pollBackendJob__appZbackend95bridge_u104(state_p0, jobId_p1, addW
     break BeforeRet;
     }
     
-    addRunEvent__appZstate_u849(HEX3Aenv_603981195.state0, [99,111,110,110,101,99,116,105,111,110], makeNimstrLit("Observation was interrupted before the durable job reached a terminal state."));
-    showToast__appZstate_u828(HEX3Aenv_603981195.state0, [67,111,110,110,101,99,116,105,111,110,32,105,110,116,101,114,114,117,112,116,101,100,46,32,82,101,108,111,97,100,32,111,114,32,114,101,111,112,101,110,32,116,104,105,115,32,99,104,97,116,32,116,111,32,114,101,115,117,109,101,46]);
+    addRunEvent__appZstate_u851(HEX3Aenv_603981195.state0, [99,111,110,110,101,99,116,105,111,110], makeNimstrLit("Observation was interrupted before the durable job reached a terminal state."));
+    showToast__appZstate_u830(HEX3Aenv_603981195.state0, [67,111,110,110,101,99,116,105,111,110,32,105,110,116,101,114,114,117,112,116,101,100,46,32,82,101,108,111,97,100,32,111,114,32,114,101,111,112,101,110,32,116,104,105,115,32,99,104,97,116,32,116,111,32,114,101,115,117,109,101,46]);
     HEX3Aenv_603981195.state0.run.observationMode = nimCopy(null, [105,110,116,101,114,114,117,112,116,101,100], NTI33554449);
     redraw__pkgZkaraxZkarax_u1562(kxi__);
     }
@@ -14717,7 +14718,7 @@ async function resumeBackendJob__appZbackend95bridge_u191(state_p0) {
     state_p0.run.decisionError = nimCopy(null, [], NTI33554449);
     state_p0.run.status = nimCopy(null, [114,101,115,116,111,114,105,110,103], NTI33554449);
     redraw__pkgZkaraxZkarax_u1562(kxi__);
-    addRunEvent__appZstate_u849(state_p0, [114,101,115,117,109,101], [82,101,115,117,109,105,110,103,32,111,98,115,101,114,118,97,116,105,111,110,32,111,102,32,116,104,101,32,100,117,114,97,98,108,101,32,98,97,99,107,101,110,100,32,106,111,98,46]);
+    addRunEvent__appZstate_u851(state_p0, [114,101,115,117,109,101], [82,101,115,117,109,105,110,103,32,111,98,115,101,114,118,97,116,105,111,110,32,111,102,32,116,104,101,32,100,117,114,97,98,108,101,32,98,97,99,107,101,110,100,32,106,111,98,46]);
     (await pollBackendJob__appZbackend95bridge_u104(state_p0, state_p0.run.jobId, false, true));
     result_2499805378 = undefined;
     break BeforeRet;
@@ -14756,7 +14757,7 @@ async function loadChatHistory__appZauth95bridge_u199(state_p0, chatId_p1) {
     
     if ((0 < (pending_2264924379.identity).length)) {
     state_p0.run = nimCopy(state_p0.run, {active: true, request: nimCopy(null, pending_2264924379.message, NTI33554449), status: [115,117,98,109,105,115,115,105,111,110,95,117,110,107,110,111,119,110], workflowContract: pending_2264924379.workflowContract, jobId: [], agent: [], tool: [], proposal: ({tool: [], arguments: null, approvalId: [], confirmationText: [], generated: []}), decisionError: [], confirmTyped: [], observationMode: [], progressStage: [], progressAgent: [], answerPreview: [], presentations: [], workflowContractHash: []}, NTI1476395024);
-    showToast__appZstate_u828(state_p0, makeNimstrLit("An earlier request is unconfirmed. Check the saved submission before sending another."));
+    showToast__appZstate_u830(state_p0, makeNimstrLit("An earlier request is unconfirmed. Check the saved submission before sending another."));
     result_2264924363 = undefined;
     break BeforeRet;
     }
@@ -14804,7 +14805,7 @@ async function createChat__apiZauth95client_u879(csrfToken_p0, title_p1) {
     raiseException(apiError__apiZauth95client_u179(HEX24__systemZdollars_u14(response_2298479508.status), response_2298479508.body), "ValueError");
     }
     
-    var data_2298479509 = decodeJson__apiZhttp95call_u207(response_2298479508.body);
+    var data_2298479509 = decodeJson__apiZhttp95call_u233(response_2298479508.body);
     if ((!((data_2298479509.kind == 5)) || !(hasKey__pureZjson_u3232(data_2298479509, [99,104,97,116])))) {
     raiseException({message: [66,97,99,107,101,110,100,32,99,104,97,116,32,114,101,115,112,111,110,115,101,32,105,115,32,105,110,118,97,108,105,100,46], parent: null, m_type: NTI134217746, name: null, trace: [], up: null}, "ValueError");
     }
@@ -15106,7 +15107,7 @@ async function register__apiZauth95client_u324(displayName_p0, email_p1, passwor
     raiseException(apiError__apiZauth95client_u179(HEX24__systemZdollars_u14(response_2298478954.status), response_2298478954.body), "ValueError");
     }
     
-    var data_2298478955 = decodeJson__apiZhttp95call_u207(response_2298478954.body);
+    var data_2298478955 = decodeJson__apiZhttp95call_u233(response_2298478954.body);
     if (((((((!((data_2298478955.kind == 5)) || !(jsonBool__apiZauth95client_u56(data_2298478955, [118,101,114,105,102,105,99,97,116,105,111,110,95,114,101,113,117,105,114,101,100]))) || !(contains__stdZenumutils_u50([[115,101,110,116], [102,97,105,108,101,100]], jsonText__apiZauth95client_u47(data_2298478955, [109,97,105,108,95,100,101,108,105,118,101,114,121])))) || !(hasKey__pureZjson_u3232(data_2298478955, [117,115,101,114]))) || !((HEX5BHEX5D__pureZjson_u3119(data_2298478955, [117,115,101,114]).kind == 5))) || ((jsonText__apiZauth95client_u47(HEX5BHEX5D__pureZjson_u3119(data_2298478955, [117,115,101,114]), [117,115,101,114,95,105,100])).length == 0)) || !(eqStrings(nsuToLowerAsciiStr(jsonText__apiZauth95client_u47(HEX5BHEX5D__pureZjson_u3119(data_2298478955, [117,115,101,114]), [101,109,97,105,108])), nsuToLowerAsciiStr(nsuStrip(email_p1, true, true, ConstSet86)))))) {
     raiseException({message: makeNimstrLit("Account creation was not confirmed. Sign in to check the account before registering again."), parent: null, m_type: NTI134217746, name: null, trace: [], up: null}, "ValueError");
     }
@@ -15405,7 +15406,7 @@ async function resendVerification__apiZauth95client_u461() {
     var options_2298479065 = newfetchOptions__stdZjsfetch_u115(2, "{}", 0, 0, 0, 1, false, 0, "client", "", jsonHeaders__apiZauth95client_u176([]));
     var response_2298479070 = (await sendRequest__apiZhttp95call_u56((frontendConfig_2382364720.backendBaseUrl).concat([47,97,112,105,47,118,49,47,97,117,116,104,47,114,101,115,101,110,100,45,118,101,114,105,102,105,99,97,116,105,111,110]), options_2298479065));
     if ((response_2298479070.status == 429)) {
-    var data_2298479071 = decodeJson__apiZhttp95call_u207(response_2298479070.body);
+    var data_2298479071 = decodeJson__apiZhttp95call_u233(response_2298479070.body);
     if ((((!(eqStrings(jsonText__apiZauth95client_u47(data_2298479071, [101,114,114,111,114]), [118,101,114,105,102,105,99,97,116,105,111,110,95,114,101,115,101,110,100,95,116,111,111,95,115,111,111,110])) || !(hasKey__pureZjson_u3232(data_2298479071, [114,101,116,114,121,95,97,102,116,101,114,95,115,101,99,111,110,100,115]))) || !((HEX5BHEX5D__pureZjson_u3119(data_2298479071, [114,101,116,114,121,95,97,102,116,101,114,95,115,101,99,111,110,100,115]).kind == 2))) || (getInt__pureZjson_u253(HEX5BHEX5D__pureZjson_u3119(data_2298479071, [114,101,116,114,121,95,97,102,116,101,114,95,115,101,99,111,110,100,115]), 0) < 1))) {
     raiseException({message: makeNimstrLit("The resend wait could not be confirmed. Reload to check the verification step."), parent: null, m_type: NTI134217746, name: null, trace: [], up: null}, "ValueError");
     }
@@ -15418,7 +15419,7 @@ async function resendVerification__apiZauth95client_u461() {
     raiseException(apiError__apiZauth95client_u179(HEX24__systemZdollars_u14(response_2298479070.status), response_2298479070.body), "ValueError");
     }
     
-    var data_2298479080 = decodeJson__apiZhttp95call_u207(response_2298479070.body);
+    var data_2298479080 = decodeJson__apiZhttp95call_u233(response_2298479070.body);
     if ((!(contains__stdZenumutils_u50([[115,101,110,116], [102,97,105,108,101,100]], jsonText__apiZauth95client_u47(data_2298479080, [109,97,105,108,95,100,101,108,105,118,101,114,121]))) || !(eqStrings(jsonText__apiZauth95client_u47(data_2298479080, [115,116,97,116,117,115]), jsonText__apiZauth95client_u47(data_2298479080, [109,97,105,108,95,100,101,108,105,118,101,114,121]))))) {
     raiseException({message: makeNimstrLit("The verification email outcome was not confirmed. Reload before requesting another."), parent: null, m_type: NTI134217746, name: null, trace: [], up: null}, "ValueError");
     }
@@ -16368,7 +16369,7 @@ function focusContextMatches__agentic70rontend_u100(request_p0) {
 
 }
 
-function setActiveView__appZstate_u833(state_p0, view_p1) {
+function setActiveView__appZstate_u835(state_p0, view_p1) {
     state_p0.activeView = view_p1;
     state_p0.headerMenuOpen = false;
     state_p0.commandPaletteOpen = false;
@@ -16413,7 +16414,7 @@ async function createNewChat__appZauth95bridge_u445(state_p0) {
     }
     
     if ((0 < (state_p0.chatActionId).length)) {
-    showToast__appZstate_u828(state_p0, [87,97,105,116,32,102,111,114,32,116,104,101,32,99,117,114,114,101,110,116,32,99,104,97,116,32,99,104,97,110,103,101,32,116,111,32,102,105,110,105,115,104,46]);
+    showToast__appZstate_u830(state_p0, [87,97,105,116,32,102,111,114,32,116,104,101,32,99,117,114,114,101,110,116,32,99,104,97,116,32,99,104,97,110,103,101,32,116,111,32,102,105,110,105,115,104,46]);
     redraw__pkgZkaraxZkarax_u1562(kxi__);
     result_2264924608 = undefined;
     break BeforeRet;
@@ -16434,7 +16435,7 @@ async function createNewChat__appZauth95bridge_u445(state_p0) {
     insert__appZauth95bridge_u463(state_p0, "chats", {chatId: nimCopy(null, created_2264924622.chatId, NTI33554449), title: nimCopy(null, created_2264924622.title, NTI33554449), updatedAt: nimCopy(null, created_2264924622.updatedAt, NTI33554449), createdAt: nimCopy(null, created_2264924622.createdAt, NTI33554449), pinned: created_2264924622.pinned, working: false}, 0);
     applyHistory__appZauth95bridge_u113(state_p0, created_2264924622.chatId, []);
     state_p0.activeView = 0;
-    showToast__appZstate_u828(state_p0, [78,101,119,32,99,104,97,116,32,99,114,101,97,116,101,100,46]);
+    showToast__appZstate_u830(state_p0, [78,101,119,32,99,104,97,116,32,99,114,101,97,116,101,100,46]);
 --excHandler;
 } catch (EXCEPTION) {
  var prevJSError = lastJSError;
@@ -16442,7 +16443,7 @@ async function createNewChat__appZauth95bridge_u445(state_p0) {
  --excHandler;
     if (lastJSError && (isObj(lastJSError.m_type, NTI33555185))) {
     if (matchesNavigation__appZrequest95context_u75(state_p0, context_2264924617)) {
-    showToast__appZstate_u828(state_p0, [67,111,117,108,100,32,110,111,116,32,99,114,101,97,116,101,32,97,32,110,101,119,32,99,104,97,116,32,114,105,103,104,116,32,110,111,119,46]);
+    showToast__appZstate_u830(state_p0, [67,111,117,108,100,32,110,111,116,32,99,114,101,97,116,101,32,97,32,110,101,119,32,99,104,97,116,32,114,105,103,104,116,32,110,111,119,46]);
     }
     
     }
@@ -16495,7 +16496,7 @@ async function listSessions__apiZauth95client_u1117() {
     raiseException(apiError__apiZauth95client_u179(HEX24__systemZdollars_u14(response_2298479727.status), response_2298479727.body), "ValueError");
     }
     
-    var data_2298479728 = decodeJson__apiZhttp95call_u207(response_2298479727.body);
+    var data_2298479728 = decodeJson__apiZhttp95call_u233(response_2298479727.body);
     var items_2298479804 = newSeq__apiZauth95client_u1165(0);
     if (((!((data_2298479728.kind == 5)) || !(hasKey__pureZjson_u3232(data_2298479728, [115,101,115,115,105,111,110,115]))) || !((HEX5BHEX5D__pureZjson_u3119(data_2298479728, [115,101,115,115,105,111,110,115]).kind == 6)))) {
     raiseException({message: [84,104,101,32,115,101,115,115,105,111,110,32,104,105,115,116,111,114,121,32,114,101,115,112,111,110,115,101,32,119,97,115,32,105,110,118,97,108,105,100,46], parent: null, m_type: NTI134217746, name: null, trace: [], up: null}, "ValueError");
@@ -16659,67 +16660,67 @@ async function loadAuthSessions__appZauth95bridge_u584(state_p0) {
 
 }
 
-function jsonValueBool__apiZclient_u53(node_p0, key_p1) {
-  var result_2533359672 = false;
+function jsonValueBool__apiZclient_u54(node_p0, key_p1) {
+  var result_2533359673 = false;
 
   BeforeRet: {
     if (!((node_p0.kind == 5))) {
-    result_2533359672 = false;
+    result_2533359673 = false;
     break BeforeRet;
     }
     
     if (!(hasKey__pureZjson_u3232(node_p0, key_p1))) {
-    result_2533359672 = false;
+    result_2533359673 = false;
     break BeforeRet;
     }
     
-    var value_2533359677 = HEX5BHEX5D__pureZjson_u3119(node_p0, key_p1);
-    if ((value_2533359677.kind == 1)) {
-    result_2533359672 = getBool__pureZjson_u282(value_2533359677, false);
+    var value_2533359678 = HEX5BHEX5D__pureZjson_u3119(node_p0, key_p1);
+    if ((value_2533359678.kind == 1)) {
+    result_2533359673 = getBool__pureZjson_u282(value_2533359678, false);
     break BeforeRet;
     }
     
-    result_2533359672 = false;
+    result_2533359673 = false;
     break BeforeRet;
   };
 
-  return result_2533359672;
+  return result_2533359673;
 
 }
-async function getSystemHealth__apiZclient_u366() {
-  var result_2533359985 = null;
+async function getSystemHealth__apiZclient_u367() {
+  var result_2533359986 = null;
 
-    var options_2533359995 = newfetchOptions__stdZjsfetch_u115(1, null, 0, 2, 0, 1, false, 0, "client", "", new Headers());
-    var response_2533360000 = (await sendRequest__apiZhttp95call_u56((frontendConfig_2382364720.backendBaseUrl).concat([47,97,112,105,47,104,101,97,108,116,104]), options_2533359995));
-    if (!(response_2533360000.ok)) {
-    raiseException({message: ([66,97,99,107,101,110,100,32,104,101,97,108,116,104,32,114,101,116,117,114,110,101,100,32,72,84,84,80,32]).concat(HEX24__systemZdollars_u14(response_2533360000.status),[58,32],response_2533360000.body), parent: null, m_type: NTI134217746, name: null, trace: [], up: null}, "ValueError");
+    var options_2533359996 = newfetchOptions__stdZjsfetch_u115(1, null, 0, 2, 0, 1, false, 0, "client", "", new Headers());
+    var response_2533360001 = (await sendRequest__apiZhttp95call_u56((frontendConfig_2382364720.backendBaseUrl).concat([47,97,112,105,47,104,101,97,108,116,104]), options_2533359996));
+    if (!(response_2533360001.ok)) {
+    raiseException({message: ([66,97,99,107,101,110,100,32,104,101,97,108,116,104,32,114,101,116,117,114,110,101,100,32,72,84,84,80,32]).concat(HEX24__systemZdollars_u14(response_2533360001.status),[58,32],response_2533360001.body), parent: null, m_type: NTI134217746, name: null, trace: [], up: null}, "ValueError");
     }
     
-    var data_2533360002 = decodeJson__apiZhttp95call_u207(response_2533360000.body);
-    if (!((data_2533360002.kind == 5))) {
+    var data_2533360003 = decodeJson__apiZhttp95call_u233(response_2533360001.body);
+    if (!((data_2533360003.kind == 5))) {
     raiseException({message: [66,97,99,107,101,110,100,32,104,101,97,108,116,104,32,114,101,115,112,111,110,115,101,32,109,117,115,116,32,98,101,32,97,32,74,83,79,78,32,111,98,106,101,99,116,46], parent: null, m_type: NTI134217746, name: null, trace: [], up: null}, "ValueError");
     }
     
-    if (!(eqStrings(jsonValueText__apiZclient_u44(data_2533360002, [115,116,97,116,117,115]), [111,107]))) {
+    if (!(eqStrings(jsonValueText__apiZclient_u45(data_2533360003, [115,116,97,116,117,115]), [111,107]))) {
     raiseException({message: [66,97,99,107,101,110,100,32,104,101,97,108,116,104,32,114,101,115,112,111,110,115,101,32,105,115,32,110,111,116,32,104,101,97,108,116,104,121,46], parent: null, m_type: NTI134217746, name: null, trace: [], up: null}, "ValueError");
     }
     
-    var aiReachable_2533360009 = false;
-    var aiHealthy_2533360010 = false;
-    var aiReady_2533360011 = false;
-    if (hasKey__pureZjson_u3232(data_2533360002, [97,105,95,115,101,114,118,105,99,101])) {
-    var aiService_2533360012 = HEX5BHEX5D__pureZjson_u3119(data_2533360002, [97,105,95,115,101,114,118,105,99,101]);
-    if ((aiService_2533360012.kind == 5)) {
-    aiReachable_2533360009 = jsonValueBool__apiZclient_u53(aiService_2533360012, [114,101,97,99,104,97,98,108,101]);
-    aiHealthy_2533360010 = jsonValueBool__apiZclient_u53(aiService_2533360012, [104,101,97,108,116,104,121]);
-    aiReady_2533360011 = jsonValueBool__apiZclient_u53(aiService_2533360012, [114,101,97,100,121]);
+    var aiReachable_2533360010 = false;
+    var aiHealthy_2533360011 = false;
+    var aiReady_2533360012 = false;
+    if (hasKey__pureZjson_u3232(data_2533360003, [97,105,95,115,101,114,118,105,99,101])) {
+    var aiService_2533360013 = HEX5BHEX5D__pureZjson_u3119(data_2533360003, [97,105,95,115,101,114,118,105,99,101]);
+    if ((aiService_2533360013.kind == 5)) {
+    aiReachable_2533360010 = jsonValueBool__apiZclient_u54(aiService_2533360013, [114,101,97,99,104,97,98,108,101]);
+    aiHealthy_2533360011 = jsonValueBool__apiZclient_u54(aiService_2533360013, [104,101,97,108,116,104,121]);
+    aiReady_2533360012 = jsonValueBool__apiZclient_u54(aiService_2533360013, [114,101,97,100,121]);
     }
     
     }
     
-    result_2533359985 = {backendConnected: true, aiReachable: aiReachable_2533360009, aiHealthy: aiHealthy_2533360010, aiReady: aiReady_2533360011};
+    result_2533359986 = {backendConnected: true, databaseDown: (hasKey__pureZjson_u3232(data_2533360003, [100,97,116,97,98,97,115,101]) && !(jsonValueBool__apiZclient_u54(HEX5BHEX5D__pureZjson_u3119(data_2533360003, [100,97,116,97,98,97,115,101]), [114,101,97,99,104,97,98,108,101]))), aiReachable: aiReachable_2533360010, aiHealthy: aiHealthy_2533360011, aiReady: aiReady_2533360012};
 
-  return result_2533359985;
+  return result_2533359986;
 
 }
 async function refreshSystemStatusBase__appZbackend95bridge_u543(state_p0) {
@@ -16736,9 +16737,10 @@ async function refreshSystemStatusBase__appZbackend95bridge_u543(state_p0) {
     redraw__pkgZkaraxZkarax_u1562(kxi__);
 ++excHandler;
     try {
-    var health_2499805740 = (await getSystemHealth__apiZclient_u366());
+    var health_2499805740 = (await getSystemHealth__apiZclient_u367());
     state_p0.system.checked = true;
     state_p0.system.backendConnected = health_2499805740.backendConnected;
+    state_p0.system.databaseDown = health_2499805740.databaseDown;
     state_p0.system.aiReachable = health_2499805740.aiReachable;
     state_p0.system.aiHealthy = health_2499805740.aiHealthy;
     state_p0.system.aiReady = health_2499805740.aiReady;
@@ -16750,6 +16752,7 @@ async function refreshSystemStatusBase__appZbackend95bridge_u543(state_p0) {
     if (lastJSError && (isObj(lastJSError.m_type, NTI33555185))) {
     state_p0.system.checked = true;
     state_p0.system.backendConnected = false;
+    state_p0.system.databaseDown = false;
     state_p0.system.aiReachable = false;
     state_p0.system.aiHealthy = false;
     state_p0.system.aiReady = false;
@@ -16770,33 +16773,33 @@ async function refreshSystemStatusBase__appZbackend95bridge_u543(state_p0) {
   return result_2499805730;
 
 }
-async function getIntegrationStatus__apiZclient_u442() {
+async function getIntegrationStatus__apiZclient_u444() {
         var Temporary3;
     var Temporary6;
 
-  var result_2533360061 = null;
+  var result_2533360063 = null;
 
-    var options_2533360071 = newfetchOptions__stdZjsfetch_u115(1, null, 0, 0, 0, 1, false, 0, "client", "", new Headers());
-    var response_2533360076 = (await sendRequest__apiZhttp95call_u56((frontendConfig_2382364720.backendBaseUrl).concat([47,97,112,105,47,118,49,47,105,110,116,101,103,114,97,116,105,111,110,115]), options_2533360071));
-    if (!(response_2533360076.ok)) {
-    raiseException({message: ([73,110,116,101,103,114,97,116,105,111,110,32,115,116,97,116,117,115,32,114,101,116,117,114,110,101,100,32,72,84,84,80,32]).concat(HEX24__systemZdollars_u14(response_2533360076.status),[58,32],response_2533360076.body), parent: null, m_type: NTI134217746, name: null, trace: [], up: null}, "ValueError");
+    var options_2533360073 = newfetchOptions__stdZjsfetch_u115(1, null, 0, 0, 0, 1, false, 0, "client", "", new Headers());
+    var response_2533360078 = (await sendRequest__apiZhttp95call_u56((frontendConfig_2382364720.backendBaseUrl).concat([47,97,112,105,47,118,49,47,105,110,116,101,103,114,97,116,105,111,110,115]), options_2533360073));
+    if (!(response_2533360078.ok)) {
+    raiseException({message: ([73,110,116,101,103,114,97,116,105,111,110,32,115,116,97,116,117,115,32,114,101,116,117,114,110,101,100,32,72,84,84,80,32]).concat(HEX24__systemZdollars_u14(response_2533360078.status),[58,32],response_2533360078.body), parent: null, m_type: NTI134217746, name: null, trace: [], up: null}, "ValueError");
     }
     
-    var data_2533360078 = decodeJson__apiZhttp95call_u207(response_2533360076.body);
-    var openwrtConfigured_2533360079 = false;
-    if (((data_2533360078.kind == 5) && hasKey__pureZjson_u3232(data_2533360078, [105,110,116,101,103,114,97,116,105,111,110,115]))) {
-    var integrations_2533360084 = HEX5BHEX5D__pureZjson_u3119(data_2533360078, [105,110,116,101,103,114,97,116,105,111,110,115]);
-    if ((integrations_2533360084.kind == 6)) {
+    var data_2533360080 = decodeJson__apiZhttp95call_u233(response_2533360078.body);
+    var openwrtConfigured_2533360081 = false;
+    if (((data_2533360080.kind == 5) && hasKey__pureZjson_u3232(data_2533360080, [105,110,116,101,103,114,97,116,105,111,110,115]))) {
+    var integrations_2533360086 = HEX5BHEX5D__pureZjson_u3119(data_2533360080, [105,110,116,101,103,114,97,116,105,111,110,115]);
+    if ((integrations_2533360086.kind == 6)) {
     Label1: {
-      var integration_2533360089 = null;
-      if (!((integrations_2533360084.kind == 6))) {
-      failedAssertImpl__stdZassertions_u86((makeNimstrLit("json.nim(834, 3) `node.kind == JArray` : items() can not iterate a JsonNode of kind ")).concat(reprEnum(integrations_2533360084.kind, NTI1493172227)));
+      var integration_2533360091 = null;
+      if (!((integrations_2533360086.kind == 6))) {
+      failedAssertImpl__stdZassertions_u86((makeNimstrLit("json.nim(834, 3) `node.kind == JArray` : items() can not iterate a JsonNode of kind ")).concat(reprEnum(integrations_2533360086.kind, NTI1493172227)));
       }
       
       Label2: {
         var i_603981625 = null;
         var colontmp__603981626 = [];
-        var Temporary3 = integrations_2533360084;
+        var Temporary3 = integrations_2533360086;
         if (ConstSet90[Temporary3.kind]===undefined) { raiseFieldError2(makeNimstrLit("field \'elems\' is not accessible for type \'JsonNodeObj\' using \'kind = "), reprDiscriminant(Temporary3.kind, NTI1493172227)); }
         colontmp__603981626 = Temporary3.elems;
         var i_603981627 = 0;
@@ -16805,9 +16808,9 @@ async function getIntegrationStatus__apiZclient_u442() {
             Label5: while (true) {
             if (!(i_603981627 < L_603981628)) break Label5;
               i_603981625 = colontmp__603981626[chckIndx(i_603981627, 0, (colontmp__603981626).length - 1)];
-              integration_2533360089 = i_603981625;
-              if (((integration_2533360089.kind == 5) && eqStrings(jsonValueText__apiZclient_u44(integration_2533360089, [105,100]), [111,112,101,110,119,114,116]))) {
-              openwrtConfigured_2533360079 = jsonValueBool__apiZclient_u53(integration_2533360089, [99,111,110,102,105,103,117,114,101,100]);
+              integration_2533360091 = i_603981625;
+              if (((integration_2533360091.kind == 5) && eqStrings(jsonValueText__apiZclient_u45(integration_2533360091, [105,100]), [111,112,101,110,119,114,116]))) {
+              openwrtConfigured_2533360081 = jsonValueBool__apiZclient_u54(integration_2533360091, [99,111,110,102,105,103,117,114,101,100]);
               }
               
               i_603981627 += 1;
@@ -16823,16 +16826,16 @@ async function getIntegrationStatus__apiZclient_u442() {
     
     }
     
-    if (hasKey__pureZjson_u3232(data_2533360078, [105,110,116,101,103,114,97,116,105,111,110,115])) {
-    Temporary6 = HEX5BHEX5D__pureZjson_u3119(data_2533360078, [105,110,116,101,103,114,97,116,105,111,110,115]);
+    if (hasKey__pureZjson_u3232(data_2533360080, [105,110,116,101,103,114,97,116,105,111,110,115])) {
+    Temporary6 = HEX5BHEX5D__pureZjson_u3119(data_2533360080, [105,110,116,101,103,114,97,116,105,111,110,115]);
     }
     else {
     Temporary6 = newJArray__pureZjson_u203();
     }
     
-    result_2533360061 = {items: Temporary6, openwrtConfigured: openwrtConfigured_2533360079};
+    result_2533360063 = {items: Temporary6, openwrtConfigured: openwrtConfigured_2533360081};
 
-  return result_2533360061;
+  return result_2533360063;
 
 }
 async function refreshIntegrationStatus__appZbackend95bridge_u499(state_p0) {
@@ -16845,7 +16848,7 @@ async function refreshIntegrationStatus__appZbackend95bridge_u499(state_p0) {
     var session_2499805692 = nimCopy(null, state_p0.auth.sessionId, NTI33554449);
 ++excHandler;
     try {
-    var integrations_2499805697 = (await getIntegrationStatus__apiZclient_u442());
+    var integrations_2499805697 = (await getIntegrationStatus__apiZclient_u444());
     if ((!(state_p0.auth.authenticated) || !(eqStrings(state_p0.auth.sessionId, session_2499805692)))) {
     result_2499805686 = undefined;
     break BeforeRet;
@@ -17486,7 +17489,7 @@ async function fetchOperations__apiZoperations_u10() {
     
 ++excHandler;
     try {
-    result_2885681165 = parseOperationsSnapshot__appZoperations95snapshot_u437(decodeJson__apiZhttp95call_u207(response_2885681175.body));
+    result_2885681165 = parseOperationsSnapshot__appZoperations95snapshot_u437(decodeJson__apiZhttp95call_u233(response_2885681175.body));
 --excHandler;
 } catch (EXCEPTION) {
  var prevJSError = lastJSError;
@@ -18013,21 +18016,21 @@ function parseProxmoxSnapshot__appZproxmox95snapshot_u384(node_p0) {
   return result_1728053634;
 
 }
-async function getProxmoxOverview__apiZclient_u520() {
-  var result_2533360138 = null;
+async function getProxmoxOverview__apiZclient_u522() {
+  var result_2533360140 = null;
 
-    var options_2533360148 = newfetchOptions__stdZjsfetch_u115(1, null, 0, 0, 0, 1, false, 0, "client", "", new Headers());
-    var response_2533360153 = (await sendRequest__apiZhttp95call_u56((frontendConfig_2382364720.backendBaseUrl).concat([47,97,112,105,47,118,49,47,112,114,111,120,109,111,120,47,111,118,101,114,118,105,101,119]), options_2533360148));
-    if (!(response_2533360153.ok)) {
-    var code_2533360154 = [];
-    var reason_2533360155 = [];
-    var message_2533360156 = [];
+    var options_2533360150 = newfetchOptions__stdZjsfetch_u115(1, null, 0, 0, 0, 1, false, 0, "client", "", new Headers());
+    var response_2533360155 = (await sendRequest__apiZhttp95call_u56((frontendConfig_2382364720.backendBaseUrl).concat([47,97,112,105,47,118,49,47,112,114,111,120,109,111,120,47,111,118,101,114,118,105,101,119]), options_2533360150));
+    if (!(response_2533360155.ok)) {
+    var code_2533360156 = [];
+    var reason_2533360157 = [];
+    var message_2533360158 = [];
 ++excHandler;
     try {
-    var body_2533360157 = decodeJson__apiZhttp95call_u207(response_2533360153.body);
-    code_2533360154 = nimCopy(null, jsonValueText__apiZclient_u44(body_2533360157, [101,114,114,111,114]), NTI33554449);
-    reason_2533360155 = nimCopy(null, jsonValueText__apiZclient_u44(body_2533360157, [114,101,97,115,111,110]), NTI33554449);
-    message_2533360156 = nimCopy(null, jsonValueText__apiZclient_u44(body_2533360157, [109,101,115,115,97,103,101]), NTI33554449);
+    var body_2533360159 = decodeJson__apiZhttp95call_u233(response_2533360155.body);
+    code_2533360156 = nimCopy(null, jsonValueText__apiZclient_u45(body_2533360159, [101,114,114,111,114]), NTI33554449);
+    reason_2533360157 = nimCopy(null, jsonValueText__apiZclient_u45(body_2533360159, [114,101,97,115,111,110]), NTI33554449);
+    message_2533360158 = nimCopy(null, jsonValueText__apiZclient_u45(body_2533360159, [109,101,115,115,97,103,101]), NTI33554449);
 --excHandler;
 } catch (EXCEPTION) {
  var prevJSError = lastJSError;
@@ -18041,22 +18044,22 @@ async function getProxmoxOverview__apiZclient_u520() {
     lastJSError = prevJSError;
     } finally {
     }
-    if (contains__stdZenumutils_u50([[112,114,111,120,109,111,120,95,110,111,116,95,99,111,110,102,105,103,117,114,101,100], [112,114,111,120,109,111,120,95,99,111,110,102,105,103,117,114,97,116,105,111,110,95,105,110,118,97,108,105,100], [112,114,111,120,109,111,120,95,114,101,97,100,95,102,97,105,108,101,100]], code_2533360154)) {
-    var failure_2533360165 = {message: nimCopy(null, code_2533360154, NTI33554449), parent: null, m_type: NTI2533359922, reason: [], detail: [], name: null, trace: [], up: null};
-    if ((contains__appZproxmox95actions_u733(HEX2EHEX2E__stdZstrbasics_u48(1, 64), (reason_2533360155).length) && contains__appZproxmox95actions_u733(HEX2EHEX2E__stdZstrbasics_u48(1, 300), (message_2533360156).length))) {
-    failure_2533360165.reason = nimCopy(null, reason_2533360155, NTI33554449);
-    failure_2533360165.detail = nimCopy(null, message_2533360156, NTI33554449);
+    if (contains__stdZenumutils_u50([[112,114,111,120,109,111,120,95,110,111,116,95,99,111,110,102,105,103,117,114,101,100], [112,114,111,120,109,111,120,95,99,111,110,102,105,103,117,114,97,116,105,111,110,95,105,110,118,97,108,105,100], [112,114,111,120,109,111,120,95,114,101,97,100,95,102,97,105,108,101,100]], code_2533360156)) {
+    var failure_2533360167 = {message: nimCopy(null, code_2533360156, NTI33554449), parent: null, m_type: NTI2533359923, reason: [], detail: [], name: null, trace: [], up: null};
+    if ((contains__appZproxmox95actions_u733(HEX2EHEX2E__stdZstrbasics_u48(1, 64), (reason_2533360157).length) && contains__appZproxmox95actions_u733(HEX2EHEX2E__stdZstrbasics_u48(1, 300), (message_2533360158).length))) {
+    failure_2533360167.reason = nimCopy(null, reason_2533360157, NTI33554449);
+    failure_2533360167.detail = nimCopy(null, message_2533360158, NTI33554449);
     }
     
-    raiseException(failure_2533360165, "ProxmoxReadFailed");
+    raiseException(failure_2533360167, "ProxmoxReadFailed");
     }
     
-    raiseException({message: ([80,114,111,120,109,111,120,32,100,97,115,104,98,111,97,114,100,32,114,101,116,117,114,110,101,100,32,72,84,84,80,32]).concat(HEX24__systemZdollars_u14(response_2533360153.status),[46]), parent: null, m_type: NTI134217746, name: null, trace: [], up: null}, "ValueError");
+    raiseException({message: ([80,114,111,120,109,111,120,32,100,97,115,104,98,111,97,114,100,32,114,101,116,117,114,110,101,100,32,72,84,84,80,32]).concat(HEX24__systemZdollars_u14(response_2533360155.status),[46]), parent: null, m_type: NTI134217746, name: null, trace: [], up: null}, "ValueError");
     }
     
-    result_2533360138 = decodeJson__apiZhttp95call_u207(response_2533360153.body);
+    result_2533360140 = decodeJson__apiZhttp95call_u233(response_2533360155.body);
 
-  return result_2533360138;
+  return result_2533360140;
 
 }
 
@@ -18085,7 +18088,7 @@ async function refreshProxmoxOverview__appZoperations95bridge_u58(state_p0) {
     redraw__pkgZkaraxZkarax_u1562(kxi__);
 ++excHandler;
     try {
-    var snapshot_2868904008 = parseProxmoxSnapshot__appZproxmox95snapshot_u384((await getProxmoxOverview__apiZclient_u520()));
+    var snapshot_2868904008 = parseProxmoxSnapshot__appZproxmox95snapshot_u384((await getProxmoxOverview__apiZclient_u522()));
     if (!(matchesProxmoxRequest__appZrequest95context_u129(state_p0, request_2868904003))) {
     result_2868903997 = undefined;
     break BeforeRet;
@@ -18098,7 +18101,7 @@ async function refreshProxmoxOverview__appZoperations95bridge_u58(state_p0) {
  var prevJSError = lastJSError;
  lastJSError = EXCEPTION;
  --excHandler;
-    if (lastJSError && (isObj(lastJSError.m_type, NTI2533359922))) {
+    if (lastJSError && (isObj(lastJSError.m_type, NTI2533359923))) {
     var failure_2868904009 = getCurrentException();
     if (matchesProxmoxRequest__appZrequest95context_u129(state_p0, request_2868904003)) {
     state_p0.proxmoxError = nimCopy(null, failure_2868904009.message, NTI33554449);
@@ -18151,7 +18154,7 @@ function refusal__apiZproxmox95requests_u11(reply_p0, fallback_p1) {
     var message_2902458383 = nimCopy(null, fallback_p1, NTI33554449);
 ++excHandler;
     try {
-    var body_2902458384 = decodeJson__apiZhttp95call_u207(reply_p0.body);
+    var body_2902458384 = decodeJson__apiZhttp95call_u233(reply_p0.body);
     var text_2902458385 = HEX7BHEX7D__pureZjson_u3642(body_2902458384, [109,101,115,115,97,103,101]);
     if ((((!(HEX3DHEX3D__pureZjson_u2104(text_2902458385, null)) && (text_2902458385.kind == 4)) && (0 < (getStr__pureZjson_u241(text_2902458385, [])).length)) && ((getStr__pureZjson_u241(text_2902458385, [])).length <= 300))) {
     message_2902458383 = nimCopy(null, getStr__pureZjson_u241(text_2902458385, []), NTI33554449);
@@ -18401,7 +18404,7 @@ async function fetchProxmoxActions__apiZproxmox95requests_u68() {
     raiseException(refusal__apiZproxmox95requests_u11(reply_2902458453, [82,101,99,101,110,116,32,80,114,111,120,109,111,120,32,97,99,116,105,111,110,115,32,99,111,117,108,100,32,110,111,116,32,98,101,32,108,111,97,100,101,100,46]), "ValueError");
     }
     
-    result_2902458439 = parseProxmoxActions__appZproxmox95actions_u469(decodeJson__apiZhttp95call_u207(reply_2902458453.body));
+    result_2902458439 = parseProxmoxActions__appZproxmox95actions_u469(decodeJson__apiZhttp95call_u233(reply_2902458453.body));
     break BeforeRet;
   };
 
@@ -18900,21 +18903,21 @@ function parseTailnetSnapshot__appZtailnet95snapshot_u298(node_p0) {
   return result_1761607980;
 
 }
-async function getTailnetOverview__apiZclient_u687() {
-  var result_2533360305 = null;
+async function getTailnetOverview__apiZclient_u689() {
+  var result_2533360307 = null;
 
-    var options_2533360315 = newfetchOptions__stdZjsfetch_u115(1, null, 0, 0, 0, 1, false, 0, "client", "", new Headers());
-    var response_2533360320 = (await sendRequest__apiZhttp95call_u56((frontendConfig_2382364720.backendBaseUrl).concat([47,97,112,105,47,118,49,47,116,97,105,108,110,101,116,47,111,118,101,114,118,105,101,119]), options_2533360315));
-    if (!(response_2533360320.ok)) {
-    var code_2533360321 = [];
-    var reason_2533360322 = [];
-    var message_2533360323 = [];
+    var options_2533360317 = newfetchOptions__stdZjsfetch_u115(1, null, 0, 0, 0, 1, false, 0, "client", "", new Headers());
+    var response_2533360322 = (await sendRequest__apiZhttp95call_u56((frontendConfig_2382364720.backendBaseUrl).concat([47,97,112,105,47,118,49,47,116,97,105,108,110,101,116,47,111,118,101,114,118,105,101,119]), options_2533360317));
+    if (!(response_2533360322.ok)) {
+    var code_2533360323 = [];
+    var reason_2533360324 = [];
+    var message_2533360325 = [];
 ++excHandler;
     try {
-    var body_2533360324 = decodeJson__apiZhttp95call_u207(response_2533360320.body);
-    code_2533360321 = nimCopy(null, jsonValueText__apiZclient_u44(body_2533360324, [101,114,114,111,114]), NTI33554449);
-    reason_2533360322 = nimCopy(null, jsonValueText__apiZclient_u44(body_2533360324, [114,101,97,115,111,110]), NTI33554449);
-    message_2533360323 = nimCopy(null, jsonValueText__apiZclient_u44(body_2533360324, [109,101,115,115,97,103,101]), NTI33554449);
+    var body_2533360326 = decodeJson__apiZhttp95call_u233(response_2533360322.body);
+    code_2533360323 = nimCopy(null, jsonValueText__apiZclient_u45(body_2533360326, [101,114,114,111,114]), NTI33554449);
+    reason_2533360324 = nimCopy(null, jsonValueText__apiZclient_u45(body_2533360326, [114,101,97,115,111,110]), NTI33554449);
+    message_2533360325 = nimCopy(null, jsonValueText__apiZclient_u45(body_2533360326, [109,101,115,115,97,103,101]), NTI33554449);
 --excHandler;
 } catch (EXCEPTION) {
  var prevJSError = lastJSError;
@@ -18928,22 +18931,22 @@ async function getTailnetOverview__apiZclient_u687() {
     lastJSError = prevJSError;
     } finally {
     }
-    if (contains__stdZenumutils_u50([[116,97,105,108,110,101,116,95,110,111,116,95,99,111,110,102,105,103,117,114,101,100], [116,97,105,108,110,101,116,95,114,101,97,100,95,102,97,105,108,101,100], [116,97,105,108,110,101,116,95,117,110,97,118,97,105,108,97,98,108,101]], code_2533360321)) {
-    var failure_2533360332 = {message: nimCopy(null, code_2533360321, NTI33554449), parent: null, m_type: NTI2533360000, reason: [], detail: [], name: null, trace: [], up: null};
-    if ((contains__appZproxmox95actions_u733(HEX2EHEX2E__stdZstrbasics_u48(1, 64), (reason_2533360322).length) && contains__appZproxmox95actions_u733(HEX2EHEX2E__stdZstrbasics_u48(1, 300), (message_2533360323).length))) {
-    failure_2533360332.reason = nimCopy(null, reason_2533360322, NTI33554449);
-    failure_2533360332.detail = nimCopy(null, message_2533360323, NTI33554449);
+    if (contains__stdZenumutils_u50([[116,97,105,108,110,101,116,95,110,111,116,95,99,111,110,102,105,103,117,114,101,100], [116,97,105,108,110,101,116,95,114,101,97,100,95,102,97,105,108,101,100], [116,97,105,108,110,101,116,95,117,110,97,118,97,105,108,97,98,108,101]], code_2533360323)) {
+    var failure_2533360334 = {message: nimCopy(null, code_2533360323, NTI33554449), parent: null, m_type: NTI2533360001, reason: [], detail: [], name: null, trace: [], up: null};
+    if ((contains__appZproxmox95actions_u733(HEX2EHEX2E__stdZstrbasics_u48(1, 64), (reason_2533360324).length) && contains__appZproxmox95actions_u733(HEX2EHEX2E__stdZstrbasics_u48(1, 300), (message_2533360325).length))) {
+    failure_2533360334.reason = nimCopy(null, reason_2533360324, NTI33554449);
+    failure_2533360334.detail = nimCopy(null, message_2533360325, NTI33554449);
     }
     
-    raiseException(failure_2533360332, "TailnetReadFailed");
+    raiseException(failure_2533360334, "TailnetReadFailed");
     }
     
-    raiseException({message: ([84,104,101,32,84,97,105,108,115,99,97,108,101,32,111,118,101,114,118,105,101,119,32,114,101,116,117,114,110,101,100,32,72,84,84,80,32]).concat(HEX24__systemZdollars_u14(response_2533360320.status),[46]), parent: null, m_type: NTI134217746, name: null, trace: [], up: null}, "ValueError");
+    raiseException({message: ([84,104,101,32,84,97,105,108,115,99,97,108,101,32,111,118,101,114,118,105,101,119,32,114,101,116,117,114,110,101,100,32,72,84,84,80,32]).concat(HEX24__systemZdollars_u14(response_2533360322.status),[46]), parent: null, m_type: NTI134217746, name: null, trace: [], up: null}, "ValueError");
     }
     
-    result_2533360305 = decodeJson__apiZhttp95call_u207(response_2533360320.body);
+    result_2533360307 = decodeJson__apiZhttp95call_u233(response_2533360322.body);
 
-  return result_2533360305;
+  return result_2533360307;
 
 }
 
@@ -18969,7 +18972,7 @@ async function refreshTailnetOverview__appZoperations95bridge_u93(state_p0) {
     redraw__pkgZkaraxZkarax_u1562(kxi__);
 ++excHandler;
     try {
-    var snapshot_2868904043 = parseTailnetSnapshot__appZtailnet95snapshot_u298((await getTailnetOverview__apiZclient_u687()));
+    var snapshot_2868904043 = parseTailnetSnapshot__appZtailnet95snapshot_u298((await getTailnetOverview__apiZclient_u689()));
     if (!(matchesTailnetRequest__appZrequest95context_u156(state_p0, request_2868904038))) {
     result_2868904032 = undefined;
     break BeforeRet;
@@ -18985,7 +18988,7 @@ async function refreshTailnetOverview__appZoperations95bridge_u93(state_p0) {
  var prevJSError = lastJSError;
  lastJSError = EXCEPTION;
  --excHandler;
-    if (lastJSError && (isObj(lastJSError.m_type, NTI2533360000))) {
+    if (lastJSError && (isObj(lastJSError.m_type, NTI2533360001))) {
     var failure_2868904044 = getCurrentException();
     if (matchesTailnetRequest__appZrequest95context_u156(state_p0, request_2868904038)) {
     state_p0.tailnetError = nimCopy(null, failure_2868904044.message, NTI33554449);
@@ -19513,21 +19516,21 @@ function parseProxmoxHealth__appZproxmox95health_u479(node_p0) {
   return result_1845494241;
 
 }
-async function getProxmoxHealth__apiZclient_u624() {
-  var result_2533360242 = null;
+async function getProxmoxHealth__apiZclient_u626() {
+  var result_2533360244 = null;
 
-    var options_2533360252 = newfetchOptions__stdZjsfetch_u115(1, null, 0, 0, 0, 1, false, 0, "client", "", new Headers());
-    var response_2533360257 = (await sendRequest__apiZhttp95call_u56((frontendConfig_2382364720.backendBaseUrl).concat([47,97,112,105,47,118,49,47,112,114,111,120,109,111,120,47,104,101,97,108,116,104]), options_2533360252));
-    if (!(response_2533360257.ok)) {
-    var code_2533360258 = [];
-    var reason_2533360259 = [];
-    var message_2533360260 = [];
+    var options_2533360254 = newfetchOptions__stdZjsfetch_u115(1, null, 0, 0, 0, 1, false, 0, "client", "", new Headers());
+    var response_2533360259 = (await sendRequest__apiZhttp95call_u56((frontendConfig_2382364720.backendBaseUrl).concat([47,97,112,105,47,118,49,47,112,114,111,120,109,111,120,47,104,101,97,108,116,104]), options_2533360254));
+    if (!(response_2533360259.ok)) {
+    var code_2533360260 = [];
+    var reason_2533360261 = [];
+    var message_2533360262 = [];
 ++excHandler;
     try {
-    var body_2533360261 = decodeJson__apiZhttp95call_u207(response_2533360257.body);
-    code_2533360258 = nimCopy(null, jsonValueText__apiZclient_u44(body_2533360261, [101,114,114,111,114]), NTI33554449);
-    reason_2533360259 = nimCopy(null, jsonValueText__apiZclient_u44(body_2533360261, [114,101,97,115,111,110]), NTI33554449);
-    message_2533360260 = nimCopy(null, jsonValueText__apiZclient_u44(body_2533360261, [109,101,115,115,97,103,101]), NTI33554449);
+    var body_2533360263 = decodeJson__apiZhttp95call_u233(response_2533360259.body);
+    code_2533360260 = nimCopy(null, jsonValueText__apiZclient_u45(body_2533360263, [101,114,114,111,114]), NTI33554449);
+    reason_2533360261 = nimCopy(null, jsonValueText__apiZclient_u45(body_2533360263, [114,101,97,115,111,110]), NTI33554449);
+    message_2533360262 = nimCopy(null, jsonValueText__apiZclient_u45(body_2533360263, [109,101,115,115,97,103,101]), NTI33554449);
 --excHandler;
 } catch (EXCEPTION) {
  var prevJSError = lastJSError;
@@ -19541,22 +19544,22 @@ async function getProxmoxHealth__apiZclient_u624() {
     lastJSError = prevJSError;
     } finally {
     }
-    if (contains__stdZenumutils_u50([[112,114,111,120,109,111,120,95,110,111,116,95,99,111,110,102,105,103,117,114,101,100], [112,114,111,120,109,111,120,95,99,111,110,102,105,103,117,114,97,116,105,111,110,95,105,110,118,97,108,105,100], [112,114,111,120,109,111,120,95,114,101,97,100,95,102,97,105,108,101,100], [112,114,111,120,109,111,120,95,100,97,115,104,98,111,97,114,100,95,117,110,97,118,97,105,108,97,98,108,101]], code_2533360258)) {
-    var failure_2533360269 = {message: nimCopy(null, code_2533360258, NTI33554449), parent: null, m_type: NTI2533359922, reason: [], detail: [], name: null, trace: [], up: null};
-    if ((contains__appZproxmox95actions_u733(HEX2EHEX2E__stdZstrbasics_u48(1, 64), (reason_2533360259).length) && contains__appZproxmox95actions_u733(HEX2EHEX2E__stdZstrbasics_u48(1, 300), (message_2533360260).length))) {
-    failure_2533360269.reason = nimCopy(null, reason_2533360259, NTI33554449);
-    failure_2533360269.detail = nimCopy(null, message_2533360260, NTI33554449);
+    if (contains__stdZenumutils_u50([[112,114,111,120,109,111,120,95,110,111,116,95,99,111,110,102,105,103,117,114,101,100], [112,114,111,120,109,111,120,95,99,111,110,102,105,103,117,114,97,116,105,111,110,95,105,110,118,97,108,105,100], [112,114,111,120,109,111,120,95,114,101,97,100,95,102,97,105,108,101,100], [112,114,111,120,109,111,120,95,100,97,115,104,98,111,97,114,100,95,117,110,97,118,97,105,108,97,98,108,101]], code_2533360260)) {
+    var failure_2533360271 = {message: nimCopy(null, code_2533360260, NTI33554449), parent: null, m_type: NTI2533359923, reason: [], detail: [], name: null, trace: [], up: null};
+    if ((contains__appZproxmox95actions_u733(HEX2EHEX2E__stdZstrbasics_u48(1, 64), (reason_2533360261).length) && contains__appZproxmox95actions_u733(HEX2EHEX2E__stdZstrbasics_u48(1, 300), (message_2533360262).length))) {
+    failure_2533360271.reason = nimCopy(null, reason_2533360261, NTI33554449);
+    failure_2533360271.detail = nimCopy(null, message_2533360262, NTI33554449);
     }
     
-    raiseException(failure_2533360269, "ProxmoxReadFailed");
+    raiseException(failure_2533360271, "ProxmoxReadFailed");
     }
     
-    raiseException({message: ([80,114,111,120,109,111,120,32,98,97,99,107,117,112,115,32,97,110,100,32,100,105,115,107,115,32,114,101,116,117,114,110,101,100,32,72,84,84,80,32]).concat(HEX24__systemZdollars_u14(response_2533360257.status),[46]), parent: null, m_type: NTI134217746, name: null, trace: [], up: null}, "ValueError");
+    raiseException({message: ([80,114,111,120,109,111,120,32,98,97,99,107,117,112,115,32,97,110,100,32,100,105,115,107,115,32,114,101,116,117,114,110,101,100,32,72,84,84,80,32]).concat(HEX24__systemZdollars_u14(response_2533360259.status),[46]), parent: null, m_type: NTI134217746, name: null, trace: [], up: null}, "ValueError");
     }
     
-    result_2533360242 = decodeJson__apiZhttp95call_u207(response_2533360257.body);
+    result_2533360244 = decodeJson__apiZhttp95call_u233(response_2533360259.body);
 
-  return result_2533360242;
+  return result_2533360244;
 
 }
 
@@ -19582,7 +19585,7 @@ async function refreshProxmoxHealth__appZoperations95bridge_u111(state_p0) {
     redraw__pkgZkaraxZkarax_u1562(kxi__);
 ++excHandler;
     try {
-    var health_2868904061 = parseProxmoxHealth__appZproxmox95health_u479((await getProxmoxHealth__apiZclient_u624()));
+    var health_2868904061 = parseProxmoxHealth__appZproxmox95health_u479((await getProxmoxHealth__apiZclient_u626()));
     if (!(matchesProxmoxHealthRequest__appZrequest95context_u168(state_p0, request_2868904056))) {
     result_2868904050 = undefined;
     break BeforeRet;
@@ -19598,7 +19601,7 @@ async function refreshProxmoxHealth__appZoperations95bridge_u111(state_p0) {
  var prevJSError = lastJSError;
  lastJSError = EXCEPTION;
  --excHandler;
-    if (lastJSError && (isObj(lastJSError.m_type, NTI2533359922))) {
+    if (lastJSError && (isObj(lastJSError.m_type, NTI2533359923))) {
     var failure_2868904062 = getCurrentException();
     if (matchesProxmoxHealthRequest__appZrequest95context_u168(state_p0, request_2868904056)) {
     state_p0.proxmoxHealthError = nimCopy(null, failure_2868904062.message, NTI33554449);
@@ -19792,7 +19795,7 @@ function startProxmoxRefresh__appZoperations95bridge_u216(state_p0) {
 }
 
 function openOperations__appZoperations95bridge_u314(state_p0) {
-    setActiveView__appZstate_u833(state_p0, 3);
+    setActiveView__appZstate_u835(state_p0, 3);
     (refreshOperations__appZoperations95bridge_u41(state_p0));
     (refreshProxmoxOverview__appZoperations95bridge_u58(state_p0));
     (refreshProxmoxActions__appZoperations95bridge_u76(state_p0));
@@ -19840,15 +19843,15 @@ function reviewQueuePath__appZfeedback95review_u275(showAll_p0) {
 
 }
 
-function publicDetail__apiZfeedback95review_u8(body_p0, fallback_p1) {
-  var result_2936012811 = [];
+function serverSentence__apiZhttp95call_u207(body_p0, fallback_p1) {
+  var result_2415919314 = [];
 
   BeforeRet: {
 ++excHandler;
     try {
-    var data_2936012812 = parseJson__pureZjson_u5326(body_p0);
-    if ((((data_2936012812.kind == 5) && hasKey__pureZjson_u3232(data_2936012812, [100,101,116,97,105,108])) && (HEX5BHEX5D__pureZjson_u3119(data_2936012812, [100,101,116,97,105,108]).kind == 4))) {
-    result_2936012811 = nimCopy(null, getStr__pureZjson_u241(HEX5BHEX5D__pureZjson_u3119(data_2936012812, [100,101,116,97,105,108]), []), NTI33554449);
+    var data_2415919315 = parseJson__pureZjson_u5326(body_p0);
+    if (((((data_2415919315.kind == 5) && hasKey__pureZjson_u3232(data_2415919315, [109,101,115,115,97,103,101])) && (HEX5BHEX5D__pureZjson_u3119(data_2415919315, [109,101,115,115,97,103,101]).kind == 4)) && contains__appZproxmox95actions_u733(HEX2EHEX2E__stdZstrbasics_u48(1, 300), (getStr__pureZjson_u241(HEX5BHEX5D__pureZjson_u3119(data_2415919315, [109,101,115,115,97,103,101]), [])).length))) {
+    result_2415919314 = nimCopy(null, getStr__pureZjson_u241(HEX5BHEX5D__pureZjson_u3119(data_2415919315, [109,101,115,115,97,103,101]), []), NTI33554449);
     break BeforeRet;
     }
     
@@ -19857,18 +19860,14 @@ function publicDetail__apiZfeedback95review_u8(body_p0, fallback_p1) {
  var prevJSError = lastJSError;
  lastJSError = EXCEPTION;
  --excHandler;
-    if (lastJSError && (isObj(lastJSError.m_type, NTI33555185))) {
-    }
-    else {
-    	reraiseException();
-    }
+    raiseDefect();
     lastJSError = prevJSError;
     } finally {
     }
-    result_2936012811 = nimCopy(null, fallback_p1, NTI33554449);
+    result_2415919314 = nimCopy(null, fallback_p1, NTI33554449);
   };
 
-  return result_2936012811;
+  return result_2415919314;
 
 }
 
@@ -20038,13 +20037,13 @@ function parseReviewQueue__appZfeedback95review_u71(data_p0) {
   return result_1862271049;
 
 }
-async function fetchReviewQueue__apiZfeedback95review_u24(showAll_p0) {
-  var result_2936012828 = null;
+async function fetchReviewQueue__apiZfeedback95review_u11(showAll_p0) {
+  var result_2936012815 = null;
 
-    var response_2936012838 = ({ok: false, status: 0, body: []});
+    var response_2936012825 = ({ok: false, status: 0, body: []});
 ++excHandler;
     try {
-    response_2936012838 = nimCopy(response_2936012838, (await sendRequest__apiZhttp95call_u56((frontendConfig_2382364720.backendBaseUrl).concat(reviewQueuePath__appZfeedback95review_u275(showAll_p0)), newfetchOptions__stdZjsfetch_u115(1, null, 0, 0, 0, 1, false, 0, "client", "", new Headers()))), NTI2415919108);
+    response_2936012825 = nimCopy(response_2936012825, (await sendRequest__apiZhttp95call_u56((frontendConfig_2382364720.backendBaseUrl).concat(reviewQueuePath__appZfeedback95review_u275(showAll_p0)), newfetchOptions__stdZjsfetch_u115(1, null, 0, 0, 0, 1, false, 0, "client", "", new Headers()))), NTI2415919108);
 --excHandler;
 } catch (EXCEPTION) {
  var prevJSError = lastJSError;
@@ -20059,13 +20058,13 @@ async function fetchReviewQueue__apiZfeedback95review_u24(showAll_p0) {
     lastJSError = prevJSError;
     } finally {
     }
-    if (!(response_2936012838.ok)) {
-    raiseException({message: publicDetail__apiZfeedback95review_u8(response_2936012838.body, ([70,101,101,100,98,97,99,107,32,102,111,114,32,114,101,118,105,101,119,32,99,111,117,108,100,32,110,111,116,32,98,101,32,108,111,97,100,101,100,32,40,72,84,84,80,32]).concat(HEX24__systemZdollars_u14(response_2936012838.status),[41,46])), parent: null, m_type: NTI134217746, name: null, trace: [], up: null}, "ValueError");
+    if (!(response_2936012825.ok)) {
+    raiseException({message: serverSentence__apiZhttp95call_u207(response_2936012825.body, ([70,101,101,100,98,97,99,107,32,102,111,114,32,114,101,118,105,101,119,32,99,111,117,108,100,32,110,111,116,32,98,101,32,108,111,97,100,101,100,32,40,72,84,84,80,32]).concat(HEX24__systemZdollars_u14(response_2936012825.status),[41,46])), parent: null, m_type: NTI134217746, name: null, trace: [], up: null}, "ValueError");
     }
     
 ++excHandler;
     try {
-    result_2936012828 = parseReviewQueue__appZfeedback95review_u71(decodeJson__apiZhttp95call_u207(response_2936012838.body));
+    result_2936012815 = parseReviewQueue__appZfeedback95review_u71(decodeJson__apiZhttp95call_u233(response_2936012825.body));
 --excHandler;
 } catch (EXCEPTION) {
  var prevJSError = lastJSError;
@@ -20081,7 +20080,7 @@ async function fetchReviewQueue__apiZfeedback95review_u24(showAll_p0) {
     } finally {
     }
 
-  return result_2936012828;
+  return result_2936012815;
 
 }
 
@@ -20108,13 +20107,13 @@ async function refreshReview__appZreview95bridge_u72(state_p0) {
     redraw__pkgZkaraxZkarax_u1562(kxi__);
 ++excHandler;
     try {
-    var items_2919235670 = (await fetchReviewQueue__apiZfeedback95review_u24(state_p0.reviewShowDecided));
+    var items_2919235670 = (await fetchReviewQueue__apiZfeedback95review_u11(state_p0.reviewShowDecided));
     if (!(matchesReviewRequest__appZrequest95context_u872(state_p0, request_2919235665))) {
     result_2919235659 = undefined;
     break BeforeRet;
     }
     
-    state_p0.reviewItems = nimCopy(null, items_2919235670, NTI2936012811);
+    state_p0.reviewItems = nimCopy(null, items_2919235670, NTI2936012806);
     state_p0.reviewLoaded = true;
     state_p0.reviewItemErrors = nimCopy(null, [], NTI2516582522);
 --excHandler;
@@ -20155,7 +20154,7 @@ function openReview__appZreview95bridge_u159(state_p0) {
     break BeforeRet;
     }
     
-    setActiveView__appZstate_u833(state_p0, 11);
+    setActiveView__appZstate_u835(state_p0, 11);
     (refreshReview__appZreview95bridge_u72(state_p0));
   };
 
@@ -20163,7 +20162,7 @@ function openReview__appZreview95bridge_u159(state_p0) {
 }
 
 function openKnowledge__appZknowledge95bridge_u63(state_p0) {
-    setActiveView__appZstate_u833(state_p0, 12);
+    setActiveView__appZstate_u835(state_p0, 12);
     (refreshExtensions__appZextension95bridge_u69(state_p0));
 
   
@@ -20213,7 +20212,7 @@ async function readOverview__appZwork95bridge_u26(path_p0) {
     var code_2969567277 = [];
 ++excHandler;
     try {
-    var body_2969567278 = decodeJson__apiZhttp95call_u207(response_2969567276.body);
+    var body_2969567278 = decodeJson__apiZhttp95call_u233(response_2969567276.body);
     if ((((body_2969567278.kind == 5) && hasKey__pureZjson_u3232(body_2969567278, [101,114,114,111,114])) && (HEX5BHEX5D__pureZjson_u3119(body_2969567278, [101,114,114,111,114]).kind == 4))) {
     code_2969567277 = nimCopy(null, getStr__pureZjson_u241(HEX5BHEX5D__pureZjson_u3119(body_2969567278, [101,114,114,111,114]), []), NTI33554449);
     }
@@ -20234,7 +20233,7 @@ async function readOverview__appZwork95bridge_u26(path_p0) {
     raiseException({message: overviewFailure__apiZwork95overview_u254(code_2969567277), parent: null, m_type: NTI134217746, name: null, trace: [], up: null}, "ValueError");
     }
     
-    result_2969567261 = decodeJson__apiZhttp95call_u207(response_2969567276.body);
+    result_2969567261 = decodeJson__apiZhttp95call_u233(response_2969567276.body);
     break BeforeRet;
   };
 
@@ -20533,7 +20532,7 @@ async function refreshTicketQueue__appZwork95bridge_u60(state_p0) {
 }
 
 function openTasks__appZwork95bridge_u139(state_p0) {
-    setActiveView__appZstate_u833(state_p0, 15);
+    setActiveView__appZstate_u835(state_p0, 15);
     if (!(state_p0.ticketQueueBusy)) {
     (refreshTicketQueue__appZwork95bridge_u60(state_p0));
     }
@@ -20982,9 +20981,9 @@ function learningError__apiZlearning_u11(body_p0, status_p1) {
   BeforeRet: {
 ++excHandler;
     try {
-    var data_3003121734 = decodeJson__apiZhttp95call_u207(body_p0);
+    var data_3003121734 = decodeJson__apiZhttp95call_u233(body_p0);
     if ((((data_3003121734.kind == 5) && hasKey__pureZjson_u3232(data_3003121734, [101,114,114,111,114])) && (HEX5BHEX5D__pureZjson_u3119(data_3003121734, [101,114,114,111,114]).kind == 4))) {
-    result_3003121733 = nimCopy(null, ([76,101,97,114,110,105,110,103,32,114,101,113,117,101,115,116,32,114,101,106,101,99,116,101,100,32,40]).concat(getStr__pureZjson_u241(HEX5BHEX5D__pureZjson_u3119(data_3003121734, [101,114,114,111,114]), []),[41,46,32,82,101,102,114,101,115,104,32,121,111,117,114,32,105,110,112,117,116,115,32,97,110,100,32,116,114,121,32,97,103,97,105,110,46]), NTI33554449);
+    result_3003121733 = nimCopy(null, (serverSentence__apiZhttp95call_u207(body_p0, [76,101,97,114,110,105,110,103,32,114,101,102,117,115,101,100,32,116,104,105,115,32,114,101,113,117,101,115,116,46])).concat([32,40],getStr__pureZjson_u241(HEX5BHEX5D__pureZjson_u3119(data_3003121734, [101,114,114,111,114]), []),[41]), NTI33554449);
     break BeforeRet;
     }
     
@@ -21015,7 +21014,7 @@ function requestError__apiZlearning_u14(body_p0, status_p1) {
     result_3003121681.status = status_p1;
 ++excHandler;
     try {
-    var data_3003121683 = decodeJson__apiZhttp95call_u207(body_p0);
+    var data_3003121683 = decodeJson__apiZhttp95call_u233(body_p0);
     if ((((data_3003121683.kind == 5) && hasKey__pureZjson_u3232(data_3003121683, [101,114,114,111,114])) && (HEX5BHEX5D__pureZjson_u3119(data_3003121683, [101,114,114,111,114]).kind == 4))) {
     result_3003121681.code = nimCopy(null, getStr__pureZjson_u241(HEX5BHEX5D__pureZjson_u3119(data_3003121683, [101,114,114,111,114]), []), NTI33554449);
     }
@@ -21046,7 +21045,7 @@ async function fetchLearningCatalog__apiZlearning_u82() {
     raiseException(requestError__apiZlearning_u14(response_3003121762.body, response_3003121762.status), "LearningRequestError");
     }
     
-    result_3003121748 = decodeJson__apiZhttp95call_u207(response_3003121762.body);
+    result_3003121748 = decodeJson__apiZhttp95call_u233(response_3003121762.body);
     break BeforeRet;
   };
 
@@ -21939,7 +21938,7 @@ async function fetchLearningRuns__apiZlearning_u131() {
     raiseException(requestError__apiZlearning_u14(response_3003121811.body, response_3003121811.status), "LearningRequestError");
     }
     
-    result_3003121797 = decodeJson__apiZhttp95call_u207(response_3003121811.body);
+    result_3003121797 = decodeJson__apiZhttp95call_u233(response_3003121811.body);
     break BeforeRet;
   };
 
@@ -22068,7 +22067,7 @@ function slotError__apiZsubmission95intents_u1578(body_p0) {
     var code_2466252333 = [];
 ++excHandler;
     try {
-    var data_2466252334 = decodeJson__apiZhttp95call_u207(body_p0);
+    var data_2466252334 = decodeJson__apiZhttp95call_u233(body_p0);
     if ((data_2466252334.kind == 5)) {
     code_2466252333 = nimCopy(null, getStr__pureZjson_u241(HEX7BHEX7D__pureZjson_u3642(data_2466252334, [101,114,114,111,114]), []), NTI33554449);
     }
@@ -22114,7 +22113,7 @@ async function postSlot__apiZsubmission95intents_u1590(path_p0, payload_p1, csrf
     raiseException({message: slotError__apiZsubmission95intents_u1578(response_2466252363.body), parent: null, m_type: NTI134217746, name: null, trace: [], up: null}, "ValueError");
     }
     
-    result_2466252348 = decodeJson__apiZhttp95call_u207(response_2466252363.body);
+    result_2466252348 = decodeJson__apiZhttp95call_u233(response_2466252363.body);
     break BeforeRet;
   };
 
@@ -22343,7 +22342,7 @@ async function fetchLearningCorrections__apiZlearning_u215() {
     raiseException(requestError__apiZlearning_u14(response_3003121895.body, response_3003121895.status), "LearningRequestError");
     }
     
-    result_3003121881 = decodeJson__apiZhttp95call_u207(response_3003121895.body);
+    result_3003121881 = decodeJson__apiZhttp95call_u233(response_3003121895.body);
     break BeforeRet;
   };
 
@@ -22411,7 +22410,7 @@ async function refreshLearningCorrections__appZlearning95bridge_u450(state_p0) {
 }
 
 function openLearning__appZlearning95bridge_u487(state_p0) {
-    setActiveView__appZstate_u833(state_p0, 13);
+    setActiveView__appZstate_u835(state_p0, 13);
     (readLearningRecovery__appZlearning95bridge_u22(state_p0));
     (refreshLearning__appZlearning95bridge_u105(state_p0));
     (refreshLearningRuns__appZlearning95bridge_u291(state_p0));
@@ -23192,7 +23191,7 @@ async function refreshRuns__appZrun95graph95bridge_u30(state_p0, quiet_p1) {
     raiseException({message: [84,104,101,32,114,101,99,111,114,100,101,100,32,114,117,110,115,32,99,111,117,108,100,32,110,111,116,32,98,101,32,114,101,97,100,46,32,84,114,121,32,97,103,97,105,110,32,105,110,32,97,32,109,111,109,101,110,116,46], parent: null, m_type: NTI134217746, name: null, trace: [], up: null}, "ValueError");
     }
     
-    HEX3Aenv_603981962.state0.runGraphPage.runs = nimCopy(HEX3Aenv_603981962.state0.runGraphPage.runs, parseRunGraph__appZrun95graph_u1933(decodeJson__apiZhttp95call_u207(reply_3019899005.body)), NTI1711276045);
+    HEX3Aenv_603981962.state0.runGraphPage.runs = nimCopy(HEX3Aenv_603981962.state0.runGraphPage.runs, parseRunGraph__appZrun95graph_u1933(decodeJson__apiZhttp95call_u233(reply_3019899005.body)), NTI1711276045);
     HEX3Aenv_603981962.state0.runGraphPage.loaded = true;
 --excHandler;
 } catch (EXCEPTION) {
@@ -23256,7 +23255,7 @@ async function refreshRunEdges__appZrun95graph95bridge_u129(state_p0) {
     try {
     var reply_3019899027 = (await getRunGraph__appZrun95graph95bridge_u26([]));
     if ((reply_3019899027.ok && matchesAccount__appZrequest95context_u42(state_p0, account_3019899022))) {
-    state_p0.runGraphPage.edges = nimCopy(null, parseRunEdges__appZrun95graph_u1913(decodeJson__apiZhttp95call_u207(reply_3019899027.body)), NTI1711277050);
+    state_p0.runGraphPage.edges = nimCopy(null, parseRunEdges__appZrun95graph_u1913(decodeJson__apiZhttp95call_u233(reply_3019899027.body)), NTI1711277050);
     redraw__pkgZkaraxZkarax_u1562(kxi__);
     }
     
@@ -23282,7 +23281,7 @@ async function refreshRunEdges__appZrun95graph95bridge_u129(state_p0) {
 }
 
 function openRunGraph__appZrun95graph95bridge_u148(state_p0) {
-    setActiveView__appZstate_u833(state_p0, 14);
+    setActiveView__appZstate_u835(state_p0, 14);
     (refreshRuns__appZrun95graph95bridge_u30(state_p0, false));
     (refreshRunEdges__appZrun95graph95bridge_u129(state_p0));
 
@@ -23571,7 +23570,7 @@ async function send__apiZworkflows_u20(url_p0, verb_p1, csrf_p2, payload_p3) {
     raiseException({message: workflowError__apiZworkflow95errors_u20(response_3070230570.status, response_3070230570.body), parent: null, m_type: NTI134217746, name: null, trace: [], up: null}, "ValueError");
     }
     
-    result_3070230554 = decodeJson__apiZhttp95call_u207(response_3070230570.body);
+    result_3070230554 = decodeJson__apiZhttp95call_u233(response_3070230570.body);
     break BeforeRet;
   };
 
@@ -24013,7 +24012,7 @@ function boardError__apiZautomation95board_u12(body_p0, status_p1) {
     result_3120562191.status = status_p1;
 ++excHandler;
     try {
-    var data_3120562193 = decodeJson__apiZhttp95call_u207(body_p0);
+    var data_3120562193 = decodeJson__apiZhttp95call_u233(body_p0);
     if ((data_3120562193.kind == 5)) {
     if ((hasKey__pureZjson_u3232(data_3120562193, [101,114,114,111,114]) && (HEX5BHEX5D__pureZjson_u3119(data_3120562193, [101,114,114,111,114]).kind == 4))) {
     result_3120562191.code = nimCopy(null, getStr__pureZjson_u241(HEX5BHEX5D__pureZjson_u3119(data_3120562193, [101,114,114,111,114]), []), NTI33554449);
@@ -24051,7 +24050,7 @@ async function fetchAutomationBoard__apiZautomation95board_u72() {
     raiseException(boardError__apiZautomation95board_u12(response_3120562264.body, response_3120562264.status), "AutomationBoardError");
     }
     
-    result_3120562250 = decodeJson__apiZhttp95call_u207(response_3120562264.body);
+    result_3120562250 = decodeJson__apiZhttp95call_u233(response_3120562264.body);
     break BeforeRet;
   };
 
@@ -24345,7 +24344,7 @@ function autoWorkFailure__apiZauto95work_u12(body_p0, status_p1) {
     result_3154116623.status = status_p1;
 ++excHandler;
     try {
-    var data_3154116625 = decodeJson__apiZhttp95call_u207(body_p0);
+    var data_3154116625 = decodeJson__apiZhttp95call_u233(body_p0);
     if ((data_3154116625.kind == 5)) {
     if ((hasKey__pureZjson_u3232(data_3154116625, [101,114,114,111,114]) && (HEX5BHEX5D__pureZjson_u3119(data_3154116625, [101,114,114,111,114]).kind == 4))) {
     result_3154116623.code = nimCopy(null, getStr__pureZjson_u241(HEX5BHEX5D__pureZjson_u3119(data_3154116625, [101,114,114,111,114]), []), NTI33554449);
@@ -24383,7 +24382,7 @@ async function fetchAutoWork__apiZauto95work_u72() {
     raiseException(autoWorkFailure__apiZauto95work_u12(response_3154116696.body, response_3154116696.status), "AutoWorkError");
     }
     
-    result_3154116682 = decodeJson__apiZhttp95call_u207(response_3154116696.body);
+    result_3154116682 = decodeJson__apiZhttp95call_u233(response_3154116696.body);
     break BeforeRet;
   };
 
@@ -24494,7 +24493,7 @@ async function refreshAutoWork__appZauto95work95bridge_u42(state_p0) {
 }
 
 function openWorkflows__appZworkflow95bridge_u272(state_p0) {
-    setActiveView__appZstate_u833(state_p0, 9);
+    setActiveView__appZstate_u835(state_p0, 9);
     (refreshWorkflows__appZworkflow95bridge_u80(state_p0));
     (refreshAutomationBoard__appZautomation95board95bridge_u42(state_p0));
     (refreshAutoWork__appZauto95work95bridge_u42(state_p0));
@@ -24667,7 +24666,7 @@ function errorCode__apiZengineering_u9(body_p0) {
   BeforeRet: {
 ++excHandler;
     try {
-    var data_3187671052 = decodeJson__apiZhttp95call_u207(body_p0);
+    var data_3187671052 = decodeJson__apiZhttp95call_u233(body_p0);
     if ((((data_3187671052.kind == 5) && hasKey__pureZjson_u3232(data_3187671052, [101,114,114,111,114])) && (HEX5BHEX5D__pureZjson_u3119(data_3187671052, [101,114,114,111,114]).kind == 4))) {
     result_3187671051 = nimCopy(null, getStr__pureZjson_u241(HEX5BHEX5D__pureZjson_u3119(data_3187671052, [101,114,114,111,114]), []), NTI33554449);
     break BeforeRet;
@@ -24759,7 +24758,7 @@ async function send__apiZengineering_u32(url_p0, verb_p1, csrf_p2, payload_p3) {
     raiseException({message: engineeringError__apiZengineering_u21(response_3187671094.status, response_3187671094.body), parent: null, m_type: NTI134217746, name: null, trace: [], up: null}, "ValueError");
     }
     
-    result_3187671078 = decodeJson__apiZhttp95call_u207(response_3187671094.body);
+    result_3187671078 = decodeJson__apiZhttp95call_u233(response_3187671094.body);
     break BeforeRet;
   };
 
@@ -24853,7 +24852,7 @@ async function refreshTopologies__appZengineering95bridge_u33(state_p0) {
 }
 
 function openEngineering__appZengineering95bridge_u154(state_p0, tab_p1) {
-    setActiveView__appZstate_u833(state_p0, 10);
+    setActiveView__appZstate_u835(state_p0, 10);
     state_p0.engineeringTab = nimCopy(null, tab_p1, NTI33554449);
     if (!(state_p0.engineeringLoaded)) {
     (refreshTopologies__appZengineering95bridge_u33(state_p0));
@@ -24899,7 +24898,7 @@ async function writePreferences__apiZaccount95settings_u53(csrfToken_p0, changes
     raiseException({message: ([83,101,116,116,105,110,103,115,32,119,101,114,101,32,110,111,116,32,99,111,110,102,105,114,109,101,100,32,40,72,84,84,80,32]).concat(HEX24__systemZdollars_u14(response_2852126787.status),[41,46,32,82,101,108,111,97,100,32,115,101,116,116,105,110,103,115,32,116,111,32,99,104,101,99,107,32,116,104,101,32,115,97,118,101,100,32,99,104,111,105,99,101,46]), parent: null, m_type: NTI134217746, name: null, trace: [], up: null}, "ValueError");
     }
     
-    var receipt_2852126794 = decodeJson__apiZhttp95call_u207(response_2852126787.body);
+    var receipt_2852126794 = decodeJson__apiZhttp95call_u233(response_2852126787.body);
     var preferences_2852126795 = parseNotificationPreferences__appZaccount95settings_u121(receipt_2852126794);
     Label2: {
       var key_2852126796 = [];
@@ -25104,7 +25103,7 @@ function runWorkspaceCommand__agentic70rontend_u54(action_p0) {
       }
       else {
       if (wasHelp_603980262) {
-      setActiveView__appZstate_u833(appState_603979829[0], workspaceHelpPreviousView_603979843[0]);
+      setActiveView__appZstate_u835(appState_603979829[0], workspaceHelpPreviousView_603979843[0]);
       pendingMenuFocus_603979844[0] = nimCopy(null, [109,101,110,117,72,101,108,112], NTI33554449);
       }
       else {
@@ -25120,14 +25119,14 @@ function runWorkspaceCommand__agentic70rontend_u54(action_p0) {
       (createNewChat__appZauth95bridge_u445(appState_603979829[0]));
       break;
     case "chats":
-      setActiveView__appZstate_u833(appState_603979829[0], 1);
+      setActiveView__appZstate_u835(appState_603979829[0], 1);
       break;
     case "search":
-      setActiveView__appZstate_u833(appState_603979829[0], 2);
+      setActiveView__appZstate_u835(appState_603979829[0], 2);
       queueWorkspaceFocus__agentic70rontend_u107([99,104,97,116,83,101,97,114,99,104]);
       break;
     case "connections":
-      setActiveView__appZstate_u833(appState_603979829[0], 8);
+      setActiveView__appZstate_u835(appState_603979829[0], 8);
       (refreshExtensions__appZextension95bridge_u69(appState_603979829[0]));
       break;
     case "tools":
@@ -25145,7 +25144,7 @@ function runWorkspaceCommand__agentic70rontend_u54(action_p0) {
         break;
       }
       appState_603979829[0].storeSection = Temporary2;
-      setActiveView__appZstate_u833(appState_603979829[0], 7);
+      setActiveView__appZstate_u835(appState_603979829[0], 7);
       (refreshExtensions__appZextension95bridge_u69(appState_603979829[0]));
       break;
     case "settings":
@@ -25186,7 +25185,7 @@ function runWorkspaceCommand__agentic70rontend_u54(action_p0) {
       workspaceHelpPreviousView_603979843[0] = appState_603979829[0].activeView;
       }
       
-      setActiveView__appZstate_u833(appState_603979829[0], 16);
+      setActiveView__appZstate_u835(appState_603979829[0], 16);
       break;
     case "inspector":
       appState_603979829[0].inspectorOpen = !(appState_603979829[0].inspectorOpen);
@@ -25200,7 +25199,7 @@ function runWorkspaceCommand__agentic70rontend_u54(action_p0) {
       (refreshSystemStatus__appZbackend95bridge_u572(appState_603979829[0]));
       break;
     case "compose":
-      setActiveView__appZstate_u833(appState_603979829[0], 0);
+      setActiveView__appZstate_u835(appState_603979829[0], 0);
       queueWorkspaceFocus__agentic70rontend_u107([109,101,115,115,97,103,101,73,110,112,117,116]);
       break;
     default: 
@@ -25221,7 +25220,7 @@ function HEX3Aanonymous__componentsZsidebar_u285(event_p0, node_p1) {
 
 function HEX3Aanonymous__componentsZsidebar_u65(event_p0, node_p1) {
     this.state0.dashboardsOpen = false;
-    setActiveView__appZstate_u833(this.state0, this.target1);
+    setActiveView__appZstate_u835(this.state0, this.target1);
     if (contains__appZoperations95bridge_u133(new Uint8Array([8, 7]), this.target1)) {
     (refreshExtensions__appZextension95bridge_u69(this.state0));
     }
@@ -28446,7 +28445,7 @@ async function updateChat__apiZauth95client_u945(chatId_p0, patch_p1, csrfToken_
     raiseException(apiError__apiZauth95client_u179(HEX24__systemZdollars_u14(response_2298479562.status), response_2298479562.body), "ValueError");
     }
     
-    result_2298479542 = validateChatUpdate__appZchat95list_u187(decodeJson__apiZhttp95call_u207(response_2298479562.body), chatId_p0, patch_p1);
+    result_2298479542 = validateChatUpdate__appZchat95list_u187(decodeJson__apiZhttp95call_u233(response_2298479562.body), chatId_p0, patch_p1);
     break BeforeRet;
   };
 
@@ -28527,7 +28526,7 @@ async function changeChatMetadata__appZchat95bridge_u111(state_p0, chatId_p1, pa
     state_p0.chatRenameDraft = nimCopy(null, [], NTI33554449);
     }
     
-    showToast__appZstate_u828(state_p0, [67,104,97,116,32,117,112,100,97,116,101,100,46]);
+    showToast__appZstate_u830(state_p0, [67,104,97,116,32,117,112,100,97,116,101,100,46]);
 --excHandler;
 } catch (EXCEPTION) {
  var prevJSError = lastJSError;
@@ -28638,14 +28637,14 @@ async function deleteChatApplication__appZauth95bridge_u494(state_p0, chatId_p1)
     }
     
     if (((eqStrings(chatId_p1, state_p0.currentChatId) && state_p0.run.active) && contains__stdZenumutils_u50([[115,117,98,109,105,116,116,105,110,103], [114,101,115,116,111,114,105,110,103], [112,101,110,100,105,110,103], [112,114,111,99,101,115,115,105,110,103], [119,97,105,116,105,110,103,95,97,112,112,114,111,118,97,108], [97,112,112,114,111,118,105,110,103], [114,101,106,101,99,116,105,110,103]], state_p0.run.status))) {
-    showToast__appZstate_u828(state_p0, [70,105,110,105,115,104,32,116,104,101,32,99,117,114,114,101,110,116,32,106,111,98,32,98,101,102,111,114,101,32,100,101,108,101,116,105,110,103,32,116,104,105,115,32,99,104,97,116,46]);
+    showToast__appZstate_u830(state_p0, [70,105,110,105,115,104,32,116,104,101,32,99,117,114,114,101,110,116,32,106,111,98,32,98,101,102,111,114,101,32,100,101,108,101,116,105,110,103,32,116,104,105,115,32,99,104,97,116,46]);
     redraw__pkgZkaraxZkarax_u1562(kxi__);
     result_2264924658 = undefined;
     break BeforeRet;
     }
     
     if ((0 < (state_p0.chatActionId).length)) {
-    showToast__appZstate_u828(state_p0, [87,97,105,116,32,102,111,114,32,116,104,101,32,99,117,114,114,101,110,116,32,99,104,97,116,32,99,104,97,110,103,101,32,116,111,32,102,105,110,105,115,104,46]);
+    showToast__appZstate_u830(state_p0, [87,97,105,116,32,102,111,114,32,116,104,101,32,99,117,114,114,101,110,116,32,99,104,97,116,32,99,104,97,110,103,101,32,116,111,32,102,105,110,105,115,104,46]);
     redraw__pkgZkaraxZkarax_u1562(kxi__);
     result_2264924658 = undefined;
     break BeforeRet;
@@ -28705,7 +28704,7 @@ async function deleteChatApplication__appZauth95bridge_u494(state_p0, chatId_p1)
     
     }
     
-    showToast__appZstate_u828(state_p0, [67,104,97,116,32,100,101,108,101,116,101,100,46]);
+    showToast__appZstate_u830(state_p0, [67,104,97,116,32,100,101,108,101,116,101,100,46]);
 --excHandler;
 } catch (EXCEPTION) {
  var prevJSError = lastJSError;
@@ -28715,10 +28714,10 @@ async function deleteChatApplication__appZauth95bridge_u494(state_p0, chatId_p1)
     var error_2264924710 = getCurrentException();
     if (matchesAccount__appZrequest95context_u42(state_p0, context_2264924670)) {
     if (contains__pureZstrutils_u1879(error_2264924710.message, [99,104,97,116,95,104,97,115,95,114,117,110,110,105,110,103,95,106,111,98])) {
-    showToast__appZstate_u828(state_p0, makeNimstrLit("This chat still has a request in progress. Delete it once that finishes."));
+    showToast__appZstate_u830(state_p0, makeNimstrLit("This chat still has a request in progress. Delete it once that finishes."));
     }
     else {
-    showToast__appZstate_u828(state_p0, [67,111,117,108,100,32,110,111,116,32,100,101,108,101,116,101,32,116,104,105,115,32,99,104,97,116,32,114,105,103,104,116,32,110,111,119,46]);
+    showToast__appZstate_u830(state_p0, [67,111,117,108,100,32,110,111,116,32,100,101,108,101,116,101,32,116,104,105,115,32,99,104,97,116,32,114,105,103,104,116,32,110,111,119,46]);
     }
     
     }
@@ -30857,7 +30856,7 @@ function runStatusLabel__agentic70rontend_u397(status_p0) {
 
 }
 
-function toggleHeaderMenu__appZstate_u841(state_p0) {
+function toggleHeaderMenu__appZstate_u843(state_p0) {
     state_p0.headerMenuOpen = !(state_p0.headerMenuOpen);
 
   
@@ -30973,7 +30972,7 @@ function exportChat__componentsZanswer95actions_u1954(title_p0, messages_p1) {
   
 }
 
-function toggleInspector__appZstate_u839(state_p0) {
+function toggleInspector__appZstate_u841(state_p0) {
     state_p0.inspectorOpen = !(state_p0.inspectorOpen);
     state_p0.headerMenuOpen = false;
 
@@ -31520,7 +31519,7 @@ async function logoutApplication__appZauth95bridge_u422(state_p0) {
     state_p0.auth.loading = false;
     if ((outcome_2264924594 == 2)) {
     state_p0.auth.error = nimCopy(null, makeNimstrLit("Sign-out was not confirmed by the server, so this session may still be active. Check the connection and sign out again."), NTI33554449);
-    showToast__appZstate_u828(state_p0, state_p0.auth.error);
+    showToast__appZstate_u830(state_p0, state_p0.auth.error);
     redraw__pkgZkaraxZkarax_u1562(kxi__);
     result_2264924585 = undefined;
     break BeforeRet;
@@ -31585,7 +31584,7 @@ function HEX3Aanonymous__agentic70rontend_u423(event_p0, node_p1) {
     var Temporary5;
 
 function HEX3Aanonymous__agentic70rontend_u426(event_p0, node_p1) {
-    toggleInspector__appZstate_u839(appState_603979829[0]);
+    toggleInspector__appZstate_u841(appState_603979829[0]);
 
   
 }
@@ -33557,21 +33556,21 @@ function parseRevealed__appZcredential95handover_u79(data_p0) {
   return result_2600468561;
 
 }
-async function revealTemporaryCredential__apiZclient_u1064(jobId_p0, credentialId_p1, password_p2, csrfToken_p3) {
-  var result_2533360687 = null;
+async function revealTemporaryCredential__apiZclient_u1066(jobId_p0, credentialId_p1, password_p2, csrfToken_p3) {
+  var result_2533360689 = null;
 
-    var headers_2533360697 = new Headers();
-    headers_2533360697.set("Content-Type", "application/json");
-    headers_2533360697.set("X-CSRF-Token", toJSStr(csrfToken_p3));
-    var options_2533360698 = newfetchOptions__stdZjsfetch_u115(2, toJSStr(HEX24__pureZjson_u4507(revealPayload__appZcredential95handover_u11(password_p2))), 0, 0, 0, 1, false, 0, "client", "", headers_2533360697);
-    var response_2533360703 = (await sendRequest__apiZhttp95call_u56((frontendConfig_2382364720.backendBaseUrl).concat(revealPath__appZcredential95handover_u6(jobId_p0, credentialId_p1)), options_2533360698));
-    if (!(response_2533360703.ok)) {
-    raiseException(publicApiError__apiZclient_u66(HEX24__systemZdollars_u14(response_2533360703.status), response_2533360703.body), "ValueError");
+    var headers_2533360699 = new Headers();
+    headers_2533360699.set("Content-Type", "application/json");
+    headers_2533360699.set("X-CSRF-Token", toJSStr(csrfToken_p3));
+    var options_2533360700 = newfetchOptions__stdZjsfetch_u115(2, toJSStr(HEX24__pureZjson_u4507(revealPayload__appZcredential95handover_u11(password_p2))), 0, 0, 0, 1, false, 0, "client", "", headers_2533360699);
+    var response_2533360705 = (await sendRequest__apiZhttp95call_u56((frontendConfig_2382364720.backendBaseUrl).concat(revealPath__appZcredential95handover_u6(jobId_p0, credentialId_p1)), options_2533360700));
+    if (!(response_2533360705.ok)) {
+    raiseException(publicApiError__apiZclient_u67(HEX24__systemZdollars_u14(response_2533360705.status), response_2533360705.body), "ValueError");
     }
     
-    result_2533360687 = parseRevealed__appZcredential95handover_u79(decodeJson__apiZhttp95call_u207(response_2533360703.body));
+    result_2533360689 = parseRevealed__appZcredential95handover_u79(decodeJson__apiZhttp95call_u233(response_2533360705.body));
 
-  return result_2533360687;
+  return result_2533360689;
 
 }
 
@@ -33624,7 +33623,7 @@ async function reveal__componentsZcredential95reveal_u108(state_p0, key_p1, jobI
     redraw__pkgZkaraxZkarax_u1562(kxi__);
 ++excHandler;
     try {
-    var revealed_3690989013 = (await revealTemporaryCredential__apiZclient_u1064(jobId_p2, credentialId_p3, draft_3690988011.password, state_p0.auth.csrfToken));
+    var revealed_3690989013 = (await revealTemporaryCredential__apiZclient_u1066(jobId_p2, credentialId_p3, draft_3690988011.password, state_p0.auth.csrfToken));
     HEX5BHEX5DHEX3D__componentsZcredential95reveal_u528(drafts_3690987621[0], key_p1, {open: true, revealed: nimCopy(null, revealed_3690989013.password, NTI33554449), subject: nimCopy(null, revealed_3690989013.subject, NTI33554449), busy: false, password: [], error: [], notice: []});
 --excHandler;
 } catch (EXCEPTION) {
@@ -33916,7 +33915,7 @@ function extensionErrorMessage__apiZextensions_u9(body_p0, status_p1) {
   BeforeRet: {
 ++excHandler;
     try {
-    var parsed_2667577357 = decodeJson__apiZhttp95call_u207(body_p0);
+    var parsed_2667577357 = decodeJson__apiZhttp95call_u233(body_p0);
     if (((parsed_2667577357.kind == 5) && hasKey__pureZjson_u3232(parsed_2667577357, [100,101,116,97,105,108]))) {
     var detail_2667577362 = HEX5BHEX5D__pureZjson_u3119(parsed_2667577357, [100,101,116,97,105,108]);
     if ((detail_2667577362.kind == 5)) {
@@ -33994,7 +33993,7 @@ async function extensionRequest__apiZextensions_u44(action_p0, payload_p1, csrf_
     raiseException(error_2667577428, "ExtensionRefused");
     }
     
-    result_2667577393 = decodeJson__apiZhttp95call_u207(response_2667577425.body);
+    result_2667577393 = decodeJson__apiZhttp95call_u233(response_2667577425.body);
     break BeforeRet;
   };
 
@@ -34336,24 +34335,24 @@ function feedbackPath__appZjob95feedback_u7(jobId_p0) {
   return result_2583691273;
 
 }
-async function sendJobFeedback__apiZclient_u1041(jobId_p0, identity_p1, note_p2, correction_p3, csrfToken_p4) {
-  var result_2533360664 = null;
+async function sendJobFeedback__apiZclient_u1043(jobId_p0, identity_p1, note_p2, correction_p3, csrfToken_p4) {
+  var result_2533360666 = null;
 
   BeforeRet: {
-    var headers_2533360670 = new Headers();
-    headers_2533360670.set("Content-Type", "application/json");
-    headers_2533360670.set("X-CSRF-Token", toJSStr(csrfToken_p4));
-    var options_2533360671 = newfetchOptions__stdZjsfetch_u115(2, toJSStr(HEX24__pureZjson_u4507(feedbackPayload__appZjob95feedback_u11(identity_p1, note_p2, correction_p3))), 0, 0, 0, 1, false, 0, "client", "", headers_2533360670);
-    var response_2533360676 = (await sendRequest__apiZhttp95call_u56((frontendConfig_2382364720.backendBaseUrl).concat(feedbackPath__appZjob95feedback_u7(jobId_p0)), options_2533360671));
-    if (!(response_2533360676.ok)) {
-    raiseException(publicApiError__apiZclient_u66(HEX24__systemZdollars_u14(response_2533360676.status), response_2533360676.body), "ValueError");
+    var headers_2533360672 = new Headers();
+    headers_2533360672.set("Content-Type", "application/json");
+    headers_2533360672.set("X-CSRF-Token", toJSStr(csrfToken_p4));
+    var options_2533360673 = newfetchOptions__stdZjsfetch_u115(2, toJSStr(HEX24__pureZjson_u4507(feedbackPayload__appZjob95feedback_u11(identity_p1, note_p2, correction_p3))), 0, 0, 0, 1, false, 0, "client", "", headers_2533360672);
+    var response_2533360678 = (await sendRequest__apiZhttp95call_u56((frontendConfig_2382364720.backendBaseUrl).concat(feedbackPath__appZjob95feedback_u7(jobId_p0)), options_2533360673));
+    if (!(response_2533360678.ok)) {
+    raiseException(publicApiError__apiZclient_u67(HEX24__systemZdollars_u14(response_2533360678.status), response_2533360678.body), "ValueError");
     }
     
-    result_2533360664 = undefined;
+    result_2533360666 = undefined;
     break BeforeRet;
   };
 
-  return result_2533360664;
+  return result_2533360666;
 
 }
 async function sendDraft__componentsZmessage95feedback_u116(state_p0, jobId_p1) {
@@ -34376,7 +34375,7 @@ async function sendDraft__componentsZmessage95feedback_u116(state_p0, jobId_p1) 
     redraw__pkgZkaraxZkarax_u1562(kxi__);
 ++excHandler;
     try {
-    (await sendJobFeedback__apiZclient_u1041(jobId_p1, draft_3674210801.identity, draft_3674210801.note, draft_3674210801.correction, state_p0.auth.csrfToken));
+    (await sendJobFeedback__apiZclient_u1043(jobId_p1, draft_3674210801.identity, draft_3674210801.note, draft_3674210801.correction, state_p0.auth.csrfToken));
     HEX5BHEX5DHEX3D__componentsZmessage95feedback_u534(drafts_3674210406[0], jobId_p1, {saved: true, open: false, sending: false, identity: [], note: [], correction: [], error: []});
 --excHandler;
 } catch (EXCEPTION) {
@@ -34853,22 +34852,22 @@ function decisionPath__appZjob95decision_u16(jobId_p0, decision_p1) {
   return result_2550136851;
 
 }
-async function decideJob__apiZclient_u985(jobId_p0, csrfToken_p1, decision_p2, approvalId_p3, confirmName_p4) {
-  var result_2533360608 = null;
+async function decideJob__apiZclient_u987(jobId_p0, csrfToken_p1, decision_p2, approvalId_p3, confirmName_p4) {
+  var result_2533360610 = null;
 
-    var headers_2533360618 = new Headers();
-    headers_2533360618.set("Content-Type", "application/json");
-    headers_2533360618.set("X-CSRF-Token", toJSStr(csrfToken_p1));
-    var options_2533360619 = newfetchOptions__stdZjsfetch_u115(2, toJSStr(HEX24__pureZjson_u4507(decisionPayload__appZjob95decision_u46(approvalId_p3, confirmName_p4))), 0, 0, 0, 1, false, 0, "client", "", headers_2533360618);
-    var response_2533360624 = (await sendRequest__apiZhttp95call_u56((frontendConfig_2382364720.backendBaseUrl).concat(decisionPath__appZjob95decision_u16(jobId_p0, decision_p2)), options_2533360619));
-    if (!(response_2533360624.ok)) {
-    raiseException(publicApiError__apiZclient_u66(HEX24__systemZdollars_u14(response_2533360624.status), response_2533360624.body), "ValueError");
+    var headers_2533360620 = new Headers();
+    headers_2533360620.set("Content-Type", "application/json");
+    headers_2533360620.set("X-CSRF-Token", toJSStr(csrfToken_p1));
+    var options_2533360621 = newfetchOptions__stdZjsfetch_u115(2, toJSStr(HEX24__pureZjson_u4507(decisionPayload__appZjob95decision_u46(approvalId_p3, confirmName_p4))), 0, 0, 0, 1, false, 0, "client", "", headers_2533360620);
+    var response_2533360626 = (await sendRequest__apiZhttp95call_u56((frontendConfig_2382364720.backendBaseUrl).concat(decisionPath__appZjob95decision_u16(jobId_p0, decision_p2)), options_2533360621));
+    if (!(response_2533360626.ok)) {
+    raiseException(publicApiError__apiZclient_u67(HEX24__systemZdollars_u14(response_2533360626.status), response_2533360626.body), "ValueError");
     }
     
-    var data_2533360625 = decodeJson__apiZhttp95call_u207(response_2533360624.body);
-    result_2533360608 = parseJobResponse__apiZclient_u306(data_2533360625);
+    var data_2533360627 = decodeJson__apiZhttp95call_u233(response_2533360626.body);
+    result_2533360610 = parseJobResponse__apiZclient_u307(data_2533360627);
 
-  return result_2533360608;
+  return result_2533360610;
 
 }
 
@@ -34888,7 +34887,7 @@ async function decidePendingJob__appZbackend95bridge_u400(state_p0, decision_p1)
 
   BeforeRet: {
     if ((!(canDecideJob__appZjob95decision_u67(state_p0)) || ((decision_p1 == 0) && !(canApproveJob__appZjob95decision_u70(state_p0, state_p0.run.confirmTyped))))) {
-    showToast__appZstate_u828(state_p0, makeNimstrLit("A saved action with reviewable details must be waiting for your decision."));
+    showToast__appZstate_u830(state_p0, makeNimstrLit("A saved action with reviewable details must be waiting for your decision."));
     redraw__pkgZkaraxZkarax_u1562(kxi__);
     result_2499805588 = undefined;
     break BeforeRet;
@@ -34910,7 +34909,7 @@ async function decidePendingJob__appZbackend95bridge_u400(state_p0, decision_p1)
     var eventKind_2499805608 = nimCopy(null, Temporary1, NTI33554449);
     state_p0.run.status = nimCopy(null, decisionStatus__appZjob95decision_u26(decision_p1), NTI33554449);
     state_p0.run.decisionError = nimCopy(null, [], NTI33554449);
-    addRunEvent__appZstate_u849(state_p0, eventKind_2499805608, [83,117,98,109,105,116,116,105,110,103,32,121,111,117,114,32,101,120,112,108,105,99,105,116,32,97,99,116,105,111,110,32,100,101,99,105,115,105,111,110,32,116,111,32,80,104,111,101,110,105,120,46]);
+    addRunEvent__appZstate_u851(state_p0, eventKind_2499805608, [83,117,98,109,105,116,116,105,110,103,32,121,111,117,114,32,101,120,112,108,105,99,105,116,32,97,99,116,105,111,110,32,100,101,99,105,115,105,111,110,32,116,111,32,80,104,111,101,110,105,120,46]);
     redraw__pkgZkaraxZkarax_u1562(kxi__);
 ++excHandler;
     try {
@@ -34922,7 +34921,7 @@ async function decidePendingJob__appZbackend95bridge_u400(state_p0, decision_p1)
     }
     
     var confirmName_2499805613 = nimCopy(null, Temporary3, NTI33554449);
-    var job_2499805618 = (await decideJob__apiZclient_u985(context_2499805598.jobId, state_p0.auth.csrfToken, decision_p1, context_2499805598.approvalId, confirmName_2499805613));
+    var job_2499805618 = (await decideJob__apiZclient_u987(context_2499805598.jobId, state_p0.auth.csrfToken, decision_p1, context_2499805598.approvalId, confirmName_2499805613));
     if (!(matchesDecisionContext__appZjob95decision_u96(state_p0, context_2499805598))) {
     result_2499805588 = undefined;
     break BeforeRet;
@@ -34953,12 +34952,12 @@ async function decidePendingJob__appZbackend95bridge_u400(state_p0, decision_p1)
     case "pending":
     case "processing":
     case "approving":
-      addRunEvent__appZstate_u849(state_p0, eventKind_2499805608, [84,104,101,32,98,97,99,107,101,110,100,32,97,99,99,101,112,116,101,100,32,116,104,101,32,100,101,99,105,115,105,111,110,59,32,111,98,115,101,114,118,105,110,103,32,105,116,115,32,100,117,114,97,98,108,101,32,114,101,115,117,108,116,46]);
+      addRunEvent__appZstate_u851(state_p0, eventKind_2499805608, [84,104,101,32,98,97,99,107,101,110,100,32,97,99,99,101,112,116,101,100,32,116,104,101,32,100,101,99,105,115,105,111,110,59,32,111,98,115,101,114,118,105,110,103,32,105,116,115,32,100,117,114,97,98,108,101,32,114,101,115,117,108,116,46]);
       redraw__pkgZkaraxZkarax_u1562(kxi__);
       (await pollBackendJob__appZbackend95bridge_u104(state_p0, context_2499805598.jobId, false, true));
       break;
     default: 
-      showToast__appZstate_u828(state_p0, makeNimstrLit("The saved decision state changed. Reload this chat to check its result."));
+      showToast__appZstate_u830(state_p0, makeNimstrLit("The saved decision state changed. Reload this chat to check its result."));
       break;
     }
 --excHandler;
@@ -34974,8 +34973,8 @@ async function decidePendingJob__appZbackend95bridge_u400(state_p0, decision_p1)
     
     state_p0.run.status = nimCopy(null, decisionStatus__appZjob95decision_u26(decision_p1), NTI33554449);
     state_p0.run.decisionError = nimCopy(null, makeNimstrLit("The decision response was interrupted. Reload this chat to check the saved outcome before trying again."), NTI33554449);
-    addRunEvent__appZstate_u849(state_p0, [99,111,110,110,101,99,116,105,111,110], state_p0.run.decisionError);
-    showToast__appZstate_u828(state_p0, state_p0.run.decisionError);
+    addRunEvent__appZstate_u851(state_p0, [99,111,110,110,101,99,116,105,111,110], state_p0.run.decisionError);
+    showToast__appZstate_u830(state_p0, state_p0.run.decisionError);
     }
     else {
     	reraiseException();
@@ -35302,21 +35301,21 @@ function cancelPath__appZjob95decision_u33(jobId_p0) {
   return result_2550136867;
 
 }
-async function cancelJob__apiZclient_u1016(jobId_p0, csrfToken_p1) {
-  var result_2533360636 = null;
+async function cancelJob__apiZclient_u1018(jobId_p0, csrfToken_p1) {
+  var result_2533360638 = null;
 
-    var headers_2533360646 = new Headers();
-    headers_2533360646.set("Content-Type", "application/json");
-    headers_2533360646.set("X-CSRF-Token", toJSStr(csrfToken_p1));
-    var options_2533360647 = newfetchOptions__stdZjsfetch_u115(2, "{}", 0, 0, 0, 1, false, 0, "client", "", headers_2533360646);
-    var response_2533360652 = (await sendRequest__apiZhttp95call_u56((frontendConfig_2382364720.backendBaseUrl).concat(cancelPath__appZjob95decision_u33(jobId_p0)), options_2533360647));
-    if (!(response_2533360652.ok)) {
-    raiseException(publicApiError__apiZclient_u66(HEX24__systemZdollars_u14(response_2533360652.status), response_2533360652.body), "ValueError");
+    var headers_2533360648 = new Headers();
+    headers_2533360648.set("Content-Type", "application/json");
+    headers_2533360648.set("X-CSRF-Token", toJSStr(csrfToken_p1));
+    var options_2533360649 = newfetchOptions__stdZjsfetch_u115(2, "{}", 0, 0, 0, 1, false, 0, "client", "", headers_2533360648);
+    var response_2533360654 = (await sendRequest__apiZhttp95call_u56((frontendConfig_2382364720.backendBaseUrl).concat(cancelPath__appZjob95decision_u33(jobId_p0)), options_2533360649));
+    if (!(response_2533360654.ok)) {
+    raiseException(publicApiError__apiZclient_u67(HEX24__systemZdollars_u14(response_2533360654.status), response_2533360654.body), "ValueError");
     }
     
-    result_2533360636 = parseJobResponse__apiZclient_u306(decodeJson__apiZhttp95call_u207(response_2533360652.body));
+    result_2533360638 = parseJobResponse__apiZclient_u307(decodeJson__apiZhttp95call_u233(response_2533360654.body));
 
-  return result_2533360636;
+  return result_2533360638;
 
 }
 async function cancelRunningJob__appZbackend95bridge_u473(state_p0) {
@@ -35334,11 +35333,11 @@ async function cancelRunningJob__appZbackend95bridge_u473(state_p0) {
     state_p0.run.progressStage = nimCopy(null, [], NTI33554449);
     state_p0.run.progressAgent = nimCopy(null, [], NTI33554449);
     state_p0.run.answerPreview = nimCopy(null, [], NTI33554449);
-    addRunEvent__appZstate_u849(state_p0, [99,97,110,99,101,108], [65,115,107,105,110,103,32,80,104,111,101,110,105,120,32,116,111,32,115,116,111,112,32,116,104,105,115,32,114,101,113,117,101,115,116,46]);
+    addRunEvent__appZstate_u851(state_p0, [99,97,110,99,101,108], [65,115,107,105,110,103,32,80,104,111,101,110,105,120,32,116,111,32,115,116,111,112,32,116,104,105,115,32,114,101,113,117,101,115,116,46]);
     redraw__pkgZkaraxZkarax_u1562(kxi__);
 ++excHandler;
     try {
-    var job_2499805676 = (await cancelJob__apiZclient_u1016(jobId_2499805666, state_p0.auth.csrfToken));
+    var job_2499805676 = (await cancelJob__apiZclient_u1018(jobId_2499805666, state_p0.auth.csrfToken));
     if (!(eqStrings(state_p0.run.jobId, jobId_2499805666))) {
     result_2499805660 = undefined;
     break BeforeRet;
@@ -35366,14 +35365,14 @@ async function cancelRunningJob__appZbackend95bridge_u473(state_p0) {
     
     (pollBackendJob__appZbackend95bridge_u104(state_p0, jobId_2499805666, false, true));
     if (contains__pureZstrutils_u1879(error_2499805681.message, [106,111,98,95,119,97,105,116,105,110,103,95,97,112,112,114,111,118,97,108])) {
-    showToast__appZstate_u828(state_p0, makeNimstrLit("This request is waiting for your approval. Approve or reject it instead."));
+    showToast__appZstate_u830(state_p0, makeNimstrLit("This request is waiting for your approval. Approve or reject it instead."));
     }
     else {
     if (contains__pureZstrutils_u1879(error_2499805681.message, [106,111,98,95,97,108,114,101,97,100,121,95,102,105,110,105,115,104,101,100])) {
-    showToast__appZstate_u828(state_p0, [84,104,105,115,32,114,101,113,117,101,115,116,32,104,97,100,32,97,108,114,101,97,100,121,32,102,105,110,105,115,104,101,100,46]);
+    showToast__appZstate_u830(state_p0, [84,104,105,115,32,114,101,113,117,101,115,116,32,104,97,100,32,97,108,114,101,97,100,121,32,102,105,110,105,115,104,101,100,46]);
     }
     else {
-    showToast__appZstate_u828(state_p0, makeNimstrLit("The request could not be stopped. Check its status before trying again."));
+    showToast__appZstate_u830(state_p0, makeNimstrLit("The request could not be stopped. Check its status before trying again."));
     }
     }
     }
@@ -35583,7 +35582,7 @@ function HEX3Aanonymous__agentic70rontend_u312(event_p0, node_p1) {
 
 }
 
-function setSearchDraft__appZstate_u846(state_p0, value_p1) {
+function setSearchDraft__appZstate_u848(state_p0, value_p1) {
     state_p0.searchDraft = nimCopy(null, value_p1, NTI33554449);
 
   
@@ -35608,7 +35607,7 @@ async function searchChats__apiZauth95client_u749(query_p0) {
     raiseException(apiError__apiZauth95client_u179(HEX24__systemZdollars_u14(response_2298479360.status), response_2298479360.body), "ValueError");
     }
     
-    var data_2298479361 = decodeJson__apiZhttp95call_u207(response_2298479360.body);
+    var data_2298479361 = decodeJson__apiZhttp95call_u233(response_2298479360.body);
     if (((!((data_2298479361.kind == 5)) || !(hasKey__pureZjson_u3232(data_2298479361, [114,101,115,117,108,116,115]))) || !((HEX5BHEX5D__pureZjson_u3119(data_2298479361, [114,101,115,117,108,116,115]).kind == 6)))) {
     raiseException({message: [66,97,99,107,101,110,100,32,99,104,97,116,32,115,101,97,114,99,104,32,114,101,115,112,111,110,115,101,32,105,115,32,105,110,118,97,108,105,100,46], parent: null, m_type: NTI134217746, name: null, trace: [], up: null}, "ValueError");
     }
@@ -35950,7 +35949,7 @@ function renderSearchView__agentic70rontend_u154() {
     var Temporary4;
 
 function HEX3Aanonymous__agentic70rontend_u183(event_p0, node_p1) {
-    setSearchDraft__appZstate_u846(appState_603979829[0], cstrToNimstr(value__pkgZkaraxZvdom_u474(node_p1)));
+    setSearchDraft__appZstate_u848(appState_603979829[0], cstrToNimstr(value__pkgZkaraxZvdom_u474(node_p1)));
     scheduleChatSearch__componentsZchat95search_u42(cstrToNimstr(value__pkgZkaraxZvdom_u474(node_p1)));
     redraw__pkgZkaraxZkarax_u1562(kxi__);
 
@@ -35959,7 +35958,7 @@ function HEX3Aanonymous__agentic70rontend_u183(event_p0, node_p1) {
     var Temporary5;
 
 function HEX3Aanonymous__agentic70rontend_u186(event_p0, node_p1) {
-    setSearchDraft__appZstate_u846(appState_603979829[0], []);
+    setSearchDraft__appZstate_u848(appState_603979829[0], []);
     scheduleChatSearch__componentsZchat95search_u42([]);
     redraw__pkgZkaraxZkarax_u1562(kxi__);
 
@@ -35968,7 +35967,7 @@ function HEX3Aanonymous__agentic70rontend_u186(event_p0, node_p1) {
     var Temporary6;
 
 function HEX3Aanonymous__agentic70rontend_u189(chatId_p0) {
-    setActiveView__appZstate_u833(appState_603979829[0], 0);
+    setActiveView__appZstate_u835(appState_603979829[0], 0);
     (selectChat__appZauth95bridge_u568(appState_603979829[0], chatId_p0));
 
   
@@ -36759,7 +36758,7 @@ async function proposeProxmoxAction__apiZproxmox95requests_u108(csrfToken_p0, no
     raiseException(refusal__apiZproxmox95requests_u11(reply_2902458509, [84,104,101,32,97,99,116,105,111,110,32,99,111,117,108,100,32,110,111,116,32,98,101,32,112,114,101,112,97,114,101,100,46]), "ValueError");
     }
     
-    var proposed_2902458510 = parseProxmoxAction__appZproxmox95actions_u386(decodeJson__apiZhttp95call_u207(reply_2902458509.body));
+    var proposed_2902458510 = parseProxmoxAction__appZproxmox95actions_u386(decodeJson__apiZhttp95call_u233(reply_2902458509.body));
     if (((!(eqStrings(proposed_2902458510.node, node_p1)) || !((proposed_2902458510.vmid == vmid_p2))) || !(eqStrings(proposed_2902458510.action, action_p3)))) {
     raiseException({message: [84,104,101,32,112,114,101,112,97,114,101,100,32,97,99,116,105,111,110,32,100,105,100,32,110,111,116,32,109,97,116,99,104,32,116,104,101,32,99,104,111,115,101,110,32,103,117,101,115,116,46], parent: null, m_type: NTI134217746, name: null, trace: [], up: null}, "ValueError");
     }
@@ -36957,7 +36956,7 @@ function HEX3Aanonymous__componentsZoperations_u242(event_p0, node_p1) {
   
 }
 
-function setComposerDraft__appZstate_u843(state_p0, value_p1) {
+function setComposerDraft__appZstate_u845(state_p0, value_p1) {
     state_p0.composerDraft = nimCopy(null, value_p1, NTI33554449);
 
   
@@ -36973,9 +36972,9 @@ function proxmoxAskText__appZproxmox95actions_u968(node_p0, vmid_p1) {
 }
 
 function askAboutGuest__appZoperations95bridge_u311(state_p0, guest_p1) {
-    setComposerDraft__appZstate_u843(state_p0, proxmoxAskText__appZproxmox95actions_u968(guest_p1.node, guest_p1.vmid));
+    setComposerDraft__appZstate_u845(state_p0, proxmoxAskText__appZproxmox95actions_u968(guest_p1.node, guest_p1.vmid));
     stopProxmoxRefresh__appZoperations95bridge_u215();
-    setActiveView__appZstate_u833(state_p0, 0);
+    setActiveView__appZstate_u835(state_p0, 0);
     pendingProxmoxFocus_2868903973[0] = nimCopy(null, [109,101,115,115,97,103,101,73,110,112,117,116], NTI33554449);
     redraw__pkgZkaraxZkarax_u1562(kxi__);
 
@@ -39125,7 +39124,7 @@ async function decideProxmoxAction__apiZproxmox95requests_u204(csrfToken_p0, act
     raiseException(refusal__apiZproxmox95requests_u11(reply_2902458594, [84,104,101,32,100,101,99,105,115,105,111,110,32,119,97,115,32,110,111,116,32,114,101,99,111,114,100,101,100,46]), "ValueError");
     }
     
-    var decided_2902458595 = parseProxmoxAction__appZproxmox95actions_u386(decodeJson__apiZhttp95call_u207(reply_2902458594.body));
+    var decided_2902458595 = parseProxmoxAction__appZproxmox95actions_u386(decodeJson__apiZhttp95call_u233(reply_2902458594.body));
     if (!(eqStrings(decided_2902458595.actionId, actionId_p1))) {
     raiseException({message: [84,104,101,32,100,101,99,105,115,105,111,110,32,97,110,115,119,101,114,32,110,97,109,101,100,32,97,110,111,116,104,101,114,32,97,99,116,105,111,110,46], parent: null, m_type: NTI134217746, name: null, trace: [], up: null}, "ValueError");
     }
@@ -40462,7 +40461,7 @@ async function proposeProxmoxNewGuest__apiZproxmox95requests_u166(csrfToken_p0, 
     raiseException(refusal__apiZproxmox95requests_u11(reply_2902458556, [84,104,101,32,110,101,119,32,103,117,101,115,116,32,99,111,117,108,100,32,110,111,116,32,98,101,32,112,114,101,112,97,114,101,100,46]), "ValueError");
     }
     
-    var proposed_2902458557 = parseProxmoxAction__appZproxmox95actions_u386(decodeJson__apiZhttp95call_u207(reply_2902458556.body));
+    var proposed_2902458557 = parseProxmoxAction__appZproxmox95actions_u386(decodeJson__apiZhttp95call_u233(reply_2902458556.body));
     if (contains__stdZenumutils_u50(nodeChanges_1744830506, action_p2)) {
     Temporary1 = (proposed_2902458557.vmid == 0);
     }
@@ -42091,7 +42090,7 @@ async function toggleRunGraph__appZwork95bridge_u143(state_p0, jobId_p1) {
     raiseException({message: [84,104,101,32,114,101,99,111,114,100,101,100,32,115,116,101,112,115,32,97,114,101,32,110,111,116,32,97,118,97,105,108,97,98,108,101,32,114,105,103,104,116,32,110,111,119,46], parent: null, m_type: NTI134217746, name: null, trace: [], up: null}, "ValueError");
     }
     
-    state_p0.runGraph = nimCopy(state_p0.runGraph, parseRunGraph__appZrun95graph_u1933(decodeJson__apiZhttp95call_u207(response_2969567397.body)), NTI1711276045);
+    state_p0.runGraph = nimCopy(state_p0.runGraph, parseRunGraph__appZrun95graph_u1933(decodeJson__apiZhttp95call_u233(response_2969567397.body)), NTI1711276045);
 --excHandler;
 } catch (EXCEPTION) {
  var prevJSError = lastJSError;
@@ -44304,7 +44303,7 @@ async function revokeSession__apiZauth95client_u1308(csrfToken_p0, sessionId_p1)
     raiseException(apiError__apiZauth95client_u179(HEX24__systemZdollars_u14(response_2298479915.status), response_2298479915.body), "ValueError");
     }
     
-    validateSessionRevocation__appZaccount95settings_u289(decodeJson__apiZhttp95call_u207(response_2298479915.body), sessionId_p1);
+    validateSessionRevocation__appZaccount95settings_u289(decodeJson__apiZhttp95call_u233(response_2298479915.body), sessionId_p1);
     result_2298479904 = undefined;
     break BeforeRet;
   };
@@ -44475,7 +44474,7 @@ async function revokeOtherSessions__apiZaccount95settings_u85(csrfToken_p0) {
     raiseException({message: ([83,101,115,115,105,111,110,32,114,101,118,111,99,97,116,105,111,110,32,119,97,115,32,110,111,116,32,99,111,110,102,105,114,109,101,100,32,40,72,84,84,80,32]).concat(HEX24__systemZdollars_u14(response_2852126819.status),[41,46,32,82,101,102,114,101,115,104,32,115,101,115,115,105,111,110,115,32,116,111,32,99,104,101,99,107,32,116,104,101,105,114,32,115,97,118,101,100,32,115,116,97,116,101,46]), parent: null, m_type: NTI134217746, name: null, trace: [], up: null}, "ValueError");
     }
     
-    result_2852126809 = parseOtherSessionRevocation__appZaccount95settings_u273(decodeJson__apiZhttp95call_u207(response_2852126819.body));
+    result_2852126809 = parseOtherSessionRevocation__appZaccount95settings_u273(decodeJson__apiZhttp95call_u233(response_2852126819.body));
     break BeforeRet;
   };
 
@@ -44737,13 +44736,17 @@ function renderServices__componentsZsettings_u468(state_p0) {
     Temporary1 = [78,111,116,32,99,104,101,99,107,101,100];
     }
     else {
-    if (system_3422552535.backendConnected) {
-    Temporary1 = [67,111,110,110,101,99,116,101,100];
-    }
-    else {
+    if (!(system_3422552535.backendConnected)) {
     Temporary1 = [85,110,97,118,97,105,108,97,98,108,101];
     }
-    }}
+    else {
+    if (system_3422552535.databaseDown) {
+    Temporary1 = [68,97,116,97,98,97,115,101,32,117,110,97,118,97,105,108,97,98,108,101];
+    }
+    else {
+    Temporary1 = [67,111,110,110,101,99,116,101,100];
+    }
+    }}}
     var backendLabel_3422552536 = nimCopy(null, Temporary1, NTI33554449);
     if (system_3422552535.checking) {
     Temporary2 = [67,104,101,99,107,105,110,103];
@@ -44781,7 +44784,7 @@ function renderServices__componentsZsettings_u468(state_p0) {
     var action_3422552542 = tmp_3422552538;
     var tmp_3422552543 = tree__pkgZkaraxZvdom_u969(44, []);
     tmp_3422552543.class = "settings-body settings-list system-list";
-    add__pkgZkaraxZvdom_u857(tmp_3422552543, serviceRow__componentsZsettings_u456([66,97,99,107,101,110,100], [83,105,103,110,45,105,110,44,32,99,104,97,116,115,44,32,116,97,115,107,115,32,97,110,100,32,97,112,112,114,111,118,97,108,115], backendLabel_3422552536, system_3422552535.backendConnected, system_3422552535.checked));
+    add__pkgZkaraxZvdom_u857(tmp_3422552543, serviceRow__componentsZsettings_u456([66,97,99,107,101,110,100], [83,105,103,110,45,105,110,44,32,99,104,97,116,115,44,32,116,97,115,107,115,32,97,110,100,32,97,112,112,114,111,118,97,108,115], backendLabel_3422552536, (system_3422552535.backendConnected && !(system_3422552535.databaseDown)), system_3422552535.checked));
     add__pkgZkaraxZvdom_u857(tmp_3422552543, serviceRow__componentsZsettings_u456([65,73,32,114,117,110,116,105,109,101], [65,110,115,119,101,114,115,32,97,110,100,32,97,112,112,114,111,118,101,100,32,97,99,116,105,111,110,115], aiLabel_3422552537, system_3422552535.aiReady, system_3422552535.checked));
     if ((0 < (system_3422552535.error).length)) {
     var tmp_3422552544 = tree__pkgZkaraxZvdom_u969(32, []);
@@ -47401,7 +47404,7 @@ function renderPersonal__componentsZconnections_u625(state_p0) {
 function browserOutcome__apiZextensions_u158(raw_p0) {
   var result_2667577504 = [];
 
-    var outcome_2667577505 = decodeJson__apiZhttp95call_u207(cstrToNimstr(raw_p0));
+    var outcome_2667577505 = decodeJson__apiZhttp95call_u233(cstrToNimstr(raw_p0));
     if (hasKey__pureZjson_u3232(outcome_2667577505, [101,114,114,111,114])) {
     raiseException({message: getStr__pureZjson_u241(HEX5BHEX5D__pureZjson_u3119(outcome_2667577505, [101,114,114,111,114]), []), parent: null, m_type: NTI134217746, name: null, trace: [], up: null}, "ValueError");
     }
@@ -47749,7 +47752,7 @@ function HEX3Aanonymous__componentsZconnections_u1140(event_p0, node_p1) {
 function browserJsonOutcome__apiZextensions_u163(raw_p0) {
   var result_2667577509 = null;
 
-    var outcome_2667577510 = decodeJson__apiZhttp95call_u207(cstrToNimstr(raw_p0));
+    var outcome_2667577510 = decodeJson__apiZhttp95call_u233(cstrToNimstr(raw_p0));
     if (hasKey__pureZjson_u3232(outcome_2667577510, [101,114,114,111,114])) {
     raiseException({message: getStr__pureZjson_u241(HEX5BHEX5D__pureZjson_u3119(outcome_2667577510, [101,114,114,111,114]), []), parent: null, m_type: NTI134217746, name: null, trace: [], up: null}, "ValueError");
     }
@@ -56487,7 +56490,7 @@ async function postAutomation__apiZautomation95board_u95(command_p0, payload_p1,
     raiseException(boardError__apiZautomation95board_u12(response_3120562291.body, response_3120562291.status), "AutomationBoardError");
     }
     
-    result_3120562276 = decodeJson__apiZhttp95call_u207(response_3120562291.body);
+    result_3120562276 = decodeJson__apiZhttp95call_u233(response_3120562291.body);
     break BeforeRet;
   };
 
@@ -57242,16 +57245,83 @@ async function postAutoWork__apiZauto95work_u95(path_p0, payload_p1, csrf_p2) {
     raiseException(autoWorkFailure__apiZauto95work_u12(response_3154116723.body, response_3154116723.status), "AutoWorkError");
     }
     
-    result_3154116708 = decodeJson__apiZhttp95call_u207(response_3154116723.body);
+    result_3154116708 = decodeJson__apiZhttp95call_u233(response_3154116723.body);
     break BeforeRet;
   };
 
   return result_3154116708;
 
 }
-async function sendQueueChange__appZauto95work95bridge_u56(state_p0, what_p1, path_p2, payload_p3) {
-    var Temporary2;
 
+function reasonLabel__appZauto95work_u136(reason_p0) {
+    var Temporary1;
+
+  var result_2063597706 = [];
+
+    switch (toJSStr(reason_p0)) {
+    case "":
+      Temporary1 = [];
+      break;
+    case "no_change_made":
+      Temporary1 = [74,97,110,117,115,32,111,110,108,121,32,114,101,97,100,59,32,116,104,101,32,114,101,113,117,101,115,116,101,100,32,99,104,97,110,103,101,32,100,105,100,32,110,111,116,32,104,97,112,112,101,110,46];
+      break;
+    case "no_action":
+      Temporary1 = [74,97,110,117,115,32,102,105,110,105,115,104,101,100,32,119,105,116,104,111,117,116,32,100,111,105,110,103,32,97,110,121,116,104,105,110,103,32,105,116,32,99,111,117,108,100,32,118,101,114,105,102,121,46];
+      break;
+    case "denied":
+      Temporary1 = [65,32,112,111,108,105,99,121,32,114,101,102,117,115,101,100,32,116,104,101,32,97,99,116,105,111,110,46];
+      break;
+    case "approval_rejected":
+      Temporary1 = [89,111,117,32,114,101,106,101,99,116,101,100,32,116,104,101,32,97,112,112,114,111,118,97,108,46];
+      break;
+    case "outcome_unknown":
+    case "ticket_comment_outcome_unknown":
+    case "ticket_completion_outcome_unknown":
+      Temporary1 = makeNimstrLit("The outcome could not be confirmed; check the ticket before retrying.");
+      break;
+    case "ticket_comment_failed":
+      Temporary1 = [84,104,101,32,114,101,115,117,108,116,32,99,111,109,109,101,110,116,32,99,111,117,108,100,32,110,111,116,32,98,101,32,112,111,115,116,101,100,46];
+      break;
+    case "ticket_transition_unavailable":
+      Temporary1 = [84,104,101,32,116,105,99,107,101,116,32,99,97,110,110,111,116,32,109,111,118,101,32,116,111,32,116,104,101,32,100,111,110,101,32,115,116,97,116,117,115,46];
+      break;
+    case "tickets_not_configured":
+      Temporary1 = [74,105,114,97,32,105,115,32,110,111,116,32,99,111,110,110,101,99,116,101,100,32,116,111,32,116,104,105,115,32,74,97,110,117,115,46];
+      break;
+    case "max_attempts_reached":
+      Temporary1 = [69,118,101,114,121,32,97,116,116,101,109,112,116,32,102,97,105,108,101,100,46];
+      break;
+    case "claim_expired":
+      Temporary1 = [65,32,100,105,115,112,97,116,99,104,32,119,97,115,32,108,111,115,116,32,97,110,100,32,105,115,32,113,117,101,117,101,100,32,97,103,97,105,110,46];
+      break;
+    default: 
+      Temporary1 = (nsuCapitalizeAscii(nsuReplaceStr(reason_p0, [95], [32]))).concat([46]);
+      break;
+    }
+    result_2063597706 = nimCopy(null, Temporary1, NTI33554449);
+
+  return result_2063597706;
+
+}
+
+function refusalLabel__appZauto95work_u139(code_p0, sentence_p1) {
+    var Temporary1;
+
+  var result_2063597710 = [];
+
+    if ((((sentence_p1).length == 0) || contains__stdZenumutils_u50([[116,105,99,107,101,116,95,99,111,109,112,108,101,116,105,111,110,95,111,117,116,99,111,109,101,95,117,110,107,110,111,119,110], [116,105,99,107,101,116,95,116,114,97,110,115,105,116,105,111,110,95,117,110,97,118,97,105,108,97,98,108,101], [116,105,99,107,101,116,115,95,110,111,116,95,99,111,110,102,105,103,117,114,101,100]], code_p0))) {
+    Temporary1 = reasonLabel__appZauto95work_u136(code_p0);
+    }
+    else {
+    Temporary1 = sentence_p1;
+    }
+    
+    result_2063597710 = nimCopy(null, Temporary1, NTI33554449);
+
+  return result_2063597710;
+
+}
+async function sendQueueChange__appZauto95work95bridge_u56(state_p0, what_p1, path_p2, payload_p3) {
   var result_3137339454 = null;
 
   BeforeRet: {
@@ -57292,15 +57362,8 @@ async function sendQueueChange__appZauto95work95bridge_u56(state_p0, what_p1, pa
     readBack_3137339462 = false;
     }
     else {
-    if (((contains__appZproxmox95actions_u733(HEX2EHEX2E__stdZstrbasics_u48(400, 499), exc_3137339467.status) && (0 < (exc_3137339467.code).length)) && !(eqStrings(exc_3137339467.code, [105,110,118,97,108,105,100,95,116,105,99,107,101,116,95,113,117,101,117,101,95,114,101,113,117,101,115,116])))) {
-    if ((0 < (exc_3137339467.message).length)) {
-    Temporary2 = exc_3137339467.message;
-    }
-    else {
-    Temporary2 = (nsuCapitalizeAscii(nsuReplaceStr(exc_3137339467.code, [95], [32]))).concat([46]);
-    }
-    
-    state_p0.autoWorkErrorText = nimCopy(null, Temporary2, NTI33554449);
+    if ((((0 < (exc_3137339467.code).length) && !(eqStrings(exc_3137339467.code, [105,110,118,97,108,105,100,95,116,105,99,107,101,116,95,113,117,101,117,101,95,114,101,113,117,101,115,116]))) && (contains__appZproxmox95actions_u733(HEX2EHEX2E__stdZstrbasics_u48(400, 499), exc_3137339467.status) || (0 < (exc_3137339467.message).length)))) {
+    state_p0.autoWorkErrorText = nimCopy(null, refusalLabel__appZauto95work_u139(exc_3137339467.code, exc_3137339467.message), NTI33554449);
     }
     else {
     if ((exc_3137339467.status == 422)) {
@@ -57564,10 +57627,10 @@ function stateLabel__appZauto95work_u133(state_p0) {
 
 }
 
-function sourceLabel__appZauto95work_u169(source_p0) {
+function sourceLabel__appZauto95work_u179(source_p0) {
     var Temporary1;
 
-  var result_2063597739 = [];
+  var result_2063597749 = [];
 
     if (eqStrings(source_p0, [108,97,98,101,108])) {
     Temporary1 = [102,114,111,109,32,105,116,115,32,106,97,110,117,115,32,108,97,98,101,108];
@@ -57576,66 +57639,18 @@ function sourceLabel__appZauto95work_u169(source_p0) {
     Temporary1 = [97,100,100,101,100,32,98,121,32,121,111,117];
     }
     
-    result_2063597739 = nimCopy(null, Temporary1, NTI33554449);
+    result_2063597749 = nimCopy(null, Temporary1, NTI33554449);
 
-  return result_2063597739;
-
-}
-
-function reasonLabel__appZauto95work_u136(reason_p0) {
-    var Temporary1;
-
-  var result_2063597706 = [];
-
-    switch (toJSStr(reason_p0)) {
-    case "":
-      Temporary1 = [];
-      break;
-    case "no_change_made":
-      Temporary1 = [74,97,110,117,115,32,111,110,108,121,32,114,101,97,100,59,32,116,104,101,32,114,101,113,117,101,115,116,101,100,32,99,104,97,110,103,101,32,100,105,100,32,110,111,116,32,104,97,112,112,101,110,46];
-      break;
-    case "no_action":
-      Temporary1 = [74,97,110,117,115,32,102,105,110,105,115,104,101,100,32,119,105,116,104,111,117,116,32,100,111,105,110,103,32,97,110,121,116,104,105,110,103,32,105,116,32,99,111,117,108,100,32,118,101,114,105,102,121,46];
-      break;
-    case "denied":
-      Temporary1 = [65,32,112,111,108,105,99,121,32,114,101,102,117,115,101,100,32,116,104,101,32,97,99,116,105,111,110,46];
-      break;
-    case "approval_rejected":
-      Temporary1 = [89,111,117,32,114,101,106,101,99,116,101,100,32,116,104,101,32,97,112,112,114,111,118,97,108,46];
-      break;
-    case "outcome_unknown":
-    case "ticket_comment_outcome_unknown":
-    case "ticket_completion_outcome_unknown":
-      Temporary1 = makeNimstrLit("The outcome could not be confirmed; check the ticket before retrying.");
-      break;
-    case "ticket_comment_failed":
-      Temporary1 = [84,104,101,32,114,101,115,117,108,116,32,99,111,109,109,101,110,116,32,99,111,117,108,100,32,110,111,116,32,98,101,32,112,111,115,116,101,100,46];
-      break;
-    case "ticket_transition_unavailable":
-      Temporary1 = [84,104,101,32,116,105,99,107,101,116,32,99,97,110,110,111,116,32,109,111,118,101,32,116,111,32,116,104,101,32,100,111,110,101,32,115,116,97,116,117,115,46];
-      break;
-    case "max_attempts_reached":
-      Temporary1 = [69,118,101,114,121,32,97,116,116,101,109,112,116,32,102,97,105,108,101,100,46];
-      break;
-    case "claim_expired":
-      Temporary1 = [65,32,100,105,115,112,97,116,99,104,32,119,97,115,32,108,111,115,116,32,97,110,100,32,105,115,32,113,117,101,117,101,100,32,97,103,97,105,110,46];
-      break;
-    default: 
-      Temporary1 = (nsuCapitalizeAscii(nsuReplaceStr(reason_p0, [95], [32]))).concat([46]);
-      break;
-    }
-    result_2063597706 = nimCopy(null, Temporary1, NTI33554449);
-
-  return result_2063597706;
+  return result_2063597749;
 
 }
 
-function canOpenChat__appZauto95work_u160(entry_p0) {
-  var result_2063597730 = false;
+function canOpenChat__appZauto95work_u170(entry_p0) {
+  var result_2063597740 = false;
 
-    result_2063597730 = ((0 < (entry_p0.chatId).length) && contains__stdZenumutils_u50([[97,119,97,105,116,105,110,103,95,97,112,112,114,111,118,97,108], [110,101,101,100,115,95,111,119,110,101,114]], entry_p0.state));
+    result_2063597740 = ((0 < (entry_p0.chatId).length) && contains__stdZenumutils_u50([[97,119,97,105,116,105,110,103,95,97,112,112,114,111,118,97,108], [110,101,101,100,115,95,111,119,110,101,114]], entry_p0.state));
 
-  return result_2063597730;
+  return result_2063597740;
 
 }
 
@@ -57645,12 +57660,12 @@ function HEX3Aanonymous__componentsZauto95work95view_u38(event_p0, n_p1) {
   
 }
 
-function canRetry__appZauto95work_u139(entry_p0) {
-  var result_2063597709 = false;
+function canRetry__appZauto95work_u149(entry_p0) {
+  var result_2063597719 = false;
 
-    result_2063597709 = contains__stdZenumutils_u50([[110,101,101,100,115,95,111,119,110,101,114], [102,97,105,108,101,100], [114,101,116,114,121,95,119,97,105,116]], entry_p0.state);
+    result_2063597719 = contains__stdZenumutils_u50([[110,101,101,100,115,95,111,119,110,101,114], [102,97,105,108,101,100], [114,101,116,114,121,95,119,97,105,116]], entry_p0.state);
 
-  return result_2063597709;
+  return result_2063597719;
 
 }
 async function actOnEntry__appZauto95work95bridge_u179(state_p0, entryId_p1, action_p2, ticketKey_p3) {
@@ -57686,12 +57701,12 @@ function HEX3Aanonymous__componentsZauto95work95view_u41(event_p0, n_p1) {
   
 }
 
-function canCancel__appZauto95work_u148(entry_p0) {
-  var result_2063597718 = false;
+function canCancel__appZauto95work_u158(entry_p0) {
+  var result_2063597728 = false;
 
-    result_2063597718 = contains__stdZenumutils_u50([[113,117,101,117,101,100], [114,101,116,114,121,95,119,97,105,116], [110,101,101,100,115,95,111,119,110,101,114], [97,119,97,105,116,105,110,103,95,97,112,112,114,111,118,97,108]], entry_p0.state);
+    result_2063597728 = contains__stdZenumutils_u50([[113,117,101,117,101,100], [114,101,116,114,121,95,119,97,105,116], [110,101,101,100,115,95,111,119,110,101,114], [97,119,97,105,116,105,110,103,95,97,112,112,114,111,118,97,108]], entry_p0.state);
 
-  return result_2063597718;
+  return result_2063597728;
 
 }
 
@@ -57701,12 +57716,12 @@ function HEX3Aanonymous__componentsZauto95work95view_u44(event_p0, n_p1) {
   
 }
 
-function canComplete__appZauto95work_u157(entry_p0) {
-  var result_2063597727 = false;
+function canComplete__appZauto95work_u167(entry_p0) {
+  var result_2063597737 = false;
 
-    result_2063597727 = ((eqStrings(entry_p0.state, [99,111,109,112,108,101,116,101,100]) && !(entry_p0.autoCompleted)) && eqStrings(entry_p0.completionNote, [97,117,116,111,95,99,111,109,112,108,101,116,101,95,111,102,102]));
+    result_2063597737 = ((eqStrings(entry_p0.state, [99,111,109,112,108,101,116,101,100]) && !(entry_p0.autoCompleted)) && eqStrings(entry_p0.completionNote, [97,117,116,111,95,99,111,109,112,108,101,116,101,95,111,102,102]));
 
-  return result_2063597727;
+  return result_2063597737;
 
 }
 
@@ -57732,7 +57747,7 @@ function renderEntryActions__componentsZauto95work95view_u26(state_p0, entry_p1)
     HEX3Aenv_603987513.chatId1 = nimCopy(null, entry_p1.chatId, NTI33554449);
     var tmp_3976200225 = tree__pkgZkaraxZvdom_u969(44, []);
     tmp_3976200225.class = "ticket-queue-actions";
-    if (canOpenChat__appZauto95work_u160(entry_p1)) {
+    if (canOpenChat__appZauto95work_u170(entry_p1)) {
     var tmp_3976200226 = tree__pkgZkaraxZvdom_u969(195, []);
     tmp_3976200226.class = "secondary-action";
     setAttr__pkgZkaraxZvdom_u772(tmp_3976200226, "aria-label", toJSStr(([79,112,101,110,32,116,104,101,32,99,104,97,116,32,111,102,32]).concat(HEX3Aenv_603987513.key3)));
@@ -57742,7 +57757,7 @@ function renderEntryActions__componentsZauto95work95view_u26(state_p0, entry_p1)
     add__pkgZkaraxZvdom_u857(tmp_3976200225, tmp_3976200226);
     }
     
-    if (canRetry__appZauto95work_u139(entry_p1)) {
+    if (canRetry__appZauto95work_u149(entry_p1)) {
     var tmp_3976200227 = tree__pkgZkaraxZvdom_u969(195, []);
     tmp_3976200227.class = "secondary-action";
     setAttr__pkgZkaraxZvdom_u817(tmp_3976200227, "disabled", autoWorkBusy__appZauto95work95bridge_u15(HEX3Aenv_603987513.state0));
@@ -57753,7 +57768,7 @@ function renderEntryActions__componentsZauto95work95view_u26(state_p0, entry_p1)
     add__pkgZkaraxZvdom_u857(tmp_3976200225, tmp_3976200227);
     }
     
-    if (canCancel__appZauto95work_u148(entry_p1)) {
+    if (canCancel__appZauto95work_u158(entry_p1)) {
     var tmp_3976200228 = tree__pkgZkaraxZvdom_u969(195, []);
     tmp_3976200228.class = "secondary-action";
     setAttr__pkgZkaraxZvdom_u817(tmp_3976200228, "disabled", autoWorkBusy__appZauto95work95bridge_u15(HEX3Aenv_603987513.state0));
@@ -57764,7 +57779,7 @@ function renderEntryActions__componentsZauto95work95view_u26(state_p0, entry_p1)
     add__pkgZkaraxZvdom_u857(tmp_3976200225, tmp_3976200228);
     }
     
-    if (canComplete__appZauto95work_u157(entry_p1)) {
+    if (canComplete__appZauto95work_u167(entry_p1)) {
     var tmp_3976200229 = tree__pkgZkaraxZvdom_u969(195, []);
     tmp_3976200229.class = "secondary-action";
     setAttr__pkgZkaraxZvdom_u817(tmp_3976200229, "disabled", autoWorkBusy__appZauto95work95bridge_u15(HEX3Aenv_603987513.state0));
@@ -57826,7 +57841,7 @@ function renderEntry__componentsZauto95work95view_u50(state_p0, entry_p1) {
     Temporary3 = [];
     }
     
-    add__pkgZkaraxZvdom_u857(tmp_3976200250, text__pkgZkaraxZvdom_u1037((stateLabel__appZauto95work_u133(entry_p1.state)).concat([32,194,183,32],sourceLabel__appZauto95work_u169(entry_p1.source),Temporary1,Temporary2,Temporary3)));
+    add__pkgZkaraxZvdom_u857(tmp_3976200250, text__pkgZkaraxZvdom_u1037((stateLabel__appZauto95work_u133(entry_p1.state)).concat([32,194,183,32],sourceLabel__appZauto95work_u179(entry_p1.source),Temporary1,Temporary2,Temporary3)));
     add__pkgZkaraxZvdom_u857(tmp_3976200247, tmp_3976200250);
     if (((0 < (reasonLabel__appZauto95work_u136(entry_p1.lastError)).length) && !(contains__stdZenumutils_u50([[99,111,109,112,108,101,116,101,100], [99,97,110,99,101,108,108,101,100]], entry_p1.state)))) {
     var tmp_3976200251 = tree__pkgZkaraxZvdom_u969(48, []);
@@ -64758,18 +64773,18 @@ function parseReviewReceipt__appZfeedback95review_u154(data_p0, feedbackId_p1, d
   return result_1862271135;
 
 }
-async function sendReview__apiZfeedback95review_u68(feedbackId_p0, decision_p1, reason_p2, csrfToken_p3) {
-  var result_2936012875 = null;
+async function sendReview__apiZfeedback95review_u55(feedbackId_p0, decision_p1, reason_p2, csrfToken_p3) {
+  var result_2936012862 = null;
 
-    var payload_2936012885 = reviewPayload__appZfeedback95review_u242(decision_p1, reason_p2);
-    var body_2936012886 = HEX24__pureZjson_u4507(payload_2936012885);
-    var headers_2936012887 = new Headers();
-    headers_2936012887.set("Content-Type", "application/json");
-    headers_2936012887.set("X-CSRF-Token", toJSStr(csrfToken_p3));
-    var response_2936012888 = ({ok: false, status: 0, body: []});
+    var payload_2936012872 = reviewPayload__appZfeedback95review_u242(decision_p1, reason_p2);
+    var body_2936012873 = HEX24__pureZjson_u4507(payload_2936012872);
+    var headers_2936012874 = new Headers();
+    headers_2936012874.set("Content-Type", "application/json");
+    headers_2936012874.set("X-CSRF-Token", toJSStr(csrfToken_p3));
+    var response_2936012875 = ({ok: false, status: 0, body: []});
 ++excHandler;
     try {
-    response_2936012888 = nimCopy(response_2936012888, (await sendRequest__apiZhttp95call_u56((frontendConfig_2382364720.backendBaseUrl).concat(reviewPath__appZfeedback95review_u271(feedbackId_p0)), newfetchOptions__stdZjsfetch_u115(2, toJSStr(body_2936012886), 0, 0, 0, 1, false, 0, "client", "", headers_2936012887))), NTI2415919108);
+    response_2936012875 = nimCopy(response_2936012875, (await sendRequest__apiZhttp95call_u56((frontendConfig_2382364720.backendBaseUrl).concat(reviewPath__appZfeedback95review_u271(feedbackId_p0)), newfetchOptions__stdZjsfetch_u115(2, toJSStr(body_2936012873), 0, 0, 0, 1, false, 0, "client", "", headers_2936012874))), NTI2415919108);
 --excHandler;
 } catch (EXCEPTION) {
  var prevJSError = lastJSError;
@@ -64784,13 +64799,13 @@ async function sendReview__apiZfeedback95review_u68(feedbackId_p0, decision_p1, 
     lastJSError = prevJSError;
     } finally {
     }
-    if (!(response_2936012888.ok)) {
-    raiseException({message: publicDetail__apiZfeedback95review_u8(response_2936012888.body, ([84,104,101,32,100,101,99,105,115,105,111,110,32,119,97,115,32,110,111,116,32,115,97,118,101,100,32,40,72,84,84,80,32]).concat(HEX24__systemZdollars_u14(response_2936012888.status),[41,46])), parent: null, m_type: NTI134217746, name: null, trace: [], up: null}, "ValueError");
+    if (!(response_2936012875.ok)) {
+    raiseException({message: serverSentence__apiZhttp95call_u207(response_2936012875.body, ([84,104,101,32,100,101,99,105,115,105,111,110,32,119,97,115,32,110,111,116,32,115,97,118,101,100,32,40,72,84,84,80,32]).concat(HEX24__systemZdollars_u14(response_2936012875.status),[41,46])), parent: null, m_type: NTI134217746, name: null, trace: [], up: null}, "ValueError");
     }
     
 ++excHandler;
     try {
-    result_2936012875 = parseReviewReceipt__appZfeedback95review_u154(decodeJson__apiZhttp95call_u207(response_2936012888.body), feedbackId_p0, getStr__pureZjson_u241(HEX5BHEX5D__pureZjson_u3119(payload_2936012885, [100,101,99,105,115,105,111,110]), []), getStr__pureZjson_u241(HEX5BHEX5D__pureZjson_u3119(payload_2936012885, [114,101,97,115,111,110]), []));
+    result_2936012862 = parseReviewReceipt__appZfeedback95review_u154(decodeJson__apiZhttp95call_u233(response_2936012875.body), feedbackId_p0, getStr__pureZjson_u241(HEX5BHEX5D__pureZjson_u3119(payload_2936012872, [100,101,99,105,115,105,111,110]), []), getStr__pureZjson_u241(HEX5BHEX5D__pureZjson_u3119(payload_2936012872, [114,101,97,115,111,110]), []));
 --excHandler;
 } catch (EXCEPTION) {
  var prevJSError = lastJSError;
@@ -64806,7 +64821,7 @@ async function sendReview__apiZfeedback95review_u68(feedbackId_p0, decision_p1, 
     } finally {
     }
 
-  return result_2936012875;
+  return result_2936012862;
 
 }
 async function decideReview__appZreview95bridge_u93(state_p0, feedbackId_p1, decision_p2) {
@@ -64825,7 +64840,7 @@ async function decideReview__appZreview95bridge_u93(state_p0, feedbackId_p1, dec
     redraw__pkgZkaraxZkarax_u1562(kxi__);
 ++excHandler;
     try {
-    var reviewed_2919235694 = (await sendReview__apiZfeedback95review_u68(feedbackId_p1, decision_p2, reason_2919235688, state_p0.auth.csrfToken));
+    var reviewed_2919235694 = (await sendReview__apiZfeedback95review_u55(feedbackId_p1, decision_p2, reason_2919235688, state_p0.auth.csrfToken));
     if (!(matchesReviewRequest__appZrequest95context_u872(state_p0, request_2919235689))) {
     result_2919235682 = undefined;
     break BeforeRet;
@@ -66106,7 +66121,7 @@ async function checkLearningReadiness__apiZlearning_u105(payload_p0, csrf_p1) {
     raiseException(requestError__apiZlearning_u14(response_3003121788.body, response_3003121788.status), "LearningRequestError");
     }
     
-    result_3003121773 = decodeJson__apiZhttp95call_u207(response_3003121788.body);
+    result_3003121773 = decodeJson__apiZhttp95call_u233(response_3003121788.body);
     break BeforeRet;
   };
 
@@ -66838,7 +66853,7 @@ async function postLearning__apiZlearning_u154(path_p0, payload_p1, csrf_p2) {
     raiseException(requestError__apiZlearning_u14(response_3003121838.body, response_3003121838.status), "LearningRequestError");
     }
     
-    result_3003121823 = decodeJson__apiZhttp95call_u207(response_3003121838.body);
+    result_3003121823 = decodeJson__apiZhttp95call_u233(response_3003121838.body);
     break BeforeRet;
   };
 
@@ -67425,7 +67440,7 @@ async function resolveLearningRun__apiZlearning_u191(submissionId_p0) {
     raiseException(requestError__apiZlearning_u14(response_3003121872.body, response_3003121872.status), "LearningRequestError");
     }
     
-    result_3003121858 = decodeJson__apiZhttp95call_u207(response_3003121872.body);
+    result_3003121858 = decodeJson__apiZhttp95call_u233(response_3003121872.body);
     break BeforeRet;
   };
 
@@ -70241,7 +70256,7 @@ async function createTicketChat__appZwork95bridge_u243(state_p0) {
     var currentDraft_2969567484 = nimCopy(null, state_p0.composerDraft, NTI33554449);
     if (((0 < (nsuStrip(currentDraft_2969567484, true, true, ConstSet401)).length) && (0 < (state_p0.currentChatId).length))) {
     state_p0.activeView = 0;
-    showToast__appZstate_u828(state_p0, makeNimstrLit("Your draft was kept. Send it or clear it before starting another ticket request."));
+    showToast__appZstate_u830(state_p0, makeNimstrLit("Your draft was kept. Send it or clear it before starting another ticket request."));
     redraw__pkgZkaraxZkarax_u1562(kxi__);
     result_2969567478 = undefined;
     break BeforeRet;
@@ -70406,63 +70421,63 @@ function HEX5BHEX5D__appZbackend95bridge_u245(s_p0, i_p1) {
 
 }
 
-function addUserMessage__appZstate_u880(state_p0, content_p1) {
+function addUserMessage__appZstate_u882(state_p0, content_p1) {
     state_p0.messages.push({id: state_p0.nextMessageId, role: 0, content: nimCopy(null, content_p1, NTI33554449), cards: [], jobId: [], references: [], skills: [], handoverCredentialId: []});;
     state_p0.nextMessageId = addInt(state_p0.nextMessageId, 1);
 
   
 }
-async function createJob__apiZclient_u788(chatId_p0, message_p1, csrfToken_p2, submissionId_p3, workflowContract_p4) {
-  var result_2533360412 = null;
+async function createJob__apiZclient_u790(chatId_p0, message_p1, csrfToken_p2, submissionId_p3, workflowContract_p4) {
+  var result_2533360414 = null;
 
-    var headers_2533360422 = new Headers();
-    headers_2533360422.set("Content-Type", "application/json");
-    var payload_2533360439 = HEX25__pureZjson_u1862([nimCopy(null, {Field0: [99,104,97,116,95,105,100], Field1: HEX25__pureZjson_u1833(chatId_p0)}, NTI2533360158), nimCopy(null, {Field0: [109,101,115,115,97,103,101], Field1: HEX25__pureZjson_u1833(message_p1)}, NTI2533360158), nimCopy(null, {Field0: [115,117,98,109,105,115,115,105,111,110,95,105,100], Field1: HEX25__pureZjson_u1833(submissionId_p3)}, NTI2533360158)]);
+    var headers_2533360424 = new Headers();
+    headers_2533360424.set("Content-Type", "application/json");
+    var payload_2533360441 = HEX25__pureZjson_u1862([nimCopy(null, {Field0: [99,104,97,116,95,105,100], Field1: HEX25__pureZjson_u1833(chatId_p0)}, NTI2533360159), nimCopy(null, {Field0: [109,101,115,115,97,103,101], Field1: HEX25__pureZjson_u1833(message_p1)}, NTI2533360159), nimCopy(null, {Field0: [115,117,98,109,105,115,115,105,111,110,95,105,100], Field1: HEX25__pureZjson_u1833(submissionId_p3)}, NTI2533360159)]);
     if ((!(HEX3DHEX3D__pureZjson_u2104(workflowContract_p4, null)) && !((workflowContract_p4.kind == 0)))) {
-    HEX5BHEX5DHEX3D__pureZjson_u1977(payload_2533360439, [119,111,114,107,102,108,111,119,95,99,111,110,116,114,97,99,116], workflowContract_p4);
+    HEX5BHEX5DHEX3D__pureZjson_u1977(payload_2533360441, [119,111,114,107,102,108,111,119,95,99,111,110,116,114,97,99,116], workflowContract_p4);
     }
     
-    headers_2533360422.set("X-CSRF-Token", toJSStr(csrfToken_p2));
-    var options_2533360444 = newfetchOptions__stdZjsfetch_u115(2, toJSStr(HEX24__pureZjson_u4507(payload_2533360439)), 0, 0, 0, 1, false, 0, "client", "", headers_2533360422);
-    var response_2533360449 = (await sendRequest__apiZhttp95call_u56((frontendConfig_2382364720.backendBaseUrl).concat([47,97,112,105,47,118,49,47,106,111,98,115]), options_2533360444));
-    if (!(response_2533360449.ok)) {
-    if ((((400 <= response_2533360449.status) && (response_2533360449.status < 500)) && !((response_2533360449.status == 408)))) {
-    raiseException({message: nimCopy(null, publicApiError__apiZclient_u66(HEX24__systemZdollars_u14(response_2533360449.status), response_2533360449.body).message, NTI33554449), parent: null, m_type: NTI2533359619, name: null, trace: [], up: null}, "JobCreateRejectedError");
+    headers_2533360424.set("X-CSRF-Token", toJSStr(csrfToken_p2));
+    var options_2533360446 = newfetchOptions__stdZjsfetch_u115(2, toJSStr(HEX24__pureZjson_u4507(payload_2533360441)), 0, 0, 0, 1, false, 0, "client", "", headers_2533360424);
+    var response_2533360451 = (await sendRequest__apiZhttp95call_u56((frontendConfig_2382364720.backendBaseUrl).concat([47,97,112,105,47,118,49,47,106,111,98,115]), options_2533360446));
+    if (!(response_2533360451.ok)) {
+    if ((((400 <= response_2533360451.status) && (response_2533360451.status < 500)) && !((response_2533360451.status == 408)))) {
+    raiseException({message: nimCopy(null, publicApiError__apiZclient_u67(HEX24__systemZdollars_u14(response_2533360451.status), response_2533360451.body).message, NTI33554449), parent: null, m_type: NTI2533359619, name: null, trace: [], up: null}, "JobCreateRejectedError");
     }
     
-    raiseException(publicApiError__apiZclient_u66(HEX24__systemZdollars_u14(response_2533360449.status), response_2533360449.body), "ValueError");
+    raiseException(publicApiError__apiZclient_u67(HEX24__systemZdollars_u14(response_2533360451.status), response_2533360451.body), "ValueError");
     }
     
-    var data_2533360451 = decodeJson__apiZhttp95call_u207(response_2533360449.body);
-    if ((((!((data_2533360451.kind == 5)) || !(eqStrings(jsonValueText__apiZclient_u44(data_2533360451, [115,117,98,109,105,115,115,105,111,110,95,105,100]), submissionId_p3))) || ((jsonValueText__apiZclient_u44(data_2533360451, [106,111,98,95,105,100])).length == 0)) || !(contains__stdZenumutils_u50(publicJobStates_2634022914, jsonValueText__apiZclient_u44(data_2533360451, [115,116,97,116,117,115]))))) {
+    var data_2533360453 = decodeJson__apiZhttp95call_u233(response_2533360451.body);
+    if ((((!((data_2533360453.kind == 5)) || !(eqStrings(jsonValueText__apiZclient_u45(data_2533360453, [115,117,98,109,105,115,115,105,111,110,95,105,100]), submissionId_p3))) || ((jsonValueText__apiZclient_u45(data_2533360453, [106,111,98,95,105,100])).length == 0)) || !(contains__stdZenumutils_u50(publicJobStates_2634022914, jsonValueText__apiZclient_u45(data_2533360453, [115,116,97,116,117,115]))))) {
     raiseException({message: [84,104,101,32,114,101,115,112,111,110,115,101,32,100,105,100,32,110,111,116,32,99,111,110,102,105,114,109,32,116,104,105,115,32,115,97,118,101,100,32,115,117,98,109,105,115,115,105,111,110,46], parent: null, m_type: NTI134217746, name: null, trace: [], up: null}, "ValueError");
     }
     
-    var confirmedHash_2533360463 = [];
+    var confirmedHash_2533360465 = [];
     if ((!(HEX3DHEX3D__pureZjson_u2104(workflowContract_p4, null)) && !((workflowContract_p4.kind == 0)))) {
-    if ((((!(hasKey__pureZjson_u3232(data_2533360451, [119,111,114,107,102,108,111,119,95,99,111,110,116,114,97,99,116])) || !(HEX3DHEX3D__pureZjson_u2104(HEX5BHEX5D__pureZjson_u3119(data_2533360451, [119,111,114,107,102,108,111,119,95,99,111,110,116,114,97,99,116]), workflowContract_p4))) || !(hasKey__pureZjson_u3232(data_2533360451, [119,111,114,107,102,108,111,119,95,99,111,110,116,114,97,99,116,95,104,97,115,104]))) || !((HEX5BHEX5D__pureZjson_u3119(data_2533360451, [119,111,114,107,102,108,111,119,95,99,111,110,116,114,97,99,116,95,104,97,115,104]).kind == 4)))) {
+    if ((((!(hasKey__pureZjson_u3232(data_2533360453, [119,111,114,107,102,108,111,119,95,99,111,110,116,114,97,99,116])) || !(HEX3DHEX3D__pureZjson_u2104(HEX5BHEX5D__pureZjson_u3119(data_2533360453, [119,111,114,107,102,108,111,119,95,99,111,110,116,114,97,99,116]), workflowContract_p4))) || !(hasKey__pureZjson_u3232(data_2533360453, [119,111,114,107,102,108,111,119,95,99,111,110,116,114,97,99,116,95,104,97,115,104]))) || !((HEX5BHEX5D__pureZjson_u3119(data_2533360453, [119,111,114,107,102,108,111,119,95,99,111,110,116,114,97,99,116,95,104,97,115,104]).kind == 4)))) {
     raiseException({message: [84,104,101,32,114,101,115,112,111,110,115,101,32,100,105,100,32,110,111,116,32,99,111,110,102,105,114,109,32,116,104,101,32,114,101,118,105,101,119,101,100,32,114,101,113,117,105,114,101,100,32,111,112,101,114,97,116,105,111,110,115,46], parent: null, m_type: NTI134217746, name: null, trace: [], up: null}, "ValueError");
     }
     
-    confirmedHash_2533360463 = nimCopy(null, getStr__pureZjson_u241(HEX5BHEX5D__pureZjson_u3119(data_2533360451, [119,111,114,107,102,108,111,119,95,99,111,110,116,114,97,99,116,95,104,97,115,104]), []), NTI33554449);
-    if (!(((confirmedHash_2533360463).length == 64))) {
+    confirmedHash_2533360465 = nimCopy(null, getStr__pureZjson_u241(HEX5BHEX5D__pureZjson_u3119(data_2533360453, [119,111,114,107,102,108,111,119,95,99,111,110,116,114,97,99,116,95,104,97,115,104]), []), NTI33554449);
+    if (!(((confirmedHash_2533360465).length == 64))) {
     raiseException({message: [84,104,101,32,114,101,115,112,111,110,115,101,32,100,105,100,32,110,111,116,32,99,111,110,102,105,114,109,32,116,104,101,32,114,101,118,105,101,119,101,100,32,114,101,113,117,105,114,101,100,32,111,112,101,114,97,116,105,111,110,115,46], parent: null, m_type: NTI134217746, name: null, trace: [], up: null}, "ValueError");
     }
     
     Label1: {
-      var ch_2533360474 = 0;
+      var ch_2533360476 = 0;
       var i_603989970 = 0;
-      var L_603989971 = (confirmedHash_2533360463).length;
+      var L_603989971 = (confirmedHash_2533360465).length;
       Label2: {
           Label3: while (true) {
           if (!(i_603989970 < L_603989971)) break Label3;
-            ch_2533360474 = confirmedHash_2533360463[chckIndx(i_603989970, 0, (confirmedHash_2533360463).length - 1)];
-            if (!((ConstSet405[ch_2533360474] != undefined))) {
+            ch_2533360476 = confirmedHash_2533360465[chckIndx(i_603989970, 0, (confirmedHash_2533360465).length - 1)];
+            if (!((ConstSet405[ch_2533360476] != undefined))) {
             raiseException({message: [84,104,101,32,114,101,115,112,111,110,115,101,32,100,105,100,32,110,111,116,32,99,111,110,102,105,114,109,32,116,104,101,32,114,101,118,105,101,119,101,100,32,114,101,113,117,105,114,101,100,32,111,112,101,114,97,116,105,111,110,115,46], parent: null, m_type: NTI134217746, name: null, trace: [], up: null}, "ValueError");
             }
             
             i_603989970 += 1;
-            if (!(((confirmedHash_2533360463).length == L_603989971))) {
+            if (!(((confirmedHash_2533360465).length == L_603989971))) {
             failedAssertImpl__stdZassertions_u86(makeNimstrLit("iterators.nim(272, 11) `len(a) == L` the length of the string changed while iterating over it"));
             }
             
@@ -70471,9 +70486,9 @@ async function createJob__apiZclient_u788(chatId_p0, message_p1, csrfToken_p2, s
     };
     }
     
-    result_2533360412 = {jobId: getStr__pureZjson_u241(HEX5BHEX5D__pureZjson_u3119(data_2533360451, [106,111,98,95,105,100]), []), status: getStr__pureZjson_u241(HEX5BHEX5D__pureZjson_u3119(data_2533360451, [115,116,97,116,117,115]), []), submissionId: nimCopy(null, submissionId_p3, NTI33554449), workflowContract: workflowContract_p4, workflowContractHash: nimCopy(null, confirmedHash_2533360463, NTI33554449)};
+    result_2533360414 = {jobId: getStr__pureZjson_u241(HEX5BHEX5D__pureZjson_u3119(data_2533360453, [106,111,98,95,105,100]), []), status: getStr__pureZjson_u241(HEX5BHEX5D__pureZjson_u3119(data_2533360453, [115,116,97,116,117,115]), []), submissionId: nimCopy(null, submissionId_p3, NTI33554449), workflowContract: workflowContract_p4, workflowContractHash: nimCopy(null, confirmedHash_2533360465, NTI33554449)};
 
-  return result_2533360412;
+  return result_2533360414;
 
 }
 
@@ -70517,19 +70532,19 @@ async function submitBackendJob__appZbackend95bridge_u213(state_p0, message_p1, 
     HEX3Aenv_603989933 = {m_type: NTI603986380, state0: null, submissionSession1: [], submissionChat2: [], submissionEpoch3: 0};
     HEX3Aenv_603989933.state0 = state_p0;
     if (!(HEX3Aenv_603989933.state0.auth.authenticated)) {
-    showToast__appZstate_u828(HEX3Aenv_603989933.state0, [83,105,103,110,32,105,110,32,98,101,102,111,114,101,32,115,117,98,109,105,116,116,105,110,103,32,97,32,114,101,113,117,101,115,116,46]);
+    showToast__appZstate_u830(HEX3Aenv_603989933.state0, [83,105,103,110,32,105,110,32,98,101,102,111,114,101,32,115,117,98,109,105,116,116,105,110,103,32,97,32,114,101,113,117,101,115,116,46]);
     result_2499805403 = undefined;
     break BeforeRet;
     }
     
     if ((HEX3Aenv_603989933.state0.auth.loading && !(recovering_p2))) {
-    showToast__appZstate_u828(HEX3Aenv_603989933.state0, [87,97,105,116,32,102,111,114,32,121,111,117,114,32,119,111,114,107,115,112,97,99,101,32,116,111,32,102,105,110,105,115,104,32,108,111,97,100,105,110,103,32,98,101,102,111,114,101,32,115,101,110,100,105,110,103,46]);
+    showToast__appZstate_u830(HEX3Aenv_603989933.state0, [87,97,105,116,32,102,111,114,32,121,111,117,114,32,119,111,114,107,115,112,97,99,101,32,116,111,32,102,105,110,105,115,104,32,108,111,97,100,105,110,103,32,98,101,102,111,114,101,32,115,101,110,100,105,110,103,46]);
     result_2499805403 = undefined;
     break BeforeRet;
     }
     
     if (((HEX3Aenv_603989933.state0.currentChatId).length == 0)) {
-    showToast__appZstate_u828(HEX3Aenv_603989933.state0, [67,114,101,97,116,101,32,111,114,32,115,101,108,101,99,116,32,97,32,99,104,97,116,32,98,101,102,111,114,101,32,115,117,98,109,105,116,116,105,110,103,32,97,32,114,101,113,117,101,115,116,46]);
+    showToast__appZstate_u830(HEX3Aenv_603989933.state0, [67,114,101,97,116,101,32,111,114,32,115,101,108,101,99,116,32,97,32,99,104,97,116,32,98,101,102,111,114,101,32,115,117,98,109,105,116,116,105,110,103,32,97,32,114,101,113,117,101,115,116,46]);
     result_2499805403 = undefined;
     break BeforeRet;
     }
@@ -70579,7 +70594,7 @@ async function submitBackendJob__appZbackend95bridge_u213(state_p0, message_p1, 
     HEX3Aenv_603989933.state0.extensionError = nimCopy(null, exc_2499805424.message, NTI33554449);
     }
     
-    showToast__appZstate_u828(HEX3Aenv_603989933.state0, ([78,111,32,110,101,119,32,114,101,113,117,101,115,116,32,119,97,115,32,115,101,110,116,46,32]).concat(exc_2499805424.message));
+    showToast__appZstate_u830(HEX3Aenv_603989933.state0, ([78,111,32,110,101,119,32,114,101,113,117,101,115,116,32,119,97,115,32,115,101,110,116,46,32]).concat(exc_2499805424.message));
     redraw__pkgZkaraxZkarax_u1562(kxi__);
     result_2499805403 = undefined;
     break BeforeRet;
@@ -70591,13 +70606,13 @@ async function submitBackendJob__appZbackend95bridge_u213(state_p0, message_p1, 
     } finally {
     }
     if (((!(recovering_p2) && eqStrings(nsuStrip(submittedDraft_2499805412, true, true, ConstSet404), message_p1)) && eqStrings(HEX3Aenv_603989933.state0.composerDraft, submittedDraft_2499805412))) {
-    setComposerDraft__appZstate_u843(HEX3Aenv_603989933.state0, []);
+    setComposerDraft__appZstate_u845(HEX3Aenv_603989933.state0, []);
     ((sent) => { const input = globalThis.document?.getElementById('messageInput'); if (input && input.value === sent) input.value = ''; })(toJSStr(submittedDraft_2499805412))
 ;
     }
     
     if ((((!(recovering_p2) || ((HEX3Aenv_603989933.state0.messages).length == 0)) || !((HEX5BHEX5D__appZbackend95bridge_u245(HEX3Aenv_603989933.state0.messages, 1).role == 0))) || !(eqStrings(HEX5BHEX5D__appZbackend95bridge_u245(HEX3Aenv_603989933.state0.messages, 1).content, message_p1)))) {
-    addUserMessage__appZstate_u880(HEX3Aenv_603989933.state0, message_p1);
+    addUserMessage__appZstate_u882(HEX3Aenv_603989933.state0, message_p1);
     }
     
     HEX3Aenv_603989933.state0.run = nimCopy(HEX3Aenv_603989933.state0.run, {active: true, request: nimCopy(null, message_p1, NTI33554449), jobId: [], status: [115,117,98,109,105,116,116,105,110,103], agent: [], tool: [], workflowContract: submission_2499805413.workflowContract, presentations: [], proposal: ({tool: [], arguments: null, approvalId: [], confirmationText: [], generated: []}), decisionError: [], confirmTyped: [], observationMode: [], progressStage: [], progressAgent: [], answerPreview: [], workflowContractHash: []}, NTI1476395024);
@@ -70607,12 +70622,12 @@ async function submitBackendJob__appZbackend95bridge_u213(state_p0, message_p1, 
     HEX3Aenv_603989933.state0.jobObservationEpoch = addInt(HEX3Aenv_603989933.state0.jobObservationEpoch, 1);
     HEX3Aenv_603989933.submissionEpoch3 = HEX3Aenv_603989933.state0.jobObservationEpoch;
     HEX3Aenv_603989933.submissionSession1 = nimCopy(null, HEX3Aenv_603989933.state0.auth.sessionId, NTI33554449);
-    addRunEvent__appZstate_u849(HEX3Aenv_603989933.state0, [114,101,113,117,101,115,116], [83,117,98,109,105,116,116,105,110,103,32,114,101,113,117,101,115,116,32,116,111,32,116,104,101,32,100,117,114,97,98,108,101,32,80,104,111,101,110,105,120,32,106,111,98,32,65,80,73,46]);
-    showToast__appZstate_u828(HEX3Aenv_603989933.state0, [83,117,98,109,105,116,116,105,110,103,32,114,101,113,117,101,115,116,226,128,166]);
+    addRunEvent__appZstate_u851(HEX3Aenv_603989933.state0, [114,101,113,117,101,115,116], [83,117,98,109,105,116,116,105,110,103,32,114,101,113,117,101,115,116,32,116,111,32,116,104,101,32,100,117,114,97,98,108,101,32,80,104,111,101,110,105,120,32,106,111,98,32,65,80,73,46]);
+    showToast__appZstate_u830(HEX3Aenv_603989933.state0, [83,117,98,109,105,116,116,105,110,103,32,114,101,113,117,101,115,116,226,128,166]);
     redraw__pkgZkaraxZkarax_u1562(kxi__);
 ++excHandler;
     try {
-    var response_2499805483 = (await createJob__apiZclient_u788(HEX3Aenv_603989933.submissionChat2, message_p1, HEX3Aenv_603989933.state0.auth.csrfToken, submission_2499805413.identity, submission_2499805413.workflowContract));
+    var response_2499805483 = (await createJob__apiZclient_u790(HEX3Aenv_603989933.submissionChat2, message_p1, HEX3Aenv_603989933.state0.auth.csrfToken, submission_2499805413.identity, submission_2499805413.workflowContract));
       Temporary3 = submissionIsCurrent__appZbackend95bridge_u293.bind(HEX3Aenv_603989933); Temporary3.ClP_0 = submissionIsCurrent__appZbackend95bridge_u293; Temporary3.ClE_0 = HEX3Aenv_603989933;
     if (!(Temporary3())) {
     result_2499805403 = undefined;
@@ -70635,7 +70650,7 @@ async function submitBackendJob__appZbackend95bridge_u213(state_p0, message_p1, 
     HEX3Aenv_603989933.state0.run.jobId = nimCopy(null, response_2499805483.jobId, NTI33554449);
     HEX3Aenv_603989933.state0.run.status = nimCopy(null, response_2499805483.status, NTI33554449);
     (refreshChatMetadata__appZchat95bridge_u46(HEX3Aenv_603989933.state0));
-    addRunEvent__appZstate_u849(HEX3Aenv_603989933.state0, [98,97,99,107,101,110,100], [80,104,111,101,110,105,120,32,97,99,99,101,112,116,101,100,32,116,104,101,32,100,117,114,97,98,108,101,32,106,111,98,46]);
+    addRunEvent__appZstate_u851(HEX3Aenv_603989933.state0, [98,97,99,107,101,110,100], [80,104,111,101,110,105,120,32,97,99,99,101,112,116,101,100,32,116,104,101,32,100,117,114,97,98,108,101,32,106,111,98,46]);
     if (eqStrings(response_2499805483.status, [112,101,110,100,105,110,103])) {
     Temporary5 = [81,117,101,117,101,100,46];
     }
@@ -70643,7 +70658,7 @@ async function submitBackendJob__appZbackend95bridge_u213(state_p0, message_p1, 
     Temporary5 = [83,97,118,101,100,32,115,117,98,109,105,115,115,105,111,110,32,114,101,99,111,118,101,114,101,100,46,32,67,104,101,99,107,105,110,103,32,105,116,115,32,99,117,114,114,101,110,116,32,114,101,115,117,108,116,46];
     }
     
-    showToast__appZstate_u828(HEX3Aenv_603989933.state0, Temporary5);
+    showToast__appZstate_u830(HEX3Aenv_603989933.state0, Temporary5);
     redraw__pkgZkaraxZkarax_u1562(kxi__);
     (await pollBackendJob__appZbackend95bridge_u104(HEX3Aenv_603989933.state0, response_2499805483.jobId, true, recovering_p2));
 --excHandler;
@@ -70684,15 +70699,15 @@ async function submitBackendJob__appZbackend95bridge_u213(state_p0, message_p1, 
     
     if (released_2499805494) {
     HEX3Aenv_603989933.state0.run.status = nimCopy(null, [102,97,105,108,101,100], NTI33554449);
-    addRunEvent__appZstate_u849(HEX3Aenv_603989933.state0, [115,117,98,109,105,115,115,105,111,110], [80,104,111,101,110,105,120,32,114,101,106,101,99,116,101,100,32,116,104,105,115,32,115,117,98,109,105,115,115,105,111,110,32,98,101,102,111,114,101,32,97,99,107,110,111,119,108,101,100,103,105,110,103,32,97,32,106,111,98,46]);
-    addAssistantMessage__appZstate_u935(HEX3Aenv_603989933.state0, ([84,104,101,32,114,101,113,117,101,115,116,32,119,97,115,32,114,101,106,101,99,116,101,100,46,32]).concat(exc_2499805493.message), [], [], [], [], []);
-    showToast__appZstate_u828(HEX3Aenv_603989933.state0, [82,101,113,117,101,115,116,32,114,101,106,101,99,116,101,100,46,32,67,104,101,99,107,32,116,104,101,32,115,97,118,101,100,32,114,101,115,112,111,110,115,101,46]);
+    addRunEvent__appZstate_u851(HEX3Aenv_603989933.state0, [115,117,98,109,105,115,115,105,111,110], [80,104,111,101,110,105,120,32,114,101,106,101,99,116,101,100,32,116,104,105,115,32,115,117,98,109,105,115,115,105,111,110,32,98,101,102,111,114,101,32,97,99,107,110,111,119,108,101,100,103,105,110,103,32,97,32,106,111,98,46]);
+    addAssistantMessage__appZstate_u937(HEX3Aenv_603989933.state0, ([84,104,101,32,114,101,113,117,101,115,116,32,119,97,115,32,114,101,106,101,99,116,101,100,46,32]).concat(exc_2499805493.message), [], [], [], [], []);
+    showToast__appZstate_u830(HEX3Aenv_603989933.state0, [82,101,113,117,101,115,116,32,114,101,106,101,99,116,101,100,46,32,67,104,101,99,107,32,116,104,101,32,115,97,118,101,100,32,114,101,115,112,111,110,115,101,46]);
     }
     else {
       HEX3Aenv_603989933.state0.run.status = nimCopy(null, [115,117,98,109,105,115,115,105,111,110,95,117,110,107,110,111,119,110], NTI33554449);
-      addRunEvent__appZstate_u849(HEX3Aenv_603989933.state0, [115,117,98,109,105,115,115,105,111,110], makeNimstrLit("Phoenix refused this attempt; the saved request is still unconfirmed."));
-      addAssistantMessage__appZstate_u935(HEX3Aenv_603989933.state0, ([84,104,105,115,32,97,116,116,101,109,112,116,32,119,97,115,32,114,101,102,117,115,101,100,32,40]).concat(exc_2499805493.message,makeNimstrLit("). The saved request is kept: use Check saved submission to retry it unchanged.")), [], [], [], [], []);
-      showToast__appZstate_u828(HEX3Aenv_603989933.state0, [65,116,116,101,109,112,116,32,114,101,102,117,115,101,100,46,32,67,104,101,99,107,32,116,104,101,32,115,97,118,101,100,32,115,117,98,109,105,115,115,105,111,110,46]);
+      addRunEvent__appZstate_u851(HEX3Aenv_603989933.state0, [115,117,98,109,105,115,115,105,111,110], makeNimstrLit("Phoenix refused this attempt; the saved request is still unconfirmed."));
+      addAssistantMessage__appZstate_u937(HEX3Aenv_603989933.state0, ([84,104,105,115,32,97,116,116,101,109,112,116,32,119,97,115,32,114,101,102,117,115,101,100,32,40]).concat(exc_2499805493.message,makeNimstrLit("). The saved request is kept: use Check saved submission to retry it unchanged.")), [], [], [], [], []);
+      showToast__appZstate_u830(HEX3Aenv_603989933.state0, [65,116,116,101,109,112,116,32,114,101,102,117,115,101,100,46,32,67,104,101,99,107,32,116,104,101,32,115,97,118,101,100,32,115,117,98,109,105,115,115,105,111,110,46]);
     }
     
     redraw__pkgZkaraxZkarax_u1562(kxi__);
@@ -70708,9 +70723,9 @@ async function submitBackendJob__appZbackend95bridge_u213(state_p0, message_p1, 
     HEX3Aenv_603989933.state0.run.status = nimCopy(null, [115,117,98,109,105,115,115,105,111,110,95,117,110,107,110,111,119,110], NTI33554449);
     }
     
-    addRunEvent__appZstate_u849(HEX3Aenv_603989933.state0, [99,111,110,110,101,99,116,105,111,110], makeNimstrLit("The submission acknowledgement was interrupted. Its durable outcome has not been confirmed."));
-    addAssistantMessage__appZstate_u935(HEX3Aenv_603989933.state0, makeNimstrLit("The submission outcome is not yet confirmed. Use Check saved submission or reopen this chat to recover the same request. Do not submit a new copy."), [], [], [], [], []);
-    showToast__appZstate_u828(HEX3Aenv_603989933.state0, [83,117,98,109,105,115,115,105,111,110,32,110,111,116,32,99,111,110,102,105,114,109,101,100,46,32,67,104,101,99,107,32,116,104,101,32,115,97,118,101,100,32,115,117,98,109,105,115,115,105,111,110,46]);
+    addRunEvent__appZstate_u851(HEX3Aenv_603989933.state0, [99,111,110,110,101,99,116,105,111,110], makeNimstrLit("The submission acknowledgement was interrupted. Its durable outcome has not been confirmed."));
+    addAssistantMessage__appZstate_u937(HEX3Aenv_603989933.state0, makeNimstrLit("The submission outcome is not yet confirmed. Use Check saved submission or reopen this chat to recover the same request. Do not submit a new copy."), [], [], [], [], []);
+    showToast__appZstate_u830(HEX3Aenv_603989933.state0, [83,117,98,109,105,115,115,105,111,110,32,110,111,116,32,99,111,110,102,105,114,109,101,100,46,32,67,104,101,99,107,32,116,104,101,32,115,97,118,101,100,32,115,117,98,109,105,115,115,105,111,110,46]);
     redraw__pkgZkaraxZkarax_u1562(kxi__);
     }
     else {
@@ -70737,7 +70752,7 @@ async function doWorkPlan__appZwork95bridge_u214(state_p0) {
     }
     
     if ((state_p0.run.active && contains__stdZenumutils_u50([[115,117,98,109,105,116,116,105,110,103], [115,117,98,109,105,115,115,105,111,110,95,117,110,107,110,111,119,110], [114,101,115,116,111,114,105,110,103], [112,101,110,100,105,110,103], [112,114,111,99,101,115,115,105,110,103], [119,97,105,116,105,110,103,95,97,112,112,114,111,118,97,108], [97,112,112,114,111,118,105,110,103], [114,101,106,101,99,116,105,110,103]], state_p0.run.status))) {
-    showToast__appZstate_u828(state_p0, [70,105,110,105,115,104,32,116,104,101,32,99,117,114,114,101,110,116,32,106,111,98,32,98,101,102,111,114,101,32,115,116,97,114,116,105,110,103,32,97,110,111,116,104,101,114,46]);
+    showToast__appZstate_u830(state_p0, [70,105,110,105,115,104,32,116,104,101,32,99,117,114,114,101,110,116,32,106,111,98,32,98,101,102,111,114,101,32,115,116,97,114,116,105,110,103,32,97,110,111,116,104,101,114,46]);
     redraw__pkgZkaraxZkarax_u1562(kxi__);
     result_2969567449 = undefined;
     break BeforeRet;
@@ -70971,7 +70986,7 @@ async function workOnTicket__appZwork95bridge_u169(state_p0, key_p1) {
     var code_2969567424 = [];
 ++excHandler;
     try {
-    var body_2969567425 = decodeJson__apiZhttp95call_u207(response_2969567423.body);
+    var body_2969567425 = decodeJson__apiZhttp95call_u233(response_2969567423.body);
     if ((((body_2969567425.kind == 5) && hasKey__pureZjson_u3232(body_2969567425, [101,114,114,111,114])) && (HEX5BHEX5D__pureZjson_u3119(body_2969567425, [101,114,114,111,114]).kind == 4))) {
     code_2969567424 = nimCopy(null, getStr__pureZjson_u241(HEX5BHEX5D__pureZjson_u3119(body_2969567425, [101,114,114,111,114]), []), NTI33554449);
     }
@@ -70992,7 +71007,7 @@ async function workOnTicket__appZwork95bridge_u169(state_p0, key_p1) {
     raiseException({message: workPlanFailure__apiZwork95overview_u212(code_2969567424), parent: null, m_type: NTI134217746, name: null, trace: [], up: null}, "ValueError");
     }
     
-    var plan_2969567435 = parseWorkPlan__apiZwork95overview_u175(decodeJson__apiZhttp95call_u207(response_2969567423.body));
+    var plan_2969567435 = parseWorkPlan__apiZwork95overview_u175(decodeJson__apiZhttp95call_u233(response_2969567423.body));
     if (!(eqStrings(plan_2969567435.key, key_p1))) {
     raiseException({message: workPlanFailure__apiZwork95overview_u212([]), parent: null, m_type: NTI134217746, name: null, trace: [], up: null}, "ValueError");
     }
@@ -72038,15 +72053,15 @@ function renderRequiredOperations__componentsZrequired95operations_u84(state_p0,
 
 }
 
-function clearToast__appZstate_u831(state_p0) {
+function clearToast__appZstate_u833(state_p0) {
     state_p0.toastMessage = nimCopy(null, [], NTI33554449);
 
   
 }
 
 function HEX3Aanonymous__componentsZcomposer_u42(event_p0, node_p1) {
-    clearToast__appZstate_u831(this.state0);
-    setComposerDraft__appZstate_u843(this.state0, cstrToNimstr(value__pkgZkaraxZvdom_u474(node_p1)));
+    clearToast__appZstate_u833(this.state0);
+    setComposerDraft__appZstate_u845(this.state0, cstrToNimstr(value__pkgZkaraxZvdom_u474(node_p1)));
     requestAnimationFrame(() => { const el = document.getElementById('messageInput'); if (!el) return; el.style.height = 'auto'; el.style.height = Math.min(el.scrollHeight, 180) + 'px'; });
 
   
@@ -72055,7 +72070,7 @@ function HEX3Aanonymous__componentsZcomposer_u42(event_p0, node_p1) {
 function submitDraft__componentsZcomposer_u25(state_p0) {
   BeforeRet: {
     if (state_p0.auth.loading) {
-    showToast__appZstate_u828(state_p0, [87,97,105,116,32,102,111,114,32,121,111,117,114,32,119,111,114,107,115,112,97,99,101,32,116,111,32,102,105,110,105,115,104,32,108,111,97,100,105,110,103,32,98,101,102,111,114,101,32,115,101,110,100,105,110,103,46]);
+    showToast__appZstate_u830(state_p0, [87,97,105,116,32,102,111,114,32,121,111,117,114,32,119,111,114,107,115,112,97,99,101,32,116,111,32,102,105,110,105,115,104,32,108,111,97,100,105,110,103,32,98,101,102,111,114,101,32,115,101,110,100,105,110,103,46]);
     break BeforeRet;
     }
     
@@ -72065,16 +72080,16 @@ function submitDraft__componentsZcomposer_u25(state_p0) {
     }
     
     if (((state_p0.currentChatId).length == 0)) {
-    showToast__appZstate_u828(state_p0, [67,114,101,97,116,101,32,111,114,32,115,101,108,101,99,116,32,97,32,99,104,97,116,32,98,101,102,111,114,101,32,115,101,110,100,105,110,103,32,97,32,109,101,115,115,97,103,101,46]);
+    showToast__appZstate_u830(state_p0, [67,114,101,97,116,101,32,111,114,32,115,101,108,101,99,116,32,97,32,99,104,97,116,32,98,101,102,111,114,101,32,115,101,110,100,105,110,103,32,97,32,109,101,115,115,97,103,101,46]);
     break BeforeRet;
     }
     
     if (backendJobBusy__componentsZcomposer_u19(state_p0)) {
-    showToast__appZstate_u828(state_p0, [70,105,110,105,115,104,32,116,104,101,32,99,117,114,114,101,110,116,32,106,111,98,32,98,101,102,111,114,101,32,115,116,97,114,116,105,110,103,32,97,110,111,116,104,101,114,46]);
+    showToast__appZstate_u830(state_p0, [70,105,110,105,115,104,32,116,104,101,32,99,117,114,114,101,110,116,32,106,111,98,32,98,101,102,111,114,101,32,115,116,97,114,116,105,110,103,32,97,110,111,116,104,101,114,46]);
     break BeforeRet;
     }
     
-    clearToast__appZstate_u831(state_p0);
+    clearToast__appZstate_u833(state_p0);
     (submitBackendJob__appZbackend95bridge_u213(state_p0, message_3556769819, false, null));
     requestAnimationFrame(() => { const el = document.getElementById('messageInput'); if (!el) return; el.style.height = 'auto'; el.style.height = Math.min(el.scrollHeight, 180) + 'px'; });
   };
@@ -72084,7 +72099,7 @@ function submitDraft__componentsZcomposer_u25(state_p0) {
 
 function HEX3Aanonymous__componentsZcomposer_u45(event_p0, node_p1) {
     var keyboardEvent_3556769840 = event_p0;
-    setComposerDraft__appZstate_u843(this.state0, cstrToNimstr(value__pkgZkaraxZvdom_u474(node_p1)));
+    setComposerDraft__appZstate_u845(this.state0, cstrToNimstr(value__pkgZkaraxZvdom_u474(node_p1)));
     if ((((keyboardEvent_3556769840.key == "Enter") && !(keyboardEvent_3556769840.shiftKey)) && !(Boolean(event_p0.isComposing)))) {
     event_p0.preventDefault();
     submitDraft__componentsZcomposer_u25(this.state0);
@@ -72203,7 +72218,7 @@ function recoverPendingSubmission__appZbackend95bridge_u394(state_p0) {
     if (lastJSError && (isObj(lastJSError.m_type, NTI33555185))) {
     var exc_2499805582 = getCurrentException();
     state_p0.run = nimCopy(state_p0.run, {active: true, status: [115,117,98,109,105,115,115,105,111,110,95,117,110,107,110,111,119,110], request: [], jobId: [], agent: [], tool: [], proposal: ({tool: [], arguments: null, approvalId: [], confirmationText: [], generated: []}), decisionError: [], confirmTyped: [], observationMode: [], progressStage: [], progressAgent: [], answerPreview: [], presentations: [], workflowContract: null, workflowContractHash: []}, NTI1476395024);
-    showToast__appZstate_u828(state_p0, ([84,104,101,32,115,97,118,101,100,32,115,117,98,109,105,115,115,105,111,110,32,99,97,110,110,111,116,32,98,101,32,99,104,101,99,107,101,100,46,32]).concat(exc_2499805582.message));
+    showToast__appZstate_u830(state_p0, ([84,104,101,32,115,97,118,101,100,32,115,117,98,109,105,115,115,105,111,110,32,99,97,110,110,111,116,32,98,101,32,99,104,101,99,107,101,100,46,32]).concat(exc_2499805582.message));
     redraw__pkgZkaraxZkarax_u1562(kxi__);
     result_2499805580 = true;
     break BeforeRet;
@@ -72350,7 +72365,7 @@ function HEX3Aanonymous__agentic70rontend_u467(event_p0, node_p1) {
     var Temporary5;
 
 function HEX3Aanonymous__agentic70rontend_u470(event_p0, node_p1) {
-    toggleHeaderMenu__appZstate_u841(appState_603979829[0]);
+    toggleHeaderMenu__appZstate_u843(appState_603979829[0]);
 
   
 }
@@ -72685,7 +72700,7 @@ function renderProviderAuthPrompt__componentsZserver95links95view_u391(state_p0)
 }
 
 function HEX3Aanonymous__componentsZinspector_u142(event_p0, node_p1) {
-    toggleInspector__appZstate_u839(this.state0);
+    toggleInspector__appZstate_u841(this.state0);
 
   
 }
@@ -72708,26 +72723,26 @@ function tabClass__componentsZinspector_u12(current_p0, target_p1) {
 
 }
 
-function setInspectorTab__appZstate_u836(state_p0, tab_p1) {
+function setInspectorTab__appZstate_u838(state_p0, tab_p1) {
     state_p0.inspectorTab = tab_p1;
 
   
 }
 
 function HEX3Aanonymous__componentsZinspector_u145(event_p0, node_p1) {
-    setInspectorTab__appZstate_u836(this.state0, 0);
+    setInspectorTab__appZstate_u838(this.state0, 0);
 
   
 }
 
 function HEX3Aanonymous__componentsZinspector_u148(event_p0, node_p1) {
-    setInspectorTab__appZstate_u836(this.state0, 1);
+    setInspectorTab__appZstate_u838(this.state0, 1);
 
   
 }
 
 function HEX3Aanonymous__componentsZinspector_u151(event_p0, node_p1) {
-    setInspectorTab__appZstate_u836(this.state0, 2);
+    setInspectorTab__appZstate_u838(this.state0, 2);
 
   
 }
@@ -73187,6 +73202,10 @@ function healthClass__componentsZstatusbar_u11(system_p0) {
     Temporary1 = "statusbar-item statusbar-health unknown";
     }
     else {
+    if (system_p0.databaseDown) {
+    Temporary1 = "statusbar-item statusbar-health unavailable";
+    }
+    else {
     if ((system_p0.backendConnected && system_p0.aiReady)) {
     Temporary1 = "statusbar-item statusbar-health ready";
     }
@@ -73197,7 +73216,7 @@ function healthClass__componentsZstatusbar_u11(system_p0) {
     else {
     Temporary1 = "statusbar-item statusbar-health unavailable";
     }
-    }}
+    }}}
     result_3724541965 = Temporary1;
 
   return result_3724541965;
@@ -73221,6 +73240,10 @@ function healthLabel__componentsZstatusbar_u8(system_p0) {
     Temporary1 = [66,97,99,107,101,110,100,32,117,110,97,118,97,105,108,97,98,108,101];
     }
     else {
+    if (system_p0.databaseDown) {
+    Temporary1 = [68,97,116,97,98,97,115,101,32,117,110,97,118,97,105,108,97,98,108,101];
+    }
+    else {
     if (system_p0.aiReady) {
     Temporary1 = [83,101,114,118,105,99,101,115,32,114,101,97,100,121];
     }
@@ -73231,7 +73254,7 @@ function healthLabel__componentsZstatusbar_u8(system_p0) {
     else {
     Temporary1 = [65,73,32,114,117,110,116,105,109,101,32,117,110,97,118,97,105,108,97,98,108,101];
     }
-    }}}}
+    }}}}}
     result_3724541962 = nimCopy(null, Temporary1, NTI33554449);
 
   return result_3724541962;
@@ -75322,7 +75345,7 @@ function HEX3Aanonymous__componentsZgladiators_u369(event_p0, node_p1) {
 }
 
 function HEX3Aanonymous__componentsZgladiators_u389(event_p0, node_p1) {
-    setComposerDraft__appZstate_u843(this.state0, cstrToNimstr(value__pkgZkaraxZvdom_u474(node_p1)));
+    setComposerDraft__appZstate_u845(this.state0, cstrToNimstr(value__pkgZkaraxZvdom_u474(node_p1)));
 
   
 }
@@ -75330,7 +75353,7 @@ function HEX3Aanonymous__componentsZgladiators_u389(event_p0, node_p1) {
 function HEX3Aanonymous__componentsZgladiators_u392(event_p0, node_p1) {
       var Temporary1;
 
-    setComposerDraft__appZstate_u843(this.state0, cstrToNimstr(value__pkgZkaraxZvdom_u474(node_p1)));
+    setComposerDraft__appZstate_u845(this.state0, cstrToNimstr(value__pkgZkaraxZvdom_u474(node_p1)));
       if (!((event_p0.key || '') == "Enter")) Temporary1 = false; else {        Temporary1 = !(event_p0.shiftKey);      }    if (Temporary1) {
     event_p0.preventDefault();
     submitDraft__componentsZcomposer_u25(this.state0);
@@ -75785,7 +75808,7 @@ function HEX3Aanonymous__agentic70rontend_u511(view_p0) {
     openOperations__appZoperations95bridge_u314(appState_603979829[0]);
     }
     else {
-    setActiveView__appZstate_u833(appState_603979829[0], view_p0);
+    setActiveView__appZstate_u835(appState_603979829[0], view_p0);
     }
     
     redraw__pkgZkaraxZkarax_u1562(kxi__);
@@ -75977,7 +76000,7 @@ async function verifyEmail__apiZauth95client_u400(token_p0) {
     raiseException(apiError__apiZauth95client_u179(HEX24__systemZdollars_u14(response_2298479023.status), response_2298479023.body), "ValueError");
     }
     
-    var data_2298479024 = decodeJson__apiZhttp95call_u207(response_2298479023.body);
+    var data_2298479024 = decodeJson__apiZhttp95call_u233(response_2298479023.body);
     if (((((!((data_2298479024.kind == 5)) || !(jsonBool__apiZauth95client_u56(data_2298479024, [118,101,114,105,102,105,101,100]))) || !(hasKey__pureZjson_u3232(data_2298479024, [117,115,101,114]))) || !((HEX5BHEX5D__pureZjson_u3119(data_2298479024, [117,115,101,114]).kind == 5))) || ((jsonText__apiZauth95client_u47(HEX5BHEX5D__pureZjson_u3119(data_2298479024, [117,115,101,114]), [117,115,101,114,95,105,100])).length == 0))) {
     raiseException({message: makeNimstrLit("Email verification was not confirmed. Sign in to check the account."), parent: null, m_type: NTI134217746, name: null, trace: [], up: null}, "ValueError");
     }
@@ -75998,7 +76021,7 @@ async function me__apiZauth95client_u300() {
     raiseException(apiError__apiZauth95client_u179(HEX24__systemZdollars_u14(response_2298478909.status), response_2298478909.body), "ValueError");
     }
     
-    result_2298478894 = parseAuthResponse__apiZauth95client_u145(decodeJson__apiZhttp95call_u207(response_2298478909.body));
+    result_2298478894 = parseAuthResponse__apiZauth95client_u145(decodeJson__apiZhttp95call_u233(response_2298478909.body));
 
   return result_2298478894;
 
@@ -76018,7 +76041,7 @@ async function verificationStatus__apiZauth95client_u503() {
     raiseException(apiError__apiZauth95client_u179(HEX24__systemZdollars_u14(response_2298479112.status), response_2298479112.body), "ValueError");
     }
     
-    var data_2298479116 = decodeJson__apiZhttp95call_u207(response_2298479112.body);
+    var data_2298479116 = decodeJson__apiZhttp95call_u233(response_2298479112.body);
     if (eqStrings(jsonText__apiZauth95client_u47(data_2298479116, [115,116,97,116,117,115]), [118,101,114,105,102,105,101,100])) {
     result_2298479097 = {pending: false, verified: true, resendAfterSeconds: 0, emailHint: [], tooSoon: false, mailFailed: false};
     break BeforeRet;
@@ -76353,7 +76376,7 @@ function HEX3Aanonymous__agentic70rontend_u561(key_p0, modifier_p1, shift_p2, co
   return result_603980344;
 
 }
-var appState_603979829 = [initAppState__appZstate_u108()];
+var appState_603979829 = [initAppState__appZstate_u109()];
 var pendingWorkspaceFocus_603979838 = [({target: [], userId: [], sessionId: [], view: 0, paletteOpen: false})];
 var paletteOrigin_603979839 = [({target: [], userId: [], sessionId: [], view: 0, paletteOpen: false})];
 var openWorkspaceMenu_603979840 = [[]];

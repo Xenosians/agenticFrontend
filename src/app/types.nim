@@ -139,6 +139,7 @@ type
     checked*: bool
     checking*: bool
     backendConnected*: bool
+    databaseDown*: bool    ## the backend answers, but says its database does not
     aiReachable*: bool
     aiHealthy*: bool
     aiReady*: bool

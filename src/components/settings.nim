@@ -173,7 +173,8 @@ proc renderServices(state: AppState): VNode =
   let system = state.system
   let backendLabel =
     if system.checking: "Checking" elif not system.checked: "Not checked"
-    elif system.backendConnected: "Connected" else: "Unavailable"
+    elif not system.backendConnected: "Unavailable"
+    elif system.databaseDown: "Database unavailable" else: "Connected"
   let aiLabel =
     if system.checking: "Checking" elif not system.checked: "Not checked"
     elif system.aiReady: "Ready" elif system.aiReachable: "Starting" else: "Unavailable"
@@ -182,7 +183,7 @@ proc renderServices(state: AppState): VNode =
     proc onclick(event: Event, node: VNode) = discard refreshSystemStatus(state)
   let body = buildHtml(tdiv(class = "settings-body settings-list system-list")):
     serviceRow("Backend", "Sign-in, chats, tasks and approvals", backendLabel,
-      system.backendConnected, system.checked)
+      system.backendConnected and not system.databaseDown, system.checked)
     serviceRow("AI runtime", "Answers and approved actions", aiLabel, system.aiReady, system.checked)
     if system.error.len > 0:
       p(class = "settings-error", role = "alert"): text system.error

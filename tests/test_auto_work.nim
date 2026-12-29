@@ -59,6 +59,16 @@ suite "ticket auto-work queue":
     check reasonLabel("ticket_comment_outcome_unknown").startsWith("The outcome could not be confirmed")
     check reasonLabel("") == ""
 
+  test "a refused change says why":
+    # The AI sends one sentence for every failed completion, also when the outcome is unknown.
+    let sentence = "The ticket could not be completed."
+    check refusalLabel("ticket_completion_outcome_unknown", sentence) == reasonLabel("ticket_completion_outcome_unknown")
+    check refusalLabel("ticket_transition_unavailable", sentence) == "The ticket cannot move to the done status."
+    check refusalLabel("tickets_not_configured", sentence) == "Jira is not connected to this Janus."
+    check refusalLabel("ticket_completion_failed", sentence) == sentence
+    check refusalLabel("ticket_already_queued", "SUP-41 is already in the queue.") == "SUP-41 is already in the queue."
+    check refusalLabel("entry_running", "") == "Entry running."
+
   test "each row offers only the actions its state allows":
     let panel = parseAutoWork(answer)
     check not canRetry(panel.entries[0]) and not canCancel(panel.entries[0]) and not canComplete(panel.entries[0])

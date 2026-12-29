@@ -46,6 +46,17 @@ proc sendRequest*(url: string, options: FetchOptions): Future[HttpReply] {.async
       "The backend could not be reached. " & getCurrentExceptionMsg())
 
 
+proc serverSentence*(body, fallback: string): string =
+  ## The fixed sentence Phoenix sends with a refusal (`message`), else the caller's own words.
+  try:
+    let data = parseJson(body)
+    if data.kind == JObject and data.hasKey("message") and data["message"].kind == JString and
+        data["message"].getStr.len in 1 .. 300:
+      return data["message"].getStr
+  except:
+    discard
+  fallback
+
 proc decodeJson*(body: string): JsonNode =
   try:
     result = parseJson(body)

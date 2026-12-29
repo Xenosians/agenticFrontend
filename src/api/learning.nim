@@ -22,7 +22,7 @@ proc learningError(body: string, status: int): string =
   try:
     let data = decodeJson(body)
     if data.kind == JObject and data.hasKey("error") and data["error"].kind == JString:
-      return "Learning request rejected (" & data["error"].getStr & "). Refresh your inputs and try again."
+      return serverSentence(body, "Learning refused this request.") & " (" & data["error"].getStr & ")"
   except CatchableError: discard
   "Learning could not be reached (HTTP " & $status & "). Refresh to check again."
 

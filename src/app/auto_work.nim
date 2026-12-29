@@ -89,9 +89,16 @@ proc reasonLabel*(reason: string): string =
     "The outcome could not be confirmed; check the ticket before retrying."
   of "ticket_comment_failed": "The result comment could not be posted."
   of "ticket_transition_unavailable": "The ticket cannot move to the done status."
+  of "tickets_not_configured": "Jira is not connected to this Janus."
   of "max_attempts_reached": "Every attempt failed."
   of "claim_expired": "A dispatch was lost and is queued again."
   else: reason.replace("_", " ").capitalizeAscii & "."
+
+proc refusalLabel*(code, sentence: string): string =
+  ## Why a change was refused. The AI sends one sentence for every failed completion, so its code says more there.
+  if sentence.len == 0 or code in ["ticket_completion_outcome_unknown", "ticket_transition_unavailable",
+                                   "tickets_not_configured"]: reasonLabel(code)
+  else: sentence
 
 proc canRetry*(entry: AutoWorkEntry): bool = entry.state in ["needs_owner", "failed", "retry_wait"]
 proc canCancel*(entry: AutoWorkEntry): bool = entry.state in ["queued", "retry_wait", "needs_owner", "awaiting_approval"]

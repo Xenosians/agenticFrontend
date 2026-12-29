@@ -41,6 +41,8 @@ class AutoWorkTests(workflows.WorkflowTests):
         self.queue_reads, self.queue_writes = 0, []
         self.queue_owner = "fixture-owner"
         self.drop_next_change = False
+        self.complete_reply = (502, {"error": "ticket_completion_outcome_unknown",
+                                     "message": "The ticket could not be completed."})
         super().setUp()
 
     def route(self, route):
@@ -72,6 +74,9 @@ class AutoWorkTests(workflows.WorkflowTests):
                 self.queue_state["added"].append({"id": "fedcba987654", "ticket_key": body["ticket_key"],
                                                   "state": "queued", "source": "owner", "attempts": 0,
                                                   "max_attempts": 3})
+            elif command == "entries/complete":
+                route.fulfill(status=self.complete_reply[0], json=self.complete_reply[1])
+                return
             elif command == "entries/retry":
                 self.queue_state["stuck"] = "queued"
             if self.drop_next_change:
@@ -150,6 +155,30 @@ class AutoWorkTests(workflows.WorkflowTests):
         expect(self.page.locator('[data-switch="enabled"] input')).to_be_checked()
         self.assertEqual([w["command"] for w in self.queue_writes], ["config"])
         self.errors = [error for error in self.errors if "ERR_FAILED" not in error and "Failed to load" not in error]
+        self.assert_clean()
+
+    def test_a_ticket_that_could_not_be_closed_says_why(self):
+        """Contract audit, 29 Dec 2026 (D9): the owner read "unconfirmed (HTTP 503)" instead of the reason."""
+        self.queue_state["added"].append({"id": "fedcba987654", "ticket_key": "SUP-45", "state": "completed",
+                                          "source": "label", "attempts": 1, "max_attempts": 3,
+                                          "auto_completed": False, "completion_note": "auto_complete_off"})
+        self.open_first_chat()
+        self.open_automation_page()
+        region = self.page.get_by_role("region", name="Ticket auto-work")
+        answers = [
+            (self.complete_reply, "The outcome could not be confirmed; check the ticket before retrying."),
+            ((503, {"error": "tickets_not_configured", "message": "The ticket could not be completed."}),
+             "Jira is not connected to this Janus."),
+            # Phoenix answers this itself when the AI did not: nobody knows what happened.
+            ((503, {"error": "ticket_queue_unavailable"}), "SUP-45 marked complete is unconfirmed (HTTP 503)."),
+        ]
+        for reply, words in answers:
+            with self.subTest(code=reply[1]["error"]):
+                self.complete_reply = reply
+                region.get_by_role("button", name="Mark SUP-45 done", exact=True).click()
+                expect(region.get_by_role("alert")).to_contain_text(words)
+        self.assertEqual([w["command"] for w in self.queue_writes], ["entries/complete"] * len(answers))
+        self.errors = [error for error in self.errors if "502" not in error and "503" not in error]
         self.assert_clean()
 
     def test_an_entry_waiting_for_approval_opens_its_own_chat(self):

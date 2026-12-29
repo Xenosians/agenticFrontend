@@ -861,6 +861,7 @@ proc refreshSystemStatusBase(
 
     state.system.checked = true
     state.system.backendConnected = health.backendConnected
+    state.system.databaseDown = health.databaseDown
     state.system.aiReachable = health.aiReachable
     state.system.aiHealthy = health.aiHealthy
     state.system.aiReady = health.aiReady
@@ -868,6 +869,7 @@ proc refreshSystemStatusBase(
   except CatchableError:
     state.system.checked = true
     state.system.backendConnected = false
+    state.system.databaseDown = false
     state.system.aiReachable = false
     state.system.aiHealthy = false
     state.system.aiReady = false
