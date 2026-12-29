@@ -5,7 +5,10 @@ events { worker_connections 1024; }
 http {
     include /etc/nginx/mime.types;
     server_tokens off;
-    access_log /dev/stdout;
+    # Without the query string: a password or verification link carries its single-use token there.
+    log_format without_query '$remote_addr [$time_local] "$request_method $uri $server_protocol" '
+                             '$status $body_bytes_sent "$http_user_agent"';
+    access_log /dev/stdout without_query;
     client_body_temp_path /tmp/client-body;
     proxy_temp_path /tmp/proxy;
     fastcgi_temp_path /tmp/fastcgi;

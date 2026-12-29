@@ -324,10 +324,6 @@ proc bootstrapApplication*(
     except CatchableError as exc:
       if matchesAuthRequest(state, requestEpoch): state.auth.error = exc.msg
 
-  if resetToken.len > 0:
-    state.auth.mode = amResetPassword
-    state.auth.resetToken = resetToken
-
   try:
     let auth = await me()
     if not matchesAuthRequest(state, requestEpoch): return
@@ -346,6 +342,10 @@ proc bootstrapApplication*(
         state.auth.error = "Your session could not be checked right now. Check the connection and reload."
 
   if not matchesAuthRequest(state, requestEpoch): return
+  # After the session check: for a signed-out visitor it clears the account state, the link's token included.
+  if resetToken.len > 0:
+    state.auth.mode = amResetPassword
+    state.auth.resetToken = resetToken
   state.auth.checked = true
   state.auth.loading = false
   redraw(kxi)

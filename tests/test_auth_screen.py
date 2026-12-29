@@ -117,6 +117,27 @@ class AuthScreenTests(navigation.ChatNavigationTests):
         expect(self.page.get_by_role("heading", name="Sign in", exact=True)).to_be_visible()
         expect(self.page.get_by_role("button", name="Resend verification email")).to_have_count(0)
 
+    def test_a_password_link_works_for_a_signed_out_visitor(self):
+        """The session check of a signed-out visitor dropped the link's token, so the form refused every
+        password (found on the first Coolify installation, 29 Dec 2026)."""
+        resets = []
+
+        def reset(route):
+            resets.append(route.request.post_data_json)
+            route.fulfill(json={"status": "password_reset"})
+
+        self.page.route("**/api/v1/auth/reset-password", reset)
+        self.page.goto(self.base + "/?reset_token=single-use-fixture", wait_until="networkidle")
+        expect(self.page.get_by_role("heading", name="Choose new password", exact=True)).to_be_visible()
+        self.page.get_by_label("New password").fill("correct horse battery staple")
+        self.page.get_by_role("button", name="Reset password", exact=True).click()
+        expect(self.page.locator(".auth-notice")).to_contain_text("Password reset complete")
+        expect(self.page.get_by_role("heading", name="Sign in", exact=True)).to_be_visible()
+        self.assertEqual(resets, [{"token": "single-use-fixture", "new_password": "correct horse battery staple"}])
+        self.assertNotIn("reset_token", self.page.url)
+        self.assert_nothing_stored()
+        self.assertEqual(self.errors, [])
+
     def test_malformed_success_does_not_claim_a_verification_email_was_sent(self):
         self.wait = 0
         self.open_sign_in()

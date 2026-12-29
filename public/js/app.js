@@ -76118,11 +76118,6 @@ async function bootstrapApplication__appZauth95bridge_u291(state_p0) {
     }
     }
     
-    if ((0 < (resetToken_2264924462).length)) {
-    state_p0.auth.mode = 3;
-    state_p0.auth.resetToken = nimCopy(null, resetToken_2264924462, NTI33554449);
-    }
-    
 ++excHandler;
     try {
     var auth_2264924472 = (await me__apiZauth95client_u300());
@@ -76166,6 +76161,11 @@ async function bootstrapApplication__appZauth95bridge_u291(state_p0) {
     if (!(matchesAuthRequest__appZrequest95context_u87(state_p0, requestEpoch_2264924460))) {
     result_2264924454 = undefined;
     break BeforeRet;
+    }
+    
+    if ((0 < (resetToken_2264924462).length)) {
+    state_p0.auth.mode = 3;
+    state_p0.auth.resetToken = nimCopy(null, resetToken_2264924462, NTI33554449);
     }
     
     state_p0.auth.checked = true;
