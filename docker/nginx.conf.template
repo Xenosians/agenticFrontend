@@ -84,10 +84,12 @@ http {
             proxy_set_header Host $host;
             proxy_set_header X-Forwarded-Proto https;
         }
+        # The AI's own calls. No forwarding header: Phoenix treats a request that carries
+        # one as relayed for someone else and answers 404, which would lose every result.
+        # It admits this container by its network instead (INTERNAL_ALLOWED_CIDRS).
         location /api/internal/ {
             proxy_pass http://phoenix;
             proxy_set_header Host $host;
-            proxy_set_header X-Forwarded-Proto https;
             proxy_read_timeout 120s;
         }
         location /ai_socket {
@@ -96,7 +98,6 @@ http {
             proxy_set_header Upgrade $http_upgrade;
             proxy_set_header Connection $connection_upgrade;
             proxy_set_header Host $host;
-            proxy_set_header X-Forwarded-Proto https;
             proxy_read_timeout 75s;
         }
         location / { return 404; }
